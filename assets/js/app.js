@@ -34,6 +34,7 @@
     search: '<svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
     bag: '<svg class="icon" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
     menu: '<svg class="icon" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h12"/></svg>',
+    expand: '<svg class="icon" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>',
     close: '<svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
     arrow: '<svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
     left: '<svg class="icon" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>',
@@ -228,6 +229,14 @@
         </div>
       </div>
 
+      <div class="lb" id="lb" aria-hidden="true" role="dialog" aria-label="Görsel görüntüleyici">
+        <button class="icon-btn lb-close" id="lbClose" aria-label="Kapat">${I.close}</button>
+        <span class="lb-count" id="lbCount"></span>
+        <div class="lb-slides" id="lbSlides"></div>
+        <div class="lb-dots" id="lbDots"></div>
+        <p class="lb-hint">Yakınlaştırmak için dokun</p>
+      </div>
+
       <div class="toast" id="toast" role="status" aria-live="polite"></div>`);
 
     // size table
@@ -282,6 +291,15 @@
       if (b) { const l = cart.lines.find((x) => x.key === b.dataset.key); if (l) cart.setQty(l.key, l.qty + Number(b.dataset.qty)); }
       const r = e.target.closest("[data-remove]");
       if (r) cart.setQty(r.dataset.remove, 0);
+      const u = e.target.closest("[data-ups]");
+      if (u) {
+        const p = prodById(Number(u.dataset.ups));
+        const sel = u.closest(".ups").querySelector(".ups-size");
+        if (sel && !sel.value) { sel.classList.add("invalid"); sel.focus(); toast(`Önce ${(p.sizeLabel || "beden").toLocaleLowerCase("tr-TR")} seç`); return; }
+        const size = sel ? sel.value : (p.sizes || [])[0] || "";
+        cart.add(p.id, p.colors?.[0]?.name || "", size, 1);
+        toast(`${p.name}${size ? ` (${size})` : ""} sepete eklendi`);
+      }
     });
 
     // quick add (cards anywhere)
@@ -294,6 +312,9 @@
       toast(`${p.name}${q.dataset.size ? ` (${q.dataset.size})` : ""} sepete eklendi`);
       openLayer("cart");
     });
+
+    $("#cart").addEventListener("change", (e) => { if (e.target.matches(".ups-size")) e.target.classList.remove("invalid"); });
+    bindLB();
 
     renderCart();
     updateCount();
@@ -358,7 +379,11 @@
       $("#cartFoot").innerHTML = "";
       return;
     }
-    body.innerHTML = t.rows.map((r) => lineHTML(r)).join("");
+    const sug = suggestions(t.rows);
+    body.innerHTML = t.rows.map((r) => lineHTML(r)).join("") + (sug.length ? `<div class="upsell">
+      <div class="upsell-head"><b>Bununla iyi gider</b>${left > 0 ? `<span>Ücretsiz kargoya ${money(left)} kaldı</span>` : ""}</div>
+      ${sug.map(upsellHTML).join("")}
+    </div>` : "");
     $("#cartFoot").innerHTML = `
       <div class="sum-row"><span>Ara toplam</span><span>${money(t.subtotal)}</span></div>
       ${t.discount ? `<div class="sum-row discount"><span>Çok al az öde indirimi</span><span>−${money(t.discount)}</span></div>` : ""}
@@ -376,11 +401,102 @@
   };
   const priceTag = (p, big) => {
     const off = pctOff(p), d = dealOf(p);
-    return `<div class="tag ${big ? "tag-lg" : ""}">
-      <div class="tag-row"><span class="tag-now"><span${big ? ' id="priceNow"' : ""}>${money(p.price)}</span>${off ? `<em>-%${off}</em>` : ""}</span>${p.compareAt ? `<s class="tag-was">${money(p.compareAt)}</s>` : ""}</div>
-      ${d ? `<div class="tag-deal"><span>${d.qty} alana %${d.pct} indirim</span><b>${big ? "Adet " : ""}${money(d.unit)}</b></div>` : ""}
+    return `<div class="ptag ${big ? "ptag-lg" : ""}">
+      <div class="ptag-row"><span class="ptag-now"><span${big ? ' id="priceNow"' : ""}>${money(p.price)}</span>${off ? `<em>-%${off}</em>` : ""}</span>${p.compareAt ? `<s class="ptag-was">${money(p.compareAt)}</s>` : ""}</div>
+      ${d ? `<div class="ptag-deal"><span>${d.qty} alana %${d.pct} indirim</span><b>${big ? "Adet " : ""}${money(d.unit)}</b></div>` : ""}
     </div>`;
   };
+
+  /* ------------------------------------------------------------------ reviews */
+  const revsOf = (p) => (D.reviews || []).filter((r) => r.product === p.slug);
+  const ratingOf = (p) => {
+    const r = revsOf(p);
+    return r.length ? { avg: r.reduce((a, x) => a + (Number(x.rating) || 5), 0) / r.length, n: r.length } : null;
+  };
+  const starsHTML = (v) => `<span class="stars" aria-label="5 üzerinden ${v.toFixed(1)} puan">${[1, 2, 3, 4, 5].map((i) => `<i class="${v >= i - 0.25 ? "on" : v >= i - 0.75 ? "half" : ""}">★</i>`).join("")}</span>`;
+  const fmtDate = (d) => { try { return new Date(d).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" }); } catch (_) { return ""; } };
+
+  /* ------------------------------------------------------------------ lightbox (tam ekran galeri) */
+  const lb = { open: false };
+  function openLB(srcs, start = 0, alt = "") {
+    if (!srcs.length) return;
+    const el = $("#lb"), sl = $("#lbSlides");
+    sl.classList.remove("zoomed");
+    sl.innerHTML = srcs.map((src, i) => `<div class="lb-slide"><img src="${esc(src)}" alt="${esc(alt)} ${i + 1}" draggable="false"></div>`).join("");
+    $("#lbDots").innerHTML = srcs.length > 1 ? srcs.map((_, i) => `<i class="${i === start ? "on" : ""}"></i>`).join("") : "";
+    const upd = () => {
+      const i = Math.round(sl.scrollLeft / sl.clientWidth);
+      $("#lbCount").textContent = srcs.length > 1 ? `${i + 1} / ${srcs.length}` : "";
+      $$("#lbDots i").forEach((d, j) => d.classList.toggle("on", j === i));
+    };
+    sl.onscroll = upd;
+    el.classList.add("open");
+    el.setAttribute("aria-hidden", "false");
+    document.body.classList.add("lock");
+    requestAnimationFrame(() => { sl.scrollLeft = sl.clientWidth * start; upd(); });
+    if (!lb.open) history.pushState({ lb: 1 }, "");
+    lb.open = true;
+    $("#lbClose").focus();
+  }
+  function closeLB(fromPop) {
+    if (!lb.open) return;
+    lb.open = false;
+    $("#lb").classList.remove("open");
+    $("#lb").setAttribute("aria-hidden", "true");
+    if (!document.querySelector(".mnav.open, .drawer.open, .search.open, .modal.open")) document.body.classList.remove("lock");
+    if (!fromPop && history.state && history.state.lb) history.back();
+  }
+  function bindLB() {
+    const sl = $("#lbSlides");
+    $("#lbClose").addEventListener("click", () => closeLB());
+    window.addEventListener("popstate", () => closeLB(true));
+    document.addEventListener("keydown", (e) => {
+      if (!lb.open) return;
+      if (e.key === "Escape") closeLB();
+      if (e.key === "ArrowRight") sl.scrollBy({ left: sl.clientWidth, behavior: "smooth" });
+      if (e.key === "ArrowLeft") sl.scrollBy({ left: -sl.clientWidth, behavior: "smooth" });
+    });
+    // dokun: yakınlaştır / uzaklaştır (yakınken sürükleyerek gezilir)
+    sl.addEventListener("click", (e) => {
+      const slide = e.target.closest(".lb-slide");
+      if (!slide) return;
+      if (e.target === slide && !slide.classList.contains("zoom")) { closeLB(); return; }
+      const z = !slide.classList.contains("zoom");
+      const r = slide.getBoundingClientRect();
+      const fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+      $$(".lb-slide.zoom", sl).forEach((x) => { x.classList.remove("zoom"); x.scrollTo(0, 0); });
+      sl.classList.toggle("zoomed", z);
+      if (z) {
+        slide.classList.add("zoom");
+        requestAnimationFrame(() => slide.scrollTo(fx * slide.scrollWidth - r.width / 2, fy * slide.scrollHeight - r.height / 2));
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------ cart upsell ("Bununla iyi gider") */
+  function suggestions(rows, max = 2) {
+    const inCart = new Set(rows.map((r) => r.p.id));
+    const out = [];
+    const push = (x) => { if (x && !inCart.has(x.id) && !out.includes(x)) out.push(x); };
+    rows.forEach((r) => (r.p.pairs || []).forEach((sl) => push(prodBy(sl))));
+    D.products.filter((x) => x.bestSeller).forEach(push);
+    [...D.products].sort((a, b) => a.price - b.price).forEach(push);
+    return out.slice(0, max);
+  }
+  function upsellHTML(p) {
+    const sizes = p.sizes || [];
+    const rec = store.get("modepario-size", null);
+    const pre = sizes.length === 1 ? sizes[0] : matchSize(sizes, rec?.size) || "";
+    return `<div class="ups">
+      <a class="ups-media" href="${urlProduct(p)}" aria-label="${esc(p.name)}">${media(p, 0)}</a>
+      <div class="ups-info">
+        <a class="ups-name" href="${urlProduct(p)}">${esc(p.name)}</a>
+        <div class="ups-price">${money(p.price)}${p.compareAt ? `<s>${money(p.compareAt)}</s>` : ""}</div>
+        ${sizes.length > 1 ? `<select class="ups-size" aria-label="${esc(p.sizeLabel || "Beden")}"><option value="">${esc(p.sizeLabel || "Beden")} seç</option>${sizes.map((z) => `<option ${z === pre ? "selected" : ""} ${(p.soldOut || []).includes(z) ? "disabled" : ""}>${esc(z)}</option>`).join("")}</select>` : ""}
+      </div>
+      <button class="ups-add" data-ups="${p.id}" aria-label="${esc(p.name)} sepete ekle">Ekle</button>
+    </div>`;
+  }
 
   /* ------------------------------------------------------------------ product card */
   function card(p, opts = {}) {
@@ -400,6 +516,7 @@
       <div class="card-info">
         <a class="card-name" href="${urlProduct(p)}">${esc(p.name)}</a>
         ${priceTag(p)}
+        ${(() => { const rt = ratingOf(p); return rt ? `<div class="card-rate">${starsHTML(rt.avg)}<span>${rt.avg.toFixed(1)} (${rt.n})</span></div>` : ""; })()}
         <div class="card-sub">${colors.length ? `<span class="dots">${colors.map((c) => `<i class="dot" style="--c:${esc(c.hex)}" title="${esc(c.name)}"></i>`).join("")}</span><span>${colors.length} renk</span>` : `<span>${esc(p.subtitle || "")}</span>`}</div>
       </div>
     </article>`;
@@ -596,6 +713,16 @@
     const state = { color: 0, size: (p.sizes || []).length === 1 ? p.sizes[0] : "", bundle: 1, slide: 0 };
     const n = imageCount(p);
     const off = pctOff(p);
+    const revs = revsOf(p).sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+    const rt = ratingOf(p);
+    const revPhotos = revs.flatMap((r) => r.photos || []);
+    const reviewHTML = (r, i) => `<article class="rev ${i >= 5 ? "more" : ""}">
+      <div class="rev-top">${starsHTML(Number(r.rating) || 5)}${r.date ? `<time>${esc(fmtDate(r.date))}</time>` : ""}</div>
+      <p>${esc(r.text)}</p>
+      ${(r.photos || []).length ? `<div class="rev-photos">${r.photos.map((ph) => `<button data-revphoto="${esc(ph)}" aria-label="Müşteri fotoğrafını büyüt"><img src="${esc(ph)}" alt="Müşteri fotoğrafı" loading="lazy"></button>`).join("")}</div>` : ""}
+      <footer><b>${esc(r.name)}</b>${r.verified === true ? `<span class="rev-ok">${I.check}Doğrulanmış alıcı</span>` : ""}${r.size || r.color ? `<span>${esc([r.size && `Beden: ${r.size}`, r.color].filter(Boolean).join(" · "))}</span>` : ""}</footer>
+    </article>`;
+    const dist = [5, 4, 3, 2, 1].map((k) => [k, revs.filter((r) => Math.round(Number(r.rating) || 5) === k).length]);
     const related = D.products.filter((x) => x.category === p.category && x.id !== p.id).concat(D.products.filter((x) => x.category !== p.category && x.bestSeller)).filter((x) => x.id !== p.id).slice(0, 4);
     const perks = C.perks || [
       ["truck", "Ücretsiz kargo", `${money(C.freeShippingThreshold)} ve üzeri`],
@@ -612,6 +739,8 @@
         <div class="gallery${n === 1 ? " single" : ""}">
           <div class="thumbs">${Array.from({ length: n }, (_, i) => `<button class="thumb ${i ? "" : "on"}" data-go="${i}" aria-label="Görsel ${i + 1}">${media(p, i)}</button>`).join("")}</div>
           <div class="stage">
+            ${(p.images || []).length ? `<button class="stage-zoom" id="stageZoom" aria-label="Görseli tam ekran aç">${I.expand}</button>` : ""}
+            ${n > 1 ? `<div class="stage-dots" id="stageDots">${Array.from({ length: n }, (_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>` : ""}
             <a class="back-btn" id="backBtn" href="${urlCat(p.category)}" aria-label="Geri dön"><svg class="icon" viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></a>
             <div class="slides" id="slides">${Array.from({ length: n }, (_, i) => `<div class="slide">${media(p, i, "", i === 0)}</div>`).join("")}</div>
             <span class="stage-count" id="stageCount">1 / ${n}</span>
@@ -623,6 +752,7 @@
           <span class="buy-cat">${esc(cat?.name || "")}</span>
           <h1>${esc(p.name)}</h1>
           ${p.subtitle ? `<p class="buy-sub">${esc(p.subtitle)}</p>` : ""}
+          ${rt ? `<a class="buy-rate" href="#yorumlar">${starsHTML(rt.avg)}<b>${rt.avg.toFixed(1)}</b><span>${rt.n} yorum</span></a>` : ""}
           ${priceTag(p, true)}
           <div class="ship-note">${I.truck}<span><b>${esc(C.dispatchText || "1–3 iş günü içinde kargoda.")}</b> ${C.cashOnDelivery ? "Kapıda ödeme seçeneğiyle." : ""}</span></div>
           <div class="perks">${perks.map(([ic, a, b]) => `<div>${I[ic] || ""}<span><b>${esc(a)}</b>${esc(b)}</span></div>`).join("")}</div>
@@ -657,6 +787,35 @@
         </div>
       </section>
 
+      <section class="section revs" id="yorumlar">
+        <div class="section-head"><div><span class="eyebrow">Müşteri yorumları</span><h2 class="h2">${rt ? "Kullananlar ne diyor?" : "Henüz yorum yok."}</h2></div><button class="btn btn-ghost" data-open="reviewForm">Yorum yaz</button></div>
+        ${rt ? `<div class="revs-wrap">
+          <aside class="revs-sum">
+            <div class="revs-avg"><b>${rt.avg.toFixed(1)}</b><div>${starsHTML(rt.avg)}<span>${rt.n} değerlendirme</span></div></div>
+            <div class="revs-bars">${dist.map(([k, c]) => `<div><span>${k} ★</span><i><em style="width:${rt.n ? (c / rt.n) * 100 : 0}%"></em></i><span>${c}</span></div>`).join("")}</div>
+            ${revPhotos.length ? `<div class="revs-gal"><small>Müşteri fotoğrafları</small><div>${revPhotos.slice(0, 8).map((ph) => `<button data-revphoto="${esc(ph)}" aria-label="Müşteri fotoğrafını büyüt"><img src="${esc(ph)}" alt="" loading="lazy"></button>`).join("")}</div></div>` : ""}
+          </aside>
+          <div class="revs-list">${revs.map(reviewHTML).join("")}${revs.length > 5 ? `<button class="btn btn-ghost" id="moreRevs">Tüm yorumları göster (${revs.length})</button>` : ""}</div>
+        </div>` : `<p class="revs-empty">Bu ürünü kullandıysan deneyimini paylaş; yorumun incelendikten sonra burada yayınlanır.</p>`}
+      </section>
+
+      <div class="modal" id="reviewForm" aria-hidden="true">
+        <div class="scrim" data-close></div>
+        <div class="modal-panel" role="dialog" aria-labelledby="rfTitle">
+          <button class="icon-btn modal-close" data-close aria-label="Kapat">${I.close}</button>
+          <span class="eyebrow">Yorum yaz</span>
+          <h2 class="h3" id="rfTitle" style="margin-top:12px;font-size:30px">${esc(p.name)}</h2>
+          <form id="revForm" class="fields" novalidate>
+            <div class="field full"><label>Puanın</label><div class="rate-pick" role="radiogroup" aria-label="Puan">${[1, 2, 3, 4, 5].map((i) => `<button type="button" data-rate="${i}" role="radio" aria-checked="${i === 5}" aria-label="${i} yıldız" class="on">★</button>`).join("")}</div></div>
+            <div class="field"><label for="rvName">Görünecek ismin</label><input id="rvName" placeholder="Ör. Ayşe K." maxlength="40" required><span class="err">İsmini yaz.</span></div>
+            ${(p.sizes || []).length > 1 ? `<div class="field"><label for="rvSize">Aldığın beden</label><select id="rvSize"><option value="">Seç</option>${p.sizes.map((z) => `<option>${esc(z)}</option>`).join("")}</select></div>` : ""}
+            <div class="field full"><label for="rvText">Yorumun</label><textarea id="rvText" maxlength="800" placeholder="Kalıbı, kumaşı, kullanımı nasıldı?" required></textarea><span class="err">En az 10 karakter yaz.</span></div>
+            <p class="full" style="margin:0;font-size:13px;color:var(--muted)">Gönder'e basınca yorumun WhatsApp'tan bize iletilir. Fotoğraf eklemek istersen aynı sohbete gönderebilirsin. Yorumlar siparişle eşleştirilip incelendikten sonra yayınlanır.</p>
+            <button class="btn btn-block full" type="submit">WhatsApp ile gönder</button>
+          </form>
+        </div>
+      </div>
+
       ${related.length ? `<section class="section bg-paper"><div class="section-head"><div><span class="eyebrow">Birlikte daha iyi</span><h2 class="h2">Bunları da beğenebilirsin.</h2></div><a class="link-line" href="${urlCat(cat?.slug)}">Koleksiyona git</a></div><div class="grid">${related.map((x) => card(x)).join("")}</div></section>` : ""}
 
       <div class="sticky-atc" id="stickyAtc"><div class="t"><b>${esc(p.name)}</b><span id="stickyMeta">${money(p.price)}</span></div><button class="btn" id="stickyAdd">Sepete ekle</button></div>`;
@@ -671,6 +830,33 @@
       state.slide = i;
     }, { passive: true });
     $$("[data-go]").forEach((b) => b.addEventListener("click", () => go(+b.dataset.go)));
+    slides.addEventListener("scroll", () => {
+      const i = Math.round(slides.scrollLeft / slides.clientWidth);
+      $$("#stageDots i").forEach((d, j) => d.classList.toggle("on", j === i));
+    }, { passive: true });
+    // görsele dokun: tam ekran
+    if ((p.images || []).length) {
+      slides.addEventListener("click", () => openLB(p.images, state.slide, p.name));
+      $("#stageZoom").addEventListener("click", () => openLB(p.images, state.slide, p.name));
+    }
+    // yorumlar
+    $$("[data-revphoto]").forEach((b) => b.addEventListener("click", () => openLB(revPhotos, Math.max(0, revPhotos.indexOf(b.dataset.revphoto)), "Müşteri fotoğrafı")));
+    $("#moreRevs")?.addEventListener("click", (e) => { $$(".rev.more").forEach((x) => x.classList.remove("more")); e.target.remove(); });
+    let rate = 5;
+    $$("[data-rate]").forEach((b) => b.addEventListener("click", () => {
+      rate = +b.dataset.rate;
+      $$("[data-rate]").forEach((x) => { x.classList.toggle("on", +x.dataset.rate <= rate); x.setAttribute("aria-checked", String(+x.dataset.rate === rate)); });
+    }));
+    $("#revForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = $("#rvName").value.trim(), text = $("#rvText").value.trim(), size = $("#rvSize")?.value || "";
+      $("#rvName").closest(".field").classList.toggle("invalid", !name);
+      $("#rvText").closest(".field").classList.toggle("invalid", text.length < 10);
+      if (!name || text.length < 10) return;
+      const msg = `Ürün yorumu — ${p.name}\nPuan: ${"★".repeat(rate)}${"☆".repeat(5 - rate)} (${rate}/5)\nİsim: ${name}${size ? `\nBeden: ${size}` : ""}\nYorum: ${text}\n\n${location.href}`;
+      window.open(wa(msg), "_blank", "noopener");
+      $("#revForm").innerHTML = `<p class="full" style="font-size:16px;margin:8px 0 0">Teşekkürler! Yorumun WhatsApp'ta hazır; göndermeyi unutma. İncelendikten sonra burada yayınlanacak.</p>`;
+    });
     $$("[data-step]").forEach((b) => b.addEventListener("click", () => go(state.slide + +b.dataset.step)));
 
     // geri: siteden geldiyse önceki sayfa, dışarıdan geldiyse ürünün kategorisi
@@ -730,7 +916,8 @@
     // structured data (Google ürün kartları)
     const ld = document.createElement("script");
     ld.type = "application/ld+json";
-    ld.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "Product", name: p.name, description: p.desc, brand: { "@type": "Brand", name: C.brand }, image: (p.images || []).map((s) => new URL(s, location.href).href), offers: { "@type": "Offer", priceCurrency: "TRY", price: p.price, availability: "https://schema.org/InStock", url: location.href } });
+    ld.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "Product", name: p.name, description: p.desc, brand: { "@type": "Brand", name: C.brand }, image: (p.images || []).map((s) => new URL(s, location.href).href), offers: { "@type": "Offer", priceCurrency: "TRY", price: p.price, availability: "https://schema.org/InStock", url: location.href },
+      ...(rt ? { aggregateRating: { "@type": "AggregateRating", ratingValue: rt.avg.toFixed(1), reviewCount: rt.n }, review: revs.slice(0, 5).map((r) => ({ "@type": "Review", author: { "@type": "Person", name: r.name }, reviewRating: { "@type": "Rating", ratingValue: Number(r.rating) || 5 }, reviewBody: r.text, ...(r.date ? { datePublished: r.date } : {}) })) } : {}) });
     document.head.appendChild(ld);
   };
 

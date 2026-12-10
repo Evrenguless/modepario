@@ -16,6 +16,10 @@
     o renk seçilince galeri o görsele geçer. Ör. { name: "Siyah", hex: "#1e1b18", img: 1 }
   - Ham fotoğrafı hazırlamak için: python tools/gorsel_hazirla.py foto.png --slug urun-adi
 
+  SEPET ÖNERİSİ
+  - pairs: sepette bu ürün varken "Bununla iyi gider" kısmında önerilecek ürünlerin slug'ları.
+    Boş bırakılırsa çok satanlar önerilir.
+
   Örnek:
     images: ["assets/images/urunler/keten-gomlek-1.webp",
              "assets/images/urunler/keten-gomlek-model.webp"],
@@ -66,6 +70,7 @@ window.MODEPARIO = {
       colors: [{ name: "Siyah", hex: "#1e1b18" }],
       sizes: ["S", "M", "L", "XL", "2XL", "3XL"],
       images: ["assets/images/urunler/latex-3-sira-agrafli-bel-korsesi-1.webp"],
+      pairs: ["kadin-dikissiz-korse-atlet", "sizdirmaz-regl-kulodu"],
       desc: "Latex iç yüzeyi ve ek sargı bandıyla belde ekstra kavrama sağlayan, 3 sıra agraflı bel korsesi. Kıyafet altında incelen bir bel hattı için.",
       features: ["3 sıra agraf", "Ek sargı bandı", "Latex iç yüzey", "Esnek balenler"],
       details: ["Bel ve karın bölgesini sıkılaştırır", "Agraf sırasıyla sıkılık ayarlanır", "Balenler kıvrılmayı önler"],
@@ -78,6 +83,7 @@ window.MODEPARIO = {
       colors: [{ name: "Ten", hex: "#d9bfa6" }],
       sizes: ["S", "M", "L", "XL", "2XL", "3XL"],
       images: ["assets/images/urunler/lohusa-bel-korsesi-1.webp"],
+      pairs: ["sizdirmaz-regl-kulodu", "kadin-dikissiz-korse-atlet"],
       desc: "Doğum sonrası dönemde karın ve bele nazik destek veren, delikli nefes alan dokulu lohusa korsesi.",
       features: ["Delikli nefes alan doku", "Ön agraf kapama", "Yumuşak kenarlar"],
       details: ["Karın bölgesini destekler", "Gün içinde rahat kullanım", "Kıyafet altında belli olmaz"],
@@ -90,6 +96,7 @@ window.MODEPARIO = {
       colors: [{ name: "Siyah", hex: "#1e1b18" }],
       sizes: ["Standart", "XL"],
       images: ["assets/images/urunler/sarma-kum-saati-bel-korsesi-1.webp"],
+      pairs: ["kadin-dikissiz-korse-atlet", "iyonizer-korse-kulot"],
       desc: "Bele sarılarak istediğin sıkılıkta cırtla sabitlenen kum saati bel korsesi. Spor ve günlük kullanım için.",
       features: ["Cırtlı sarma", "Tek ölçü ayarlı", "Terletme etkisi"],
       details: ["Sıkılığı her kullanımda ayarlanır", "Spor sırasında kullanılabilir"],
@@ -102,6 +109,7 @@ window.MODEPARIO = {
       colors: [{ name: "Ten", hex: "#d9bfa6" }],
       sizes: ["S", "M", "L", "XL", "2XL", "3XL"],
       images: ["assets/images/urunler/iyonizer-body-korse-1.webp"],
+      pairs: ["kadin-dikissiz-korse-atlet", "sizdirmaz-regl-kulodu"],
       desc: "Göğüs altından dize kadar uzanan, ön agraflı iyonizer dokulu body korse. Bel, karın, basen ve bacağı tek parçada toparlar.",
       features: ["İyonizer doku", "Ön agraf", "Ayarlı askı", "Dikişsiz örgü"],
       details: ["Tüm vücut hattını toparlar", "Askılar omuza göre ayarlanır", "Elbise altında iz bırakmaz"],
@@ -114,6 +122,7 @@ window.MODEPARIO = {
       colors: [{ name: "Ten", hex: "#d9bfa6" }],
       sizes: ["S", "M", "L", "XL", "2XL", "3XL"],
       images: ["assets/images/urunler/iyonizer-korse-kulot-1.webp"],
+      pairs: ["kadin-dikissiz-korse-atlet", "dik-durus-sutyeni"],
       desc: "Göbek üstüne uzanan yüksek bel formuyla karın ve basen bölgesini toparlayan iyonizer dokulu korse külot.",
       features: ["Yüksek bel", "İyonizer doku", "Dikişsiz örgü"],
       details: ["Karın ve basen bölgesini toparlar", "Kıvrılmayan bel bandı"],
@@ -126,6 +135,7 @@ window.MODEPARIO = {
       colors: [{ name: "Ten", hex: "#d9bfa6" }],
       sizes: ["S", "M", "L", "XL", "2XL", "3XL"],
       images: ["assets/images/urunler/iyonizer-sort-korse-1.webp"],
+      pairs: ["kadin-dikissiz-korse-atlet", "dik-durus-sutyeni"],
       desc: "Belden diz üstüne kadar toparlayan, iyonizer dokulu yüksek bel şort korse. Elbise ve etek altında sürtünmeyi de önler.",
       features: ["Yüksek bel", "Diz üstü paça", "İyonizer doku"],
       details: ["Bel, basen ve bacağı toparlar", "Bacak arası sürtünmeyi önler"],
@@ -138,6 +148,7 @@ window.MODEPARIO = {
       colors: [{ name: "Leopar", hex: "#7a5c45" }],
       sizes: ["S", "M", "L", "XL", "2XL", "3XL"],
       images: ["assets/images/urunler/dik-durus-sutyeni-1.webp"],
+      pairs: ["iyonizer-korse-kulot", "kadin-dikissiz-korse-atlet"],
       desc: "Önden kopçalı, sırt destekli ve telsiz tasarıma sahip toparlayıcı sütyen. Omuzları geriye alarak dik duruşa yardımcı olur.",
       features: ["Önden kopça", "Sırt desteği", "Telsiz", "Geniş askı"],
       details: ["Omuzları geriye alır", "Kolay takılıp çıkarılır", "Gün boyu rahat"],
@@ -150,6 +161,7 @@ window.MODEPARIO = {
       colors: [{ name: "Siyah", hex: "#1e1b18" }],
       sizes: ["S", "M", "L", "XL"],
       images: ["assets/images/urunler/durus-duzeltici-basic-1.webp"],
+      pairs: ["isik-gecirmez-uyku-bandi", "erkek-kompresyon-korse-atlet"],
       desc: "Omuzları nazikçe geriye çeken, kıyafet altına takılabilen hafif duruş düzeltici. Masa başı çalışanlar için.",
       features: ["Unisex", "Ayarlanabilir kayışlar", "Hafif yapı"],
       details: ["Omuz ve üst sırtı destekler", "Kıyafet altında belli olmaz"],
@@ -162,6 +174,7 @@ window.MODEPARIO = {
       colors: [{ name: "Siyah", hex: "#1e1b18" }],
       sizes: ["S", "M", "L", "XL"],
       images: ["assets/images/urunler/durus-duzeltici-cift-balenli-1.webp"],
+      pairs: ["isik-gecirmez-uyku-bandi", "erkek-kompresyon-korse-atlet"],
       desc: "Çift balen ve bel kemeriyle omuzdan bele kadar sırtı destekleyen güçlü duruş düzeltici.",
       features: ["Çift balen", "Bel kemeri", "Unisex"],
       details: ["Omuz ve bel desteği bir arada", "Kayışlar kişiye göre ayarlanır"],
@@ -174,6 +187,7 @@ window.MODEPARIO = {
       colors: [{ name: "Kahve", hex: "#6b4a36" }],
       sizes: ["Standart"],
       images: ["assets/images/urunler/kislik-pelus-diz-ustu-corap-1.webp"],
+      pairs: ["pelus-termal-kulotlu-corap", "isik-gecirmez-uyku-bandi"],
       desc: "Diz üstüne kadar uzanan, yumuşacık peluş dokulu kışlık çorap. Evde ve uykuda sıcak tutar.",
       features: ["Peluş doku", "Diz üstü boy", "Tek ölçü"],
       details: ["Ayak ve bacağı sıcak tutar", "Kaymayan bant"],
@@ -186,6 +200,7 @@ window.MODEPARIO = {
       colors: [{ name: "Siyah", hex: "#1e1b18" }],
       sizes: ["Standart", "XL"],
       images: ["assets/images/urunler/pelus-termal-kulotlu-corap-1.webp"],
+      pairs: ["kislik-pelus-diz-ustu-corap", "kadin-dikissiz-korse-atlet"],
       desc: "Dışarıdan ince çorap görünümünde, içi peluş astarlı termal külotlu çorap. Etek ve elbiseyle kışın rahat.",
       features: ["İçi peluş", "Yüksek bel", "İnce görünüm"],
       details: ["Soğukta sıcak tutar", "Kaçmaya dayanıklı"],
@@ -198,6 +213,7 @@ window.MODEPARIO = {
       colors: [{ name: "Siyah", hex: "#1e1b18" }],
       sizes: ["S", "M", "L", "XL", "2XL"],
       images: ["assets/images/urunler/sardonlu-termal-iclik-takimi-1.webp"],
+      pairs: ["erkek-kompresyon-korse-atlet", "durus-duzeltici-basic"],
       desc: "İçi şardonlu, vücuda oturan termal içlik takımı. Kıyafet altında ince kalır, sıcaklığı tutar.",
       features: ["Şardonlu iç yüzey", "Üst ve alt takım", "İnce kesim"],
       details: ["Isıyı korur", "Hareketi kısıtlamaz"],
@@ -210,6 +226,7 @@ window.MODEPARIO = {
       colors: [{ name: "Beyaz", hex: "#f2efe9" }],
       sizes: ["S", "M", "L", "XL", "2XL", "3XL"],
       images: ["assets/images/urunler/kadin-dikissiz-korse-atlet-1.webp"],
+      pairs: ["iyonizer-korse-kulot", "dik-durus-sutyeni"],
       desc: "Karın ve bel bölgesini toparlayan, dikişsiz örgü korse atlet. Tişört ve gömlek altında pürüzsüz görünüm.",
       features: ["Dikişsiz örgü", "Kalın askı", "Uzun boy"],
       details: ["Karın bölgesini düzleştirir", "Kıyafet altında iz yapmaz"],
@@ -222,6 +239,7 @@ window.MODEPARIO = {
       colors: [{ name: "Beyaz", hex: "#f2efe9" }],
       sizes: ["M", "L", "XL", "2XL", "3XL"],
       images: ["assets/images/urunler/erkek-kompresyon-korse-atlet-1.webp"],
+      pairs: ["durus-duzeltici-basic", "sardonlu-termal-iclik-takimi"],
       desc: "Göğüs ve karın bölgesini toparlayan, gömlek altına uygun erkek kompresyon atleti.",
       features: ["Kompresyon örgü", "Gömlek altına uygun"],
       details: ["Göğüs ve karın bölgesini düzleştirir", "Dik duruşu destekler"],
@@ -234,6 +252,7 @@ window.MODEPARIO = {
       colors: [{ name: "Ten", hex: "#d9bfa6", img: 0 }, { name: "Siyah", hex: "#1e1b18", img: 1 }],
       sizes: ["S", "M", "L", "XL", "2XL"],
       images: ["assets/images/urunler/sizdirmaz-regl-kulodu-1.webp", "assets/images/urunler/sizdirmaz-regl-kulodu-2.webp"],
+      pairs: ["isik-gecirmez-uyku-bandi", "kislik-pelus-diz-ustu-corap"],
       desc: "Emici ve sızdırmaz katmanlı, yüksek bel regl külodu. Regl dönemi ve gece kullanımı için güvenli his.",
       features: ["Emici katman", "Sızdırmaz bariyer", "Yüksek bel"],
       details: ["Gece kullanımına uygun", "Yıkanabilir, tekrar kullanılabilir"],
@@ -246,6 +265,7 @@ window.MODEPARIO = {
       colors: [{ name: "Siyah", hex: "#1e1b18" }],
       sizes: ["Standart"],
       images: ["assets/images/urunler/isik-gecirmez-uyku-bandi-1.webp"],
+      pairs: ["kislik-pelus-diz-ustu-corap", "sizdirmaz-regl-kulodu"],
       desc: "Gözlere baskı yapmayan 3D boşluklu, ışığı tamamen kesen yumuşak uyku bandı.",
       features: ["3D göz boşluğu", "Işık geçirmez", "Ayarlı bant"],
       details: ["Göz kapağına temas etmez", "Seyahatte kolay taşınır"],
@@ -254,8 +274,14 @@ window.MODEPARIO = {
     },
   ],
 
-  // Müşteri yorumları — GERÇEK yorumlar gelene kadar bu bölümü boş bırakmak en doğrusu.
-  // Örnek: { name: "Ayşe K.", rating: 5, text: "...", product: "iyonizer-body-korse" }
+  // MÜŞTERİ YORUMLARI — yalnızca GERÇEK yorumları ekle (sahte yorum yasal risk taşır).
+  // Sitedeki "Yorum yaz" formu yorumu WhatsApp'tan sana iletir; uygun olanları buraya ekle.
+  // Müşteri fotoğraflarını assets/images/yorumlar/ klasörüne koy.
+  // Örnek:
+  // { product: "iyonizer-body-korse", name: "Ayşe K.", rating: 5, date: "2026-12-08",
+  //   size: "M", color: "Ten", verified: true,   // verified: siparişle eşleştiyse "Doğrulanmış alıcı" yazar
+  //   text: "Elbise altında hiç belli olmuyor, gün boyu rahat.",
+  //   photos: ["assets/images/yorumlar/ayse-1.webp"] },
   reviews: [],
 
   // Beden rehberi (cm). Ürünlerine göre güncelle.
