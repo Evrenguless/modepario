@@ -612,6 +612,7 @@
         <div class="gallery${n === 1 ? " single" : ""}">
           <div class="thumbs">${Array.from({ length: n }, (_, i) => `<button class="thumb ${i ? "" : "on"}" data-go="${i}" aria-label="Görsel ${i + 1}">${media(p, i)}</button>`).join("")}</div>
           <div class="stage">
+            <a class="back-btn" id="backBtn" href="${urlCat(p.category)}" aria-label="Geri dön"><svg class="icon" viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></a>
             <div class="slides" id="slides">${Array.from({ length: n }, (_, i) => `<div class="slide">${media(p, i, "", i === 0)}</div>`).join("")}</div>
             <span class="stage-count" id="stageCount">1 / ${n}</span>
             <div class="stage-nav"><button data-step="-1" aria-label="Önceki görsel">${I.left}</button><button data-step="1" aria-label="Sonraki görsel">${I.right}</button></div>
@@ -671,6 +672,13 @@
     }, { passive: true });
     $$("[data-go]").forEach((b) => b.addEventListener("click", () => go(+b.dataset.go)));
     $$("[data-step]").forEach((b) => b.addEventListener("click", () => go(state.slide + +b.dataset.step)));
+
+    // geri: siteden geldiyse önceki sayfa, dışarıdan geldiyse ürünün kategorisi
+    $("#backBtn").addEventListener("click", (e) => {
+      let same = false;
+      try { same = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (_) {}
+      if (same && history.length > 1) { e.preventDefault(); history.back(); }
+    });
 
     // options
     const refresh = () => {
