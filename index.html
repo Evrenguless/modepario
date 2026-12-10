@@ -61,7 +61,7 @@ $('#productGrid').addEventListener('click',e=>{const open=e.target.closest('[dat
 .price-tag{display:inline-flex;align-items:baseline;gap:3px;white-space:nowrap;padding:7px 10px;background:#e8e2d8;border:1px solid #d5cec1;border-left:2px solid var(--forest);color:var(--forest);font:600 15px/1 var(--serif);font-variant-numeric:lining-nums tabular-nums}
 .price-currency{font:10px/1 var(--sans)}
 .price-amount{letter-spacing:-.025em}
-.product .price-tag{margin-top:-2px}
+.product-meta{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.product .price-tag{margin:0;width:max-content}
 .related-meta .price-tag{padding:6px 8px;font-size:13px}
 .detail-price{display:inline-flex;align-items:baseline;gap:4px;padding:9px 13px;background:#e8e2d8;border-left:2px solid var(--forest);color:var(--forest);font:600 25px/1 var(--serif);font-variant-numeric:lining-nums tabular-nums}
 .detail-gallery.single-image{grid-template-columns:minmax(0,1fr)}
