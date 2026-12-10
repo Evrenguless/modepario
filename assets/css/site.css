@@ -628,3 +628,67 @@ input[type="range"] { width: 100%; accent-color: var(--forest); }
 /* Tek görselli ürün: şerit, oklar ve sayaç gizlenir */
 .gallery.single { grid-template-columns: 1fr; }
 .gallery.single .thumbs, .gallery.single .stage-nav, .gallery.single .stage-count { display: none; }
+
+/* =====================================================================
+   FİYAT ETİKETİ — koyu fiyat kutusu + yanında eski fiyat,
+   altında tam genişlik paket indirimi şeridi
+   ===================================================================== */
+.card-info { display: flex; flex-direction: column; align-items: stretch; gap: 8px; padding-top: 12px; }
+.card-name { font: 500 13px/1.35 var(--sans); text-transform: uppercase; letter-spacing: .03em; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.tag { display: grid; gap: 4px; }
+.tag-row { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; }
+.tag-now { display: inline-flex; align-items: center; gap: 8px; background: var(--forest); color: var(--cream); padding: 4px 8px; font: 600 13px/1.2 var(--sans); letter-spacing: -.01em; white-space: nowrap; }
+.tag-now em { font-style: normal; font-weight: 500; color: var(--gold); }
+.tag-was { color: var(--muted); font-size: 13px; white-space: nowrap; }
+.tag-deal { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--cognac); color: #fbf6ee; padding: 5px 8px; font: 600 10.5px/1.2 var(--sans); text-transform: uppercase; letter-spacing: .04em; }
+.tag-deal b { font-size: 12.5px; font-weight: 700; letter-spacing: 0; text-transform: none; white-space: nowrap; }
+.card-sub { margin-top: 2px; }
+/* ürün sayfası — büyük boy */
+.tag-lg { gap: 6px; margin: 18px 0 4px; max-width: 440px; }
+.tag-lg .tag-now { font-size: 22px; padding: 8px 14px; gap: 12px; }
+.tag-lg .tag-now em { font-size: 15px; }
+.tag-lg .tag-was { font-size: 16px; }
+.tag-lg .tag-deal { font-size: 12px; padding: 9px 14px; }
+.tag-lg .tag-deal b { font-size: 15px; }
+@media (max-width: 560px) {
+  .card-name { font-size: 12px; }
+  .tag-now { font-size: 12.5px; padding: 3px 6px; gap: 6px; }
+  .tag-was { font-size: 12px; }
+  .tag-deal { font-size: 9.5px; padding: 4px 6px; letter-spacing: .02em; }
+  .tag-deal b { font-size: 11.5px; }
+}
+
+/* =====================================================================
+   MOBİL ALT MENÜ — yüzen, buzlu cam bar (krem / orman yeşili)
+   ===================================================================== */
+.tabbar { display: none; }
+@media (max-width: 900px) {
+  .tabbar {
+    position: fixed; z-index: 88; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 10px); transform: translateX(-50%);
+    width: calc(100% - 28px); max-width: 420px; height: 60px; padding: 6px; gap: 4px;
+    display: flex; align-items: center; justify-content: space-between; border-radius: 999px;
+    background: rgba(239, 232, 220, .72); color: var(--forest);
+    -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.55), inset 1.5px 1.5px 3px rgba(255,255,255,.6), inset -1.5px -1.5px 3px rgba(143,98,67,.12), 0 12px 32px rgba(31,43,36,.22);
+  }
+  .tabbar::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(180deg, rgba(255,255,255,.4), rgba(255,255,255,0) 55%); }
+  .tabbar > * { position: relative; flex: 1; height: 100%; display: grid; place-items: center; border-radius: 999px; border: 0; background: none; color: inherit; cursor: pointer; transition: background .3s var(--ease), color .3s var(--ease), transform .15s; -webkit-tap-highlight-color: transparent; }
+  .tabbar > *:active { transform: scale(.94); }
+  .tabbar .icon { width: 22px; height: 22px; }
+  .tabbar svg:not(.icon) { width: 22px; height: 22px; fill: currentColor; }
+  .tabbar .tab-text { font: 700 13px/1 var(--sans); text-transform: uppercase; letter-spacing: .06em; }
+  .tabbar .on, .tabbar .open { background: var(--forest); color: var(--cream); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 4px 12px rgba(31,43,36,.25); }
+  .tabbar .cart-count { position: absolute; top: 8px; left: calc(50% + 6px); right: auto; }
+  /* bar varken: üst bardaki ikonlar gereksiz, logo ortada; WhatsApp balonu bara taşındı */
+  .header .menu-btn, .header-actions { visibility: hidden; }
+  .wa-float { display: none !important; }
+  body { padding-bottom: calc(env(safe-area-inset-bottom) + 84px); }
+  .mnav-panel, .drawer-panel { padding-bottom: calc(env(safe-area-inset-bottom) + 84px); }
+  .mnav-panel { padding-bottom: calc(env(safe-area-inset-bottom) + 96px); }
+  .toast { bottom: calc(env(safe-area-inset-bottom) + 84px); }
+  .sticky-atc { left: 14px; right: 14px; bottom: calc(env(safe-area-inset-bottom) + 78px); padding: 8px 8px 8px 16px; border: 0; border-radius: 16px; background: rgba(246,241,233,.97); box-shadow: 0 10px 30px rgba(31,43,36,.18); }
+  .sticky-atc .btn { min-height: 44px; border-radius: 12px; }
+  .sticky-atc:not(.show) { transform: translateY(calc(100% + 120px)); opacity: 0; pointer-events: none; }
+  .sticky-atc { transition: transform .35s var(--ease), opacity .25s; }
+}
+.shop-bar { background: var(--cream); }

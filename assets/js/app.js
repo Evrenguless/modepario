@@ -171,6 +171,13 @@
         </div>
       </footer>
 
+      <nav class="tabbar" id="tabbar" aria-label="Hızlı menü">
+        <a href="index.html" class="${PAGE === "home" ? "on" : ""}" aria-label="Ana sayfa"><svg class="tab-home" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 3.5 10.3V20.5h6v-5.8h5v5.8h6V10.3Z"/></svg></a>
+        <button data-open="search" data-tab="search" aria-label="Ara">${I.search}</button>
+        <button data-open="mnav" data-tab="mnav" class="tab-text">Menü</button>
+        <button data-open="cart" data-tab="cart" aria-label="Sepet">${I.bag}<span class="cart-count" data-n="0">0</span></button>
+        <a href="${wa("Merhaba, bir ürün hakkında bilgi almak istiyorum.")}" target="_blank" rel="noopener" aria-label="WhatsApp ile yaz">${I.waFill}</a>
+      </nav>
       <a class="wa-float" href="${wa("Merhaba, bir ürün hakkında bilgi almak istiyorum.")}" target="_blank" rel="noopener" aria-label="WhatsApp ile soru sor"><span>Soru sor</span><i>${I.waFill}</i></a>
 
       <div class="mnav" id="mnav" aria-hidden="true">
@@ -247,7 +254,13 @@
     // overlays
     document.addEventListener("click", (e) => {
       const opener = e.target.closest("[data-open]");
-      if (opener) { e.preventDefault(); openLayer(opener.dataset.open); return; }
+      if (opener) {
+        e.preventDefault();
+        // alt menüde açık olan sekmeye tekrar dokununca kapanır
+        if (opener.dataset.tab && opener.classList.contains("open")) closeLayers();
+        else openLayer(opener.dataset.open);
+        return;
+      }
       if (e.target.closest("[data-close]")) closeLayers();
     });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLayers(); });
@@ -295,12 +308,14 @@
     lastFocus = document.activeElement;
     el.classList.add("open");
     el.setAttribute("aria-hidden", "false");
+    $$("[data-tab]").forEach((t) => t.classList.toggle("open", t.dataset.tab === id));
     document.body.classList.add("lock");
     if (id === "search") setTimeout(() => $("#searchInput").focus(), 50);
     else setTimeout(() => el.querySelector("[data-close].icon-btn, button")?.focus(), 50);
   }
   function closeLayers(silent) {
     $$(".mnav.open, .drawer.open, .search.open, .modal.open").forEach((el) => { el.classList.remove("open"); el.setAttribute("aria-hidden", "true"); });
+    $$("[data-tab]").forEach((t) => t.classList.remove("open"));
     document.body.classList.remove("lock");
     if (!silent && lastFocus) lastFocus.focus?.();
   }
@@ -353,10 +368,24 @@
       <p style="text-align:center;font-size:12px;color:var(--muted);margin:12px 0 0">${C.cashOnDelivery ? "Kapıda nakit veya kartla ödeme seçeneği" : "Güvenli ödeme"}</p>`;
   }
 
+  /* ------------------------------------------------------------------ price tag */
+  // Fiyat kutusu + 2'li paket şeridi ("2 alana %14 indirim · 644 TL")
+  const dealOf = (p) => {
+    const b = (D.bundles || []).filter((x) => x.discount > 0).sort((a, b) => a.qty - b.qty)[0];
+    return b ? { qty: b.qty, pct: Math.round(b.discount * 100), unit: p.price * (1 - b.discount) } : null;
+  };
+  const priceTag = (p, big) => {
+    const off = pctOff(p), d = dealOf(p);
+    return `<div class="tag ${big ? "tag-lg" : ""}">
+      <div class="tag-row"><span class="tag-now"><span${big ? ' id="priceNow"' : ""}>${money(p.price)}</span>${off ? `<em>-%${off}</em>` : ""}</span>${p.compareAt ? `<s class="tag-was">${money(p.compareAt)}</s>` : ""}</div>
+      ${d ? `<div class="tag-deal"><span>${d.qty} alana %${d.pct} indirim</span><b>${big ? "Adet " : ""}${money(d.unit)}</b></div>` : ""}
+    </div>`;
+  };
+
   /* ------------------------------------------------------------------ product card */
   function card(p, opts = {}) {
     const off = pctOff(p);
-    const badges = [p.badge ? `<span class="badge ${p.badge === "Yeni" ? "dark" : ""}">${esc(p.badge)}</span>` : "", off ? `<span class="badge sale">-%${off}</span>` : ""].join("");
+    const badges = [p.badge ? `<span class="badge ${p.badge === "Yeni" ? "dark" : ""}">${esc(p.badge)}</span>` : ""].join("");
     const sizes = p.sizes || [];
     const quick = opts.quick === false ? "" : sizes.length > 1
       ? `<div class="quick"><p>Hızlı ekle</p><div class="quick-sizes">${sizes.map((s) => `<button data-quick="${p.id}" data-size="${esc(s)}" ${(p.soldOut || []).includes(s) ? "disabled" : ""}>${esc(s)}</button>`).join("")}</div></div>`
@@ -370,7 +399,7 @@
       ${quick}
       <div class="card-info">
         <a class="card-name" href="${urlProduct(p)}">${esc(p.name)}</a>
-        <div class="card-price">${money(p.price)}${p.compareAt ? `<s>${money(p.compareAt)}</s>` : ""}</div>
+        ${priceTag(p)}
         <div class="card-sub">${colors.length ? `<span class="dots">${colors.map((c) => `<i class="dot" style="--c:${esc(c.hex)}" title="${esc(c.name)}"></i>`).join("")}</span><span>${colors.length} renk</span>` : `<span>${esc(p.subtitle || "")}</span>`}</div>
       </div>
     </article>`;
@@ -593,7 +622,7 @@
           <span class="buy-cat">${esc(cat?.name || "")}</span>
           <h1>${esc(p.name)}</h1>
           ${p.subtitle ? `<p class="buy-sub">${esc(p.subtitle)}</p>` : ""}
-          <div class="price-row"><span class="price-now" id="priceNow">${money(p.price)}</span>${p.compareAt ? `<span class="price-was">${money(p.compareAt)}</span>` : ""}${off ? `<span class="price-off">-%${off}</span>` : ""}</div>
+          ${priceTag(p, true)}
           <div class="ship-note">${I.truck}<span><b>${esc(C.dispatchText || "1–3 iş günü içinde kargoda.")}</b> ${C.cashOnDelivery ? "Kapıda ödeme seçeneğiyle." : ""}</span></div>
           <div class="perks">${perks.map(([ic, a, b]) => `<div>${I[ic] || ""}<span><b>${esc(a)}</b>${esc(b)}</span></div>`).join("")}</div>
 
