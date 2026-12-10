@@ -145,7 +145,7 @@
           <a class="logo" href="index.html" aria-label="${esc(C.brand)} ana sayfa">${esc(C.brand)}</a>
           <div class="header-actions">
             <button class="icon-btn" data-open="search" aria-label="Ara">${I.search}</button>
-            <a class="icon-btn hide-m" href="index.html#beden-bul" aria-label="Bedenini bul">${I.user}</a>
+            <a class="icon-btn hide-m" href="#" data-open="sizefinder" aria-label="Bedenini bul">${I.user}</a>
             <button class="icon-btn" data-open="favs" aria-label="Favorilerim">${I.heart}<span class="cart-count fav-count" data-n="0">0</span></button>
             <button class="icon-btn" data-open="cart" aria-label="Sepet">${I.bag}<span class="cart-count" data-n="0">0</span></button>
           </div>
@@ -205,7 +205,7 @@
           </nav>
           <div class="mnav-foot">
             <a href="#" data-open="favs">Favorilerim</a>
-            <a href="index.html#beden-bul">Bedenini bul</a>
+            <a href="#" data-open="sizefinder">Bedenini bul</a>
             <a href="bilgi.html#kargo">Kargo ve iade</a>
             <a href="bilgi.html#iletisim">İletişim</a>
             <a href="${wa("Merhaba!")}" target="_blank" rel="noopener">WhatsApp destek</a>
@@ -250,6 +250,20 @@
           <p style="color:var(--muted);font-size:14px">Ölçülerini çıplak ten üzerinden, mezurayı sıkmadan al. İki beden arasında kalırsan, daha rahat kullanım için büyük bedeni; daha sıkı toparlama için küçük bedeni seç.</p>
           <table class="size-table" id="sizeTable"></table>
           <p style="color:var(--muted);font-size:13px">Emin olamadın mı? <a class="link-line" style="letter-spacing:.08em" href="${wa("Merhaba, beden seçimi için yardım almak istiyorum. Boyum: , Kilom: ")}" target="_blank" rel="noopener">WhatsApp'tan sor</a></p>
+        </div>
+      </div>
+
+      <div class="modal" id="sizefinder" aria-hidden="true">
+        <div class="scrim" data-close></div>
+        <div class="modal-panel sf-panel" role="dialog" aria-labelledby="sfTitle">
+          <button class="icon-btn modal-close" data-close aria-label="Kapat">${I.close}</button>
+          <span class="eyebrow">Beden asistanı</span>
+          <h2 class="h3" id="sfTitle" style="margin-top:12px;font-size:30px">Bedenini 30 saniyede bul.</h2>
+          <div class="range-row"><label for="sfH">Boyun <output id="sfHo">165 cm</output></label><input id="sfH" type="range" min="145" max="195" value="165"></div>
+          <div class="range-row"><label for="sfW">Kilon <output id="sfWo">62 kg</output></label><input id="sfW" type="range" min="40" max="120" value="62"></div>
+          <div class="finder-result"><span class="size" id="sfRes">M</span><p><b id="sfLabel">Önerilen beden</b><span id="sfNote">Bu öneri ürün sayfalarında “Öneri” olarak işaretlenir.</span></p></div>
+          <button class="btn btn-block" id="sfGo" type="button">Bedenimi kaydet</button>
+          <p class="sf-foot">Ölçülerine göre emin olmak istersen <a href="#" data-open="sizeguide" class="link-line" style="letter-spacing:.06em">beden tablosuna</a> bak.</p>
         </div>
       </div>
 
@@ -349,6 +363,7 @@
       toast(on ? `${p.name} favorilere eklendi` : `${p.name} favorilerden çıkarıldı`);
     }, true);
     renderFavs();
+    bindFinder();
 
     $("#cart").addEventListener("change", (e) => { if (e.target.matches(".ups-size")) e.target.classList.remove("invalid"); });
     bindLB();
@@ -545,6 +560,38 @@
       </div>
       <button class="ups-add" data-ups="${p.id}" aria-label="${esc(p.name)} sepete ekle">Ekle</button>
     </div>`;
+  }
+
+  /* ------------------------------------------------------------------ beden asistanı (pencere) */
+  // Ürün sayfasında: product + onPick verilir; öneri o ürünün bedenine eşlenir ve "seç" butonu çıkar.
+  const finderCtx = { product: null, onPick: null };
+  function bindFinder() {
+    const fH = $("#sfH"), fW = $("#sfW");
+    if (!fH) return;
+    const saved = store.get("modepario-size", null);
+    if (saved) { fH.value = saved.h; fW.value = saved.w; }
+    const calc = () => {
+      const h = +fH.value, w = +fW.value, base = recommendSize(h, w);
+      const p = finderCtx.product, m = p ? matchSize(p.sizes, base) : null;
+      $("#sfHo").textContent = `${h} cm`; $("#sfWo").textContent = `${w} kg`;
+      $("#sfRes").textContent = m || base;
+      $("#sfLabel").textContent = p ? (m ? "Bu üründe önerilen beden" : "Önerilen beden") : "Önerilen beden";
+      $("#sfNote").textContent = p ? (m ? `${p.name} için ${m} bedeni sana uygun görünüyor.` : "Bu üründe birebir karşılığı yok; beden tablosuna bakmanı öneririz.") : "Bu öneri ürün sayfalarında “Öneri” olarak işaretlenir.";
+      $("#sfGo").textContent = p && m ? `${m} bedeni seç` : "Bedenimi kaydet";
+      return { h, w, base, m };
+    };
+    fH.addEventListener("input", calc);
+    fW.addEventListener("input", calc);
+    $("#sfGo").addEventListener("click", () => {
+      const r = calc();
+      store.set("modepario-size", { h: r.h, w: r.w, size: r.base });
+      if (finderCtx.onPick && r.m) finderCtx.onPick(r.m);
+      else toast(`Bedenin kaydedildi: ${r.base}`);
+      closeLayers();
+    });
+    // pencere her açıldığında güncel ürünle hesapla
+    new MutationObserver(() => { if ($("#sizefinder").classList.contains("open")) calc(); }).observe($("#sizefinder"), { attributes: true, attributeFilter: ["class"] });
+    calc();
   }
 
   /* ------------------------------------------------------------------ son baktıkların */
@@ -778,6 +825,8 @@
     const state = { color: 0, size: (p.sizes || []).length === 1 ? p.sizes[0] : "", bundle: 1, slide: 0 };
     const n = imageCount(p);
     const off = pctOff(p);
+    // askılı etiket: yalnızca beden tablosuyla eşleşen ürünlerde
+    const tagSizes = (p.sizes || []).filter((z) => D.sizeGuide.rows.some((r) => matchSize([z], r[0])));
     const revs = revsOf(p).sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
     const rt = ratingOf(p);
     const revPhotos = revs.flatMap((r) => r.photos || []);
@@ -828,7 +877,7 @@
           ${(p.sizes || []).length ? `<div class="opt-head">${esc(p.sizeLabel || "Beden")} <span id="sizeName">${state.size ? esc(state.size) : recSize ? `Önerilen: ${esc(recSize)}` : "Seçiniz"}</span><button data-open="sizeguide">Beden rehberi</button></div>
           <div class="sizes">${p.sizes.map((s) => `<button class="size-btn ${s === recSize ? "rec" : ""} ${s === state.size ? "on" : ""}" data-size="${esc(s)}" ${(p.soldOut || []).includes(s) ? "disabled" : ""}>${esc(s)}</button>`).join("")}</div>
           <p class="opt-error" id="sizeErr" role="alert"></p>
-          ${!recSize && (p.sizes || []).length > 1 ? `<p style="font-size:13px;color:var(--muted);margin:6px 0 0">Bedeninden emin değil misin? <a class="link-line" style="letter-spacing:.06em" href="index.html#beden-bul">Bedenini bul</a></p>` : ""}` : ""}
+          ${!recSize && (p.sizes || []).length > 1 ? `<p style="font-size:13px;color:var(--muted);margin:6px 0 0">Bedeninden emin değil misin? <a class="link-line" style="letter-spacing:.06em" href="#" data-open="sizefinder">Bedenini bul</a></p>` : ""}` : ""}
 
           ${(D.bundles || []).length > 1 ? `<div class="opt-head" style="margin-top:30px">Çok al az öde</div>
           <div class="bundles">${D.bundles.map((b) => {
@@ -885,6 +934,11 @@
 
       ${recentHTML(p.id, "Son baktıkların.", "Geçmişin")}
 
+      ${tagSizes.length > 1 ? `<button class="hangtag" id="hangTag" type="button" data-open="sizefinder" aria-label="Bedenini bul">
+        <span class="hangtag-pin" aria-hidden="true"></span><span class="hangtag-string" aria-hidden="true"></span>
+        <span class="hangtag-card"><span class="hangtag-hole" aria-hidden="true"></span><b id="hangSize">${esc(recSize || tagSizes[0])}</b><small id="hangLabel">${recSize ? "Bedenin" : "Bedenini bul"}</small></span>
+      </button>` : ""}
+
       <div class="sticky-atc" id="stickyAtc"><div class="t"><b>${esc(p.name)}</b><span id="stickyMeta">${money(p.price)}</span></div><button class="btn" id="stickyAdd">Sepete ekle</button></div>`;
 
     // gallery
@@ -925,6 +979,42 @@
       $("#revForm").innerHTML = `<p class="full" style="font-size:16px;margin:8px 0 0">Teşekkürler! Yorumun WhatsApp'ta hazır; göndermeyi unutma. İncelendikten sonra burada yayınlanacak.</p>`;
     });
     $$("[data-step]").forEach((b) => b.addEventListener("click", () => go(state.slide + +b.dataset.step)));
+
+    // beden asistanı bu ürün için çalışsın; "seç" deyince beden butonu seçilir
+    finderCtx.product = p;
+    finderCtx.onPick = (z) => {
+      const b = $$(".size-btn").find((x) => x.dataset.size === z && !x.disabled);
+      $$(".size-btn").forEach((x) => x.classList.toggle("rec", x.dataset.size === z));
+      if (b) { b.click(); $(".sizes").scrollIntoView({ behavior: "smooth", block: "center" }); toast(`${z} bedeni seçildi`); }
+      setHang(z, true);
+    };
+    // askılı etiket: beden harfleri sırayla döner; bedeni bilinen müşteride sabit kalır
+    const hang = $("#hangTag");
+    let hangT = null;
+    function setHang(z, known) {
+      if (!hang) return;
+      clearInterval(hangT);
+      $("#hangSize").textContent = z;
+      $("#hangLabel").textContent = known ? "Bedenin" : "Bedenini bul";
+      hang.classList.toggle("known", !!known);
+    }
+    if (hang) {
+      document.body.classList.add("has-hangtag");
+      if (!recSize) {
+        let k = 0;
+        hangT = setInterval(() => {
+          k = (k + 1) % tagSizes.length;
+          const el = $("#hangSize");
+          el.classList.remove("flip"); void el.offsetWidth; el.classList.add("flip");
+          el.textContent = tagSizes[k];
+        }, 1800);
+      } else hang.classList.add("known");
+      // beden bölümüne gelince (ya da biraz kaydırınca) sallanarak iner
+      const show = () => hang.classList.add("show");
+      const sz = $(".sizes");
+      if (sz) new IntersectionObserver(([e]) => { if (e.isIntersecting || e.boundingClientRect.top < 0) show(); }, { rootMargin: "0px 0px -10% 0px" }).observe(sz);
+      window.addEventListener("scroll", () => { if (window.scrollY > 260) show(); }, { passive: true });
+    }
 
     // geri: siteden geldiyse önceki sayfa, dışarıdan geldiyse ürünün kategorisi
     $("#backBtn").addEventListener("click", (e) => {
