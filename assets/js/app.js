@@ -129,10 +129,10 @@
             <button class="icon-btn menu-btn" data-open="mnav" aria-label="Menüyü aç">${I.menu}</button>
             <nav class="nav" aria-label="Ana menü">${nav.map(([t, h, a]) => `<a href="${h}" class="${a ? "active" : ""}">${esc(t)}</a>`).join("")}</nav>
           </div>
-          <a class="logo" href="index.html" aria-label="${esc(C.brand)} ana sayfa">${esc(C.brand)}<small>İSTANBUL</small></a>
+          <a class="logo" href="index.html" aria-label="${esc(C.brand)} ana sayfa">${esc(C.brand)}</a>
           <div class="header-actions">
             <button class="icon-btn" data-open="search" aria-label="Ara">${I.search}</button>
-            <a class="icon-btn" href="index.html#beden-bul" aria-label="Bedenini bul">${I.user}</a>
+            <a class="icon-btn hide-m" href="index.html#beden-bul" aria-label="Bedenini bul">${I.user}</a>
             <button class="icon-btn" data-open="cart" aria-label="Sepet">${I.bag}<span class="cart-count" data-n="0">0</span></button>
           </div>
         </header>
@@ -420,7 +420,7 @@
         <div class="hero-inner">
           <div class="hero-copy">
             <span class="eyebrow">Yeni sezon · Konfor koleksiyonu</span>
-            <h1 class="display">Kendi formunda,<br><em>kendi ritminde.</em></h1>
+            <h1 class="display">Kendi formunda,<br>kendi ritminde.</h1>
             <p>Kıyafetin altında görünmeyen, gün boyu hissettiren destek. Toparlayıcı korseler, duruş destekleri ve dikişsiz seri.</p>
             <div class="hero-ctas"><a class="btn btn-light" href="${urlCat()}">Koleksiyonu keşfet</a><a class="btn btn-outline-light" href="#beden-bul">Bedenini bul</a></div>
           </div>
@@ -449,7 +449,7 @@
         <div class="editorial-media"><img src="${esc(C.editorialImage || "assets/images/modepario-hero.webp")}" alt="" loading="lazy"></div>
         <div class="editorial-copy">
           <span class="eyebrow">MODEPARIO yaklaşımı</span>
-          <h2 class="h2">Görünmeyen destek,<br><em>hissedilen fark.</em></h2>
+          <h2 class="h2">Görünmeyen destek,<br>hissedilen fark.</h2>
           <span class="gold-rule"></span>
           <p>Her parçayı tek bir soruyla tasarlıyoruz: gün sonunda hâlâ rahat mısın? Nefes alan kumaşlar, iz bırakmayan kesimler ve geniş beden aralığıyla, kendini her an daha iyi hissetmen için.</p>
           <ul class="editorial-list">
@@ -496,7 +496,7 @@
 
       <section class="section bg-espresso">
         <div class="news">
-          <div><span class="eyebrow" style="color:var(--caramel)">Topluluk</span><h2 class="h2" style="margin-top:14px">Yeni ürünlerden<br><em style="font-style:italic;color:var(--linen)">ilk sen</em> haberdar ol.</h2></div>
+          <div><span class="eyebrow" style="color:var(--caramel)">Topluluk</span><h2 class="h2" style="margin-top:14px">Yeni ürünlerden<br>ilk sen haberdar ol.</h2></div>
           <div>
             <p style="color:rgba(246,241,233,.75);margin:0 0 24px;max-width:46ch">Yeni koleksiyonlar, stok yenilemeleri ve size özel kampanyalar için Instagram'da bizi takip et ya da WhatsApp duyuru listemize katıl.</p>
             <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-light" href="${esc(C.instagram)}" target="_blank" rel="noopener">${I.ig} Instagram</a><a class="btn btn-outline-light" href="${wa("Merhaba, WhatsApp duyuru listenize katılmak istiyorum.")}" target="_blank" rel="noopener">WhatsApp listesi</a></div>
