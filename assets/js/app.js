@@ -23,6 +23,18 @@
     get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
   };
+  // Favoriler ve son bakılanlar: üyelik yok, bu cihazda saklanır
+  const FAV_KEY = "modepario-favs", RECENT_KEY = "modepario-recent";
+  const favs = {
+    ids() { return store.get(FAV_KEY, []).filter((id) => D.products.some((p) => p.id === id)); },
+    has(id) { return this.ids().includes(id); },
+    toggle(id) { const l = this.ids(); const on = !l.includes(id); store.set(FAV_KEY, on ? [id, ...l] : l.filter((x) => x !== id)); return on; },
+  };
+  const recent = {
+    ids() { return store.get(RECENT_KEY, []).filter((id) => D.products.some((p) => p.id === id)); },
+    push(id) { store.set(RECENT_KEY, [id, ...this.ids().filter((x) => x !== id)].slice(0, 12)); },
+    clear() { store.set(RECENT_KEY, []); },
+  };
   const isLight = (hex) => {
     const h = (hex || "#888").replace("#", "");
     const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
@@ -134,6 +146,7 @@
           <div class="header-actions">
             <button class="icon-btn" data-open="search" aria-label="Ara">${I.search}</button>
             <a class="icon-btn hide-m" href="index.html#beden-bul" aria-label="Bedenini bul">${I.user}</a>
+            <button class="icon-btn" data-open="favs" aria-label="Favorilerim">${I.heart}<span class="cart-count fav-count" data-n="0">0</span></button>
             <button class="icon-btn" data-open="cart" aria-label="Sepet">${I.bag}<span class="cart-count" data-n="0">0</span></button>
           </div>
         </header>
@@ -176,6 +189,7 @@
         <a href="index.html" class="${PAGE === "home" ? "on" : ""}" aria-label="Ana sayfa"><svg class="tab-home" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 3.5 10.3V20.5h6v-5.8h5v5.8h6V10.3Z"/></svg></a>
         <button data-open="search" data-tab="search" aria-label="Ara">${I.search}</button>
         <button data-open="mnav" data-tab="mnav" class="tab-text">Menü</button>
+        <button data-open="favs" data-tab="favs" aria-label="Favorilerim">${I.heart}<span class="cart-count fav-count" data-n="0">0</span></button>
         <button data-open="cart" data-tab="cart" aria-label="Sepet">${I.bag}<span class="cart-count" data-n="0">0</span></button>
         <a href="${wa("Merhaba, bir ürün hakkında bilgi almak istiyorum.")}" target="_blank" rel="noopener" aria-label="WhatsApp ile yaz">${I.waFill}</a>
       </nav>
@@ -190,6 +204,7 @@
             ${D.categories.map((c) => `<a href="${urlCat(c.slug)}">${esc(c.name)} <span>${D.products.filter((p) => p.category === c.slug).length}</span></a>`).join("")}
           </nav>
           <div class="mnav-foot">
+            <a href="#" data-open="favs">Favorilerim</a>
             <a href="index.html#beden-bul">Bedenini bul</a>
             <a href="bilgi.html#kargo">Kargo ve iade</a>
             <a href="bilgi.html#iletisim">İletişim</a>
@@ -205,6 +220,15 @@
           <div class="ship-bar" id="shipBar"></div>
           <div class="drawer-body" id="cartBody"></div>
           <div class="drawer-foot" id="cartFoot"></div>
+        </aside>
+      </div>
+
+      <div class="drawer" id="favs" aria-hidden="true">
+        <div class="scrim" data-close></div>
+        <aside class="drawer-panel" role="dialog" aria-label="Favorilerim">
+          <div class="drawer-head"><h3>Favorilerim</h3><button class="icon-btn" data-close aria-label="Favorileri kapat">${I.close}</button></div>
+          <p class="fav-note">Favorilerin bu cihazda saklanır.</p>
+          <div class="drawer-body" id="favBody"></div>
         </aside>
       </div>
 
@@ -313,6 +337,19 @@
       openLayer("cart");
     });
 
+    // favori kalbi (kartlar, ürün sayfası, favoriler paneli)
+    document.addEventListener("click", (e) => {
+      const f = e.target.closest("[data-fav]");
+      if (!f) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const p = prodById(+f.dataset.fav);
+      const on = favs.toggle(p.id);
+      renderFavs();
+      toast(on ? `${p.name} favorilere eklendi` : `${p.name} favorilerden çıkarıldı`);
+    }, true);
+    renderFavs();
+
     $("#cart").addEventListener("change", (e) => { if (e.target.matches(".ups-size")) e.target.classList.remove("invalid"); });
     bindLB();
 
@@ -366,6 +403,18 @@
     </div>`;
   }
 
+  function renderFavs() {
+    const ids = favs.ids();
+    $$(".fav-count").forEach((el) => { el.textContent = ids.length; el.dataset.n = ids.length; });
+    $$("[data-fav]").forEach((b) => { const on = ids.includes(+b.dataset.fav); b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
+    const body = $("#favBody");
+    if (!body) return;
+    body.innerHTML = ids.length
+      ? `<div class="grid fav-grid">${ids.map((id) => card(prodById(id), { quick: false })).join("")}</div>`
+      : `<div class="empty"><p>Henüz favorin yok.</p><span class="fav-empty-hint">Beğendiğin ürünlerde ${I.heart} simgesine dokun, burada saklansın.</span><a class="btn" href="${urlCat()}">Ürünlere göz at</a></div>`;
+  }
+  const favBtn = (p, cls = "") => `<button class="fav-btn ${cls} ${favs.has(p.id) ? "on" : ""}" data-fav="${p.id}" aria-pressed="${favs.has(p.id)}" aria-label="${esc(p.name)} favorilere ekle">${I.heart}</button>`;
+
   function renderCart() {
     const body = $("#cartBody");
     if (!body) return;
@@ -403,7 +452,7 @@
     const off = pctOff(p), d = dealOf(p);
     return `<div class="ptag ${big ? "ptag-lg" : ""}">
       <div class="ptag-row"><span class="ptag-now"><span${big ? ' id="priceNow"' : ""}>${money(p.price)}</span>${off ? `<em>-%${off}</em>` : ""}</span>${p.compareAt ? `<s class="ptag-was">${money(p.compareAt)}</s>` : ""}</div>
-      ${d ? `<div class="ptag-deal"><span>${d.qty} alana %${d.pct} indirim</span><b>${big ? "Adet " : ""}${money(d.unit)}</b></div>` : ""}
+      ${d ? `<div class="ptag-deal"><span>${d.qty} alana %${d.pct}<span class="ptag-x"> indirim</span></span><b>${big ? "Adet " : ""}${money(d.unit)}</b></div>` : ""}
     </div>`;
   };
 
@@ -498,6 +547,19 @@
     </div>`;
   }
 
+  /* ------------------------------------------------------------------ son baktıkların */
+  function recentHTML(exceptId, title = "Son baktıkların.", eyebrow = "Kaldığın yerden devam et") {
+    const list = recent.ids().filter((id) => id !== exceptId).slice(0, 8).map(prodById);
+    if (!list.length) return "";
+    return `<section class="section recent-sec" id="recentSec">
+      <div class="section-head"><div><span class="eyebrow">${esc(eyebrow)}</span><h2 class="h2">${esc(title)}</h2></div><button class="link-line" id="recentClear" type="button">Geçmişi temizle</button></div>
+      <div class="rail">${list.map((x) => card(x, { quick: false })).join("")}</div>
+    </section>`;
+  }
+  function bindRecent() {
+    $("#recentClear")?.addEventListener("click", () => { recent.clear(); $("#recentSec")?.remove(); toast("Geçmiş temizlendi"); });
+  }
+
   /* ------------------------------------------------------------------ product card */
   function card(p, opts = {}) {
     const off = pctOff(p);
@@ -509,9 +571,10 @@
     const colors = p.colors || [];
     return `<article class="card">
       <a class="card-media" href="${urlProduct(p)}" aria-label="${esc(p.name)}">
-        ${media(p, 0)}${media(p, 1, "second")}
+        ${media(p, 0)}${p.images?.[1] ? media(p, 1, "second") : ""}
         <div class="badges">${badges}</div>
       </a>
+      ${favBtn(p)}
       ${quick}
       <div class="card-info">
         <a class="card-name" href="${urlProduct(p)}">${esc(p.name)}</a>
@@ -580,6 +643,8 @@
         <div>${I.ret}<span><b>14 gün iade</b>Kolay değişim</span></div>
         <div>${I.box}<span><b>Özenli paket</b>Sade ve gizli kutu</span></div>
       </section>
+
+      ${recentHTML()}
 
       <section class="section">
         <div class="section-head"><div><span class="eyebrow">Kategoriler</span><h2 class="h2">İhtiyacına göre keşfet.</h2></div><a class="link-line" href="${urlCat()}">Tüm ürünler</a></div>
@@ -750,7 +815,7 @@
 
         <div class="buy">
           <span class="buy-cat">${esc(cat?.name || "")}</span>
-          <h1>${esc(p.name)}</h1>
+          <div class="buy-title"><h1>${esc(p.name)}</h1>${favBtn(p, "lg")}</div>
           ${p.subtitle ? `<p class="buy-sub">${esc(p.subtitle)}</p>` : ""}
           ${rt ? `<a class="buy-rate" href="#yorumlar">${starsHTML(rt.avg)}<b>${rt.avg.toFixed(1)}</b><span>${rt.n} yorum</span></a>` : ""}
           ${priceTag(p, true)}
@@ -817,6 +882,8 @@
       </div>
 
       ${related.length ? `<section class="section bg-paper"><div class="section-head"><div><span class="eyebrow">Birlikte daha iyi</span><h2 class="h2">Bunları da beğenebilirsin.</h2></div><a class="link-line" href="${urlCat(cat?.slug)}">Koleksiyona git</a></div><div class="grid">${related.map((x) => card(x)).join("")}</div></section>` : ""}
+
+      ${recentHTML(p.id, "Son baktıkların.", "Geçmişin")}
 
       <div class="sticky-atc" id="stickyAtc"><div class="t"><b>${esc(p.name)}</b><span id="stickyMeta">${money(p.price)}</span></div><button class="btn" id="stickyAdd">Sepete ekle</button></div>`;
 
@@ -1045,4 +1112,7 @@
   /* ------------------------------------------------------------------ boot */
   shell();
   (pages[PAGE] || (() => {}))();
+  bindRecent();
+  // ürün sayfası ziyareti "son baktıkların"a yazılır (sayfa çizildikten sonra)
+  if (PAGE === "product") { const vp = prodBy(params.get("u")) || D.products[0]; recent.push(vp.id); }
 })();
