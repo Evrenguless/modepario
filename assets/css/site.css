@@ -624,3 +624,7 @@ input[type="range"] { width: 100%; accent-color: var(--forest); }
 .hero-copy p { text-shadow: 0 1px 14px rgba(0,0,0,.25); }
 @media (max-width: 900px) { .hide-m { display: none; } .header-actions { gap: 0; } }
 .hero-copy { flex: 1 1 640px; } .hero-tabs { flex: 0 1 auto; }
+
+/* Tek görselli ürün: şerit, oklar ve sayaç gizlenir */
+.gallery.single { grid-template-columns: 1fr; }
+.gallery.single .thumbs, .gallery.single .stage-nav, .gallery.single .stage-count { display: none; }

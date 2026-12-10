@@ -62,7 +62,7 @@
     const light = isLight(p.tone);
     return `<div class="ph ${i % 2 ? "alt" : ""} ${cls}" style="--tone:${esc(p.tone)}" role="img" aria-label="${esc(p.name)} — görsel yakında"><span class="ph-mono ${light ? "dark" : ""}">M</span><span class="ph-tag ${light ? "dark" : ""}">${imgLabel(i)}</span></div>`;
   }
-  const imageCount = (p) => Math.max((p.images || []).length, 3);
+  const imageCount = (p) => (p.images || []).length || 3;
 
   /* ------------------------------------------------------------------ cart */
   const CART_KEY = "modepario-cart-v3";
@@ -580,7 +580,7 @@
     $("#main").innerHTML = `
       <nav class="crumbs" aria-label="Sayfa yolu"><a href="index.html">Ana sayfa</a><span aria-hidden="true">/</span><a href="${urlCat(cat?.slug)}">${esc(cat?.name || "Mağaza")}</a><span aria-hidden="true">/</span><span>${esc(p.name)}</span></nav>
       <section class="pdp">
-        <div class="gallery">
+        <div class="gallery${n === 1 ? " single" : ""}">
           <div class="thumbs">${Array.from({ length: n }, (_, i) => `<button class="thumb ${i ? "" : "on"}" data-go="${i}" aria-label="Görsel ${i + 1}">${media(p, i)}</button>`).join("")}</div>
           <div class="stage">
             <div class="slides" id="slides">${Array.from({ length: n }, (_, i) => `<div class="slide">${media(p, i, "", i === 0)}</div>`).join("")}</div>
@@ -656,6 +656,8 @@
       state.color = +b.dataset.color;
       $$("[data-color]").forEach((x) => x.classList.toggle("on", x === b));
       $("#colorName").textContent = p.colors[state.color].name;
+      const ci = p.colors[state.color].img;
+      if (Number.isInteger(ci)) go(ci);
       refresh();
     }));
     $$("[data-size]", $(".buy")).forEach((b) => b.addEventListener("click", () => {
