@@ -1,29 +1,28 @@
-# MODEPARIO Storefront
+# MODEPARIO — Mağaza
 
-MODEPARIO is being moved from a single-file mockup to a multi-route Next.js application written in TypeScript and React.
+GitHub Pages'te doğrudan çalışan, kurulum ve derleme gerektirmeyen statik mağaza.
 
-## Local development
+## Sayfalar
+| Dosya | İçerik |
+|---|---|
+| `index.html` | Ana sayfa: hero, kategoriler, çok satanlar, beden asistanı, SSS |
+| `magaza.html` | Tüm ürünler; `?k=kategori` ile kategori, `?q=kelime` ile arama |
+| `urun.html?u=urun-slug` | Ürün sayfası: galeri, renk/beden, "Çok al az öde" paketleri |
+| `odeme.html` | Sipariş formu (kapıda ödeme / havale / online link) → WhatsApp siparişi |
+| `bilgi.html` | Hakkımızda, kargo, iade, SSS, iletişim, yasal metinler |
 
-- Node.js 20.9 or newer
-- npm 10 or newer
+## Düzenleme — her şey tek dosyada: `assets/js/data.js`
+- **Ürünler:** isim, fiyat, eski fiyat, renk, beden, açıklama, kumaş, bakım.
+- **Görseller:** `assets/images/urunler/` klasörüne yükle, ürünün `images` listesine yaz.
+  1. görsel = ürün çekimi, 2. görsel = model üzerinde (listede üzerine gelince görünür), 3+ = detay.
+  Önerilen oran 3:4 dikey (örn. 1500×2000 px), `.webp` veya `.jpg`.
+- **Ayarlar (`config`):** WhatsApp numarası, e-posta, Instagram, ücretsiz kargo sınırı, kargo ücreti, üst bant mesajları, ödeme linki.
+- **Paket indirimi (`bundles`):** 2 adet %14, 3 adet %24 (sepette aynı ürünün toplam adedine göre otomatik).
+- **Beden tablosu (`sizeGuide`)** ve **yorumlar (`reviews`)**: yalnızca gerçek yorumlar ekleyin.
 
-```sh
-npm install
-npm run dev
-```
+## Siparişler nasıl alınır?
+Müşteri ödeme sayfasını doldurunca sipariş özeti hazır bir mesajla WhatsApp'ta açılır ve `config.whatsapp` numarasına gönderilir. Online kart ödemesi için Shopier / iyzico / PayTR'den alınan ödeme linki `config.paymentLink` alanına yazılınca ödeme sayfasında "Online kredi kartı" seçeneği açılır.
 
-Open `http://localhost:3000`.
-
-## Structure
-
-- `src/app`: home, collection, product, cart, metadata, and API routes
-- `src/components`: shared storefront and purchase UI
-- `src/data`: product catalog and collection definitions
-- `src/lib`: browser cart utilities and commerce integration boundaries
-- `public/assets`: local editorial and product imagery
-
-The current cart is a UI preview persisted in the browser. Product URLs are generated from the product catalog and shared between cards, related items, and cart lines. Payment, inventory, customer accounts, and order creation are intentionally not represented as live until the store chooses a commerce provider or backend. The app uses product-specific routes so each product card and related-product card resolves to that product's own URL.
-
-## Production deployment
-
-Deploy as a Node.js application (for example, Vercel or a Node.js host). The old standalone HTML is being retained only as a temporary reference until the new app is deployed.
+## Yayına almadan önce
+- `bilgi.html` içindeki sarı işaretli alanları (unvan, adres, vergi no, kargo firması) doldurun; yasal metinleri bir hukukçuya kontrol ettirin.
+- `data.js` içindeki WhatsApp numarasını, kargo ve iade koşullarını gerçek bilgilerle güncelleyin.
