@@ -98,7 +98,7 @@ window.MODEPARIO = {
       category: "durus-destegi", price: 899, compareAt: 999, badge: "Yeni", isNew: true, bestSeller: true,
       colors: [{ name: "Bej", hex: "#d6bea4" }, { name: "Siyah", hex: "#1e1b18" }, { name: "Leopar", hex: "#7a5c45" }],
       sizes: ["S", "M", "L", "XL", "2XL", "3XL"],
-      tone: "#6e5442", images: [],
+      tone: "#6e5442", images: ["assets/images/urunler/dik-durus-sutyeni-1.webp", "assets/images/urunler/dik-durus-sutyeni-3.webp", "assets/images/urunler/dik-durus-sutyeni-2.webp"],
       desc: "Önden kopçalı, sırt destekli ve telsiz tasarıma sahip toparlayıcı sütyen. Omuzları geriye alarak dik duruşa yardımcı olur.",
       features: ["Önden kopça", "Sırt desteği", "Telsiz", "Geniş askı"],
       details: ["Gün boyu rahat kullanım", "Sırt yağlanmasını toparlar", "Geniş askılar omuzu kesmez"],
