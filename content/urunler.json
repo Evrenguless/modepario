@@ -291,6 +291,11 @@
       {
         "name": "Leopar",
         "hex": "#7a5c45"
+      },
+      {
+        "name": "Siyah",
+        "hex": "#1e1b18",
+        "image": "assets/images/urunler/s-cak-is-kl-siyah-shapewear-portresi.png"
       }
     ],
     "sizes": [
