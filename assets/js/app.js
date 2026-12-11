@@ -959,7 +959,7 @@
     const related = D.products.filter((x) => x.category === p.category && x.id !== p.id).concat(D.products.filter((x) => x.category !== p.category && x.bestSeller)).filter((x) => x.id !== p.id).slice(0, 4);
     const perks = C.perks || [
       ["truck", "Ücretsiz kargo", `${money(C.freeShippingThreshold)} ve üzeri`],
-      ["bolt", "Hızlı gönderim", "1–3 iş günü"],
+      ["bolt", "Hızlı gönderim", C.cutoffHour != null ? `Aynı gün kargo (${String(C.cutoffHour).padStart(2, "0")}:00 öncesi)` : "1–3 iş günü"],
       ["cash", "Kapıda ödeme", "Nakit veya kart"],
       ["box", "Gizli paket", "Sade, isimsiz kutu"],
       ["ret", "14 gün iade", "Kolay değişim"],
