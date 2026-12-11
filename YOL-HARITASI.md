@@ -5,29 +5,26 @@
 - Meta Pixel + KVKK çerez izni (Pixel ID panelden girilecek)
 - Shopify ürün CSV'si ve Meta katalog akışı (`tools/disa_aktar.py`, otomatik GitHub Actions)
 
-## 2. aşama — Shopify teması (paralel yürür, karar sonra)
-**Karar:** Şimdilik bağımsız siteyle yayına çıkılır ve Meta reklamları onunla başlar.
-Shopify teması aynı anda hazırlanır, **ücretsiz Shopify geliştirme mağazasında** (Partner hesabı) denenir.
-Mevcut Shopify mağazasına dokunulmaz; her Shopify mağazası ayrı abonelik.
+## 2. aşama — Shopify "arka ofis" bağlantısı (BEKLEMEDE, teknik kısım sonra)
+**Karar:** Ayrı Shopify mağazası açılmayacak, Shopify teması da yapılmayacak.
+Mevcut Shopify mağazası yalnızca arka ofis olarak kullanılacak (aynı şirket):
+- Müşteri sepet ve ödemeyi **bizim sitemizde** yapar, Shopify ödeme sayfasını görmez.
+- Sipariş arka planda mevcut Shopify mağazasına "MODEPARIO" etiketiyle yazılır,
+  oradan **Porego'ya otomatik** düşer (Porego kapıda ödemeli gönderim yapıyor).
+- Shopify'ın müşteri e-postaları bu siparişlerde kapalı olur (diğer marka görünmez).
+- MODEPARIO ürünleri Shopify'da satış kanalına açılmadan durur (mevcut vitrinde görünmez);
+  `disa-aktarim/shopify-urunler.csv` ile içe aktarılır.
+- Shopify anahtarı siteye konamaz: araya küçük ücretsiz sunucu fonksiyonu (ör. Cloudflare Workers).
+- Ödeme: önce kapıda ödeme; sonra iyzico / PayTR kendi ödeme sayfamıza.
+- Meta: gerçek siparişte Purchase; ileride sunucu taraflı ölçüm (Conversions API).
 
-**Shopify'a geçiş zamanı (bunlardan biri olunca):**
-- Siparişleri WhatsApp'tan yönetmek yorucu hale gelince (günde birkaç siparişi geçince)
-- Sitede kartla ödeme gerekince (iyzico / PayTR uygulaması)
-- Meta reklamlarında gerçek satış ölçümü (Conversions API) gerekince
-- Otomatik stok, terk edilen sepet e-postası, indirim kodu, kargo/e-fatura entegrasyonu gerekince
+**Teknik notlar (başlarken):**
+- Shopify 1 Ocak 2026'dan beri panelden yeni "custom app" açtırmıyor; yeni uygulamalar
+  Dev Dashboard'dan, client ID + secret ile (token süreli olabilir) — güncel dokümana bakılacak.
+- Gerekenler (kullanıcı): Shopify'da uygulama oluşturma, Cloudflare hesabı.
 
-**Bağımsız sitede reklam önerisi:** "Purchase" yerine InitiateCheckout hedefi veya WhatsApp mesaj kampanyası
-(sitedeki Purchase, müşteri WhatsApp'ı açınca sayılır; gerçek satış değildir).
-
-**Tema kapsamı:** `shopify-tema/` klasörü, Online Store 2.0 (bölümler Shopify editöründen düzenlenir).
-Taşınacaklar: fiyat etiketi, mobil alt menü, askılı "Bedenini bul" + beden asistanı, çok al az öde
-(Shopify otomatik indirim), sepette ürün önerisi, favoriler, son baktıkların, galeri/lightbox, yorumlar.
-Ürünler `disa-aktarim/shopify-urunler.csv` ile içe aktarılır.
-
-**Kargo:** Porego ile çalışılıyor. Shopify'da Porego'nun uygulamasıyla siparişler otomatik aktarılır.
-Bağımsız sitede otomatik entegrasyon yok (sunucu yok) — ara çözüm: siparişleri bir tabloya düşürmek (aşağıda).
-
-**Gerekenler (kullanıcı):** Shopify Partner hesabı + geliştirme mağazası.
+**Bağımsız sitede reklam önerisi (bağlantı kurulana kadar):** "Purchase" yerine InitiateCheckout hedefi
+veya WhatsApp mesaj kampanyası (sitedeki Purchase, müşteri WhatsApp'ı açınca sayılır; gerçek satış değildir).
 
 ## Açık işler
 - Gerçek WhatsApp numarası, `bilgi.html` şirket/yasal bilgileri, ürün fiyatlarının onayı
