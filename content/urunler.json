@@ -1,6 +1,6 @@
 [
   {
-    "active": true,
+    "active": false,
     "name": "Latex 3 Sıra Agraflı Bel Korsesi",
     "slug": "latex-3-sira-agrafli-bel-korsesi",
     "id": 1,
@@ -48,7 +48,7 @@
     ]
   },
   {
-    "active": true,
+    "active": false,
     "name": "Lohusa Bel Korsesi",
     "slug": "lohusa-bel-korsesi",
     "id": 2,
