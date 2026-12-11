@@ -114,6 +114,8 @@
     box: '<svg class="icon" viewBox="0 0 24 24"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5v-9Z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg>',
     shield: '<svg class="icon" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>',
     ruler: '<svg class="icon" viewBox="0 0 24 24"><path d="m3 17 14-14 4 4L7 21l-4-4Z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/></svg>',
+    share: '<svg class="icon" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg>',
+    link: '<svg class="icon" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
     heart: '<svg class="icon" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>',
     user: '<svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
     check: '<svg class="icon" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>',
@@ -461,6 +463,13 @@
 
     // favori kalbi (kartlar, ürün sayfası, favoriler paneli)
     document.addEventListener("click", (e) => {
+      if (e.target.closest("#shareCopy")) {
+        const url = location.href.split("#")[0];
+        const done = () => toast("Link kopyalandı");
+        if (navigator.clipboard?.writeText) navigator.clipboard.writeText(url).then(done, () => prompt("Linki kopyala:", url));
+        else prompt("Linki kopyala:", url);
+        return;
+      }
       const f = e.target.closest("[data-fav]");
       if (!f) return;
       e.preventDefault();
@@ -1010,6 +1019,11 @@
             ${C.cashOnDelivery ? `<button class="btn btn-cognac" id="buyNow">${I.cash} Kapıda ödemeyle hemen al</button>` : ""}
             <a class="btn btn-wa" id="askWa" target="_blank" rel="noopener" href="#">WhatsApp'tan soru sor</a>
           </div>
+          <div class="share-row">
+            <span>${I.share} <span class="share-l">Arkadaşına göster:</span><span class="share-s">Paylaş:</span></span>
+            <a id="shareWa" target="_blank" rel="noopener" href="#">WhatsApp'ta paylaş</a>
+            <button type="button" id="shareCopy">${I.link} Linki kopyala</button>
+          </div>
 
 
           ${(p.features || []).length ? `<div class="features">${p.features.map((f) => `<span>${esc(f)}</span>`).join("")}</div>` : ""}
@@ -1153,6 +1167,8 @@
       $("#addPrice").textContent = money(total);
       $("#stickyMeta").textContent = `${state.size ? `${state.size} · ` : ""}${money(total)}`;
       const color = p.colors?.[state.color]?.name || "";
+      const shareUrl = location.href.split("#")[0];
+      $("#shareWa").href = `https://wa.me/?text=${encodeURIComponent(`${p.name} — ${money(p.price)}\n${shareUrl}`)}`;
       $("#askWa").href = wa(`Merhaba, "${p.name}"${color ? ` (${color}${state.size ? ` / ${state.size}` : ""})` : ""} hakkında bilgi almak istiyorum.\n${location.href}`);
     };
     $$("[data-color]").forEach((b) => b.addEventListener("click", () => {

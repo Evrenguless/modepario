@@ -451,6 +451,13 @@ input[type="range"] { width: 100%; accent-color: var(--forest); }
 .buy-actions .btn { min-height: 58px; }
 .btn-wa { background: transparent; border-color: var(--line-strong); color: var(--ink); }
 .btn-wa:hover { background: #25d366; border-color: #25d366; color: #fff; }
+.share-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin: -4px 0 18px; font-size: 13px; color: var(--muted); }
+.share-row > span { display: inline-flex; align-items: center; gap: 6px; }
+.share-row .icon { width: 15px; height: 15px; }
+.share-row .share-s { display: none; }
+@media (max-width: 480px) { .share-row { gap: 6px 14px; } .share-row .share-l { display: none; } .share-row .share-s { display: inline; } }
+.share-row a, .share-row button { display: inline-flex; align-items: center; gap: 5px; background: none; border: 0; padding: 4px 0; font: inherit; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.share-row a:hover, .share-row button:hover { color: var(--cognac); }
 .features { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 28px; }
 .features span { border: 1px solid var(--line); padding: 8px 12px; font-size: 12px; color: var(--muted); }
 .features span::before { content: "◆"; color: var(--gold); margin-right: 8px; font-size: 8px; vertical-align: 2px; }
