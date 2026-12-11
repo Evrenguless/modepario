@@ -293,7 +293,8 @@
     "colors": [
       {
         "name": "Leopar",
-        "hex": "#7a5c45"
+        "hex": "#7a5c45",
+        "image": "assets/images/urunler/dik-durus-sutyeni-1.webp"
       },
       {
         "name": "Siyah",
