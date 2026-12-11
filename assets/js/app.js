@@ -881,8 +881,9 @@
   };
 
   pages.product = () => {
-    const p = prodBy(params.get("u")) || D.products[0];
-    if (!p) { $("#main").innerHTML = `<div class="done"><h1 class="h2">Ürün bulunamadı.</h1><a class="btn" href="${urlCat()}">Mağazaya dön</a></div>`; return; }
+    const p = prodBy(params.get("u"));
+    // Ürün yoksa (yanlış/eski link) başka bir ürünü değil, "bulunamadı" sayfasını göster
+    if (!p) { pages.notfound(true); return; }
     const cat = catBy(p.category);
     document.title = `${p.name} | ${C.brand}`;
     pixel.track("ViewContent", { content_ids: [p.slug], content_name: p.name, content_type: "product", content_category: cat ? cat.name : "", value: p.price });
@@ -1270,14 +1271,15 @@
     });
   };
 
-  pages.notfound = () => {
-    document.title = `Sayfa bulunamadı | ${C.brand}`;
+  pages.notfound = (isProduct) => {
+    document.title = `${isProduct ? "Ürün" : "Sayfa"} bulunamadı | ${C.brand}`;
+    $('meta[name="robots"]') || document.head.insertAdjacentHTML("beforeend", '<meta name="robots" content="noindex">');
     const picks = [...D.products].sort((a, b) => (b.bestSeller ? 1 : 0) - (a.bestSeller ? 1 : 0)).slice(0, 4);
     $("#main").innerHTML = `
       <section class="nf">
         <span class="eyebrow">404</span>
-        <h1 class="display">Aradığın sayfa<br>burada değil.</h1>
-        <p class="lead">Bağlantı değişmiş ya da ürün kaldırılmış olabilir. Aradığını bulmana yardım edelim.</p>
+        <h1 class="display">${isProduct ? "Bu ürün artık<br>burada değil." : "Aradığın sayfa<br>burada değil."}</h1>
+        <p class="lead">${isProduct ? "Ürün kaldırılmış ya da bağlantısı değişmiş olabilir. Benzer ürünlere göz atabilirsin." : "Bağlantı değişmiş ya da ürün kaldırılmış olabilir. Aradığını bulmana yardım edelim."}</p>
         <div class="nf-ctas"><a class="btn" href="${urlCat()}">Mağazaya git</a><button class="btn btn-ghost" data-open="search">Ürün ara</button></div>
       </section>
       <section class="section"><div class="section-head"><div><span class="eyebrow">Belki bunlar</span><h2 class="h2">En çok tercih edilenler.</h2></div></div>
@@ -1294,7 +1296,7 @@
   (pages[PAGE] || (() => {}))();
   bindRecent();
   // ürün sayfası ziyareti "son baktıkların"a yazılır (sayfa çizildikten sonra)
-  if (PAGE === "product") { const vp = prodBy(params.get("u")) || D.products[0]; if (vp) recent.push(vp.id); }
+  if (PAGE === "product") { const vp = prodBy(params.get("u")); if (vp) recent.push(vp.id); }
 }, (err) => {
   // Veri dosyaları okunamadı (ör. sayfa dosyadan açıldı ya da JSON bozuk)
   console.error("[MODEPARIO] veri yüklenemedi:", err);
