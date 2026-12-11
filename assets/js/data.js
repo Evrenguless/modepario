@@ -26,6 +26,7 @@
     bundles: "content/paketler.json",
     sizes: "content/beden-tablosu.json",
     reviews: "content/yorumlar.json",
+    legal: "content/sirket.json",
   };
 
   const get = (url, fallback) =>
@@ -93,7 +94,8 @@
     get(FILES.bundles, []),
     get(FILES.sizes, []),
     get(FILES.reviews, []),
-  ]).then(([s, products, categories, bundles, sizes, reviews]) => {
+    get(FILES.legal, {}),
+  ]).then(([s, products, categories, bundles, sizes, reviews, legal]) => {
     const used = new Set();
     const config = {
       ...s,
@@ -119,8 +121,10 @@
     const prods = raw.map((p) => product(p, used, fixed));
     const catSlugs = new Set(list(categories).map((c) => c && c.slug));
     prods.forEach((p) => { if (!catSlugs.has(p.category)) console.warn(`[MODEPARIO] "${p.name}" ürününün kategorisi bulunamadı: "${p.category}"`); });
+    const L = Object.fromEntries(Object.entries(legal || {}).map(([k, v]) => [k, String(v ?? "").trim()]));
     window.MODEPARIO = {
       config,
+      legal: { ...L, eposta: L.eposta || String(s.email || "").trim() },
       categories: list(categories).filter((c) => c && c.slug && c.active !== false),
       bundles: list(bundles)
         .map((b) => ({ ...b, qty: Math.max(1, Math.round(num(b.qty, 1))), discount: Math.min(90, Math.max(0, num(b.discountPercent, 0))) / 100 }))

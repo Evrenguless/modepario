@@ -1339,6 +1339,27 @@
 
   pages.info = () => {
     $$("[data-wa]").forEach((a) => { a.href = wa("Merhaba!"); a.target = "_blank"; a.rel = "noopener"; });
+    // Şirket bilgileri panelden (content/sirket.json); boş olanlar sarı yer tutucu olarak kalır
+    const L = D.legal || {};
+    const val = (k) => k === "vergi" ? [L.vergiDairesi, L.vergiNo].filter(Boolean).join(" – ") : L[k];
+    $$("[data-legal]").forEach((el) => {
+      const v = val(el.dataset.legal);
+      if (!v) return;
+      el.textContent = v; el.classList.remove("fill");
+      // "Ltd. Şti." + "." → çift nokta olmasın
+      const nx = el.nextSibling;
+      if (/\.$/.test(v) && nx && nx.nodeType === 3 && nx.textContent.startsWith(".")) nx.textContent = nx.textContent.slice(1);
+    });
+    $$("[data-legal-row]").forEach((el) => { if (!L[el.dataset.legalRow]) el.remove(); });
+    // Ayarlarla çelişmesin diye kargo satırları ayarlardan yazılır
+    const ship = $('[data-cfg="shipping"]');
+    if (ship) ship.textContent = C.freeShippingThreshold
+      ? `${money(C.freeShippingThreshold)} ve üzeri siparişlerde kargo ücretsizdir. Altındaki siparişlerde kargo ücreti ${money(C.shippingFee)}.`
+      : `Kargo ücreti ${money(C.shippingFee)}.`;
+    const disp = $('[data-cfg="dispatch"]');
+    if (disp) disp.textContent = C.cutoffHour != null
+      ? `Hafta içi son sipariş saati ${String(C.cutoffHour).padStart(2, "0")}:00; bu saatten önce verilen siparişler aynı gün, sonrakiler ${C.dispatchDays || 1} iş günü içinde kargoya verilir. Kargo teslim süresi ${C.deliveryMin}–${C.deliveryMax} iş günüdür.`
+      : (C.dispatchText || disp.textContent);
   };
 
   /* ------------------------------------------------------------------ boot */

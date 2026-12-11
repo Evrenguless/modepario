@@ -358,6 +358,43 @@ content:
             type: string
             hidden: true
             default: TRY
+      - name: sirket
+        label: Şirket ve yasal bilgiler
+        icon: building-03
+        type: file
+        path: content/sirket.json
+        fields:
+          - name: unvan
+            label: Satıcı unvanı
+            type: string
+            description: Vergi levhasındaki tam unvan (şahıs şirketiyse ad soyad + işletme adı). Mesafeli satış sözleşmesi, ön bilgilendirme formu ve KVKK metninde görünür.
+          - name: adres
+            label: Açık adres
+            type: text
+          - name: telefon
+            label: Telefon
+            type: string
+          - name: eposta
+            label: E-posta
+            type: string
+            description: Boş bırakılırsa mağaza ayarlarındaki e-posta kullanılır.
+          - name: vergiDairesi
+            label: Vergi dairesi
+            type: string
+          - name: vergiNo
+            label: Vergi no / TC kimlik no
+            type: string
+          - name: mersisNo
+            label: MERSİS no
+            type: string
+            description: Limited / anonim şirketlerde zorunlu. Boşsa sitede bu satır görünmez.
+          - name: kargoFirmasi
+            label: Kargo firması
+            type: string
+            description: 'Ör. "Yurtiçi Kargo" ya da "Porego aracılığıyla anlaşmalı kargo firmaları".'
+          - name: calismaSaatleri
+            label: Müşteri hizmetleri çalışma saatleri
+            type: string
       - name: kategoriler
         label: Kategoriler
         icon: grid-view

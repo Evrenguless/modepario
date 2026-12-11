@@ -27,7 +27,7 @@
     <a href="#hakkimizda">Hakkımızda</a><a href="#kargo">Kargo ve teslimat</a><a href="#iade">İade ve değişim</a><a href="#sss">Sıkça sorulan sorular</a><a href="#iletisim">İletişim</a><a href="#on-bilgilendirme">Ön bilgilendirme formu</a><a href="#mesafeli-satis">Mesafeli satış sözleşmesi</a><a href="#kvkk">KVKK ve gizlilik</a>
   </nav>
   <div class="info-body">
-    <!-- NOT: Sarı ile işaretli alanları (<span class="fill">...</span>) kendi şirket bilgilerinle doldur. Yasal metinleri yayına almadan önce bir hukukçuya kontrol ettirmeni öneririz. -->
+    <!-- NOT: Sarı alanlar yönetim panelindeki Ayarlar → Şirket ve yasal bilgiler'den otomatik dolar (content/sirket.json). Yasal metinleri yayına almadan önce bir hukukçuya kontrol ettirmeni öneririz. -->
     <section id="hakkimizda">
       <span class="eyebrow">Hakkımızda</span>
       <h2 style="margin-top:14px">Görünmeyen destek, hissedilen fark.</h2>
@@ -38,9 +38,9 @@
       <span class="eyebrow">Kargo ve teslimat</span>
       <h2 style="margin-top:14px">Kargo ve teslimat</h2>
       <ul>
-        <li>Siparişler 1–3 iş günü içinde kargoya teslim edilir.</li>
-        <li>1.500 TL ve üzeri siparişlerde kargo ücretsizdir. Altındaki siparişlerde kargo ücreti 89 TL'dir.</li>
-        <li>Çalıştığımız kargo firması: <span class="fill">[Kargo firması]</span>. Takip numaran SMS veya WhatsApp ile iletilir.</li>
+        <li><span data-cfg="dispatch">Siparişler 1–3 iş günü içinde kargoya teslim edilir.</span></li>
+        <li><span data-cfg="shipping">1.500 TL ve üzeri siparişlerde kargo ücretsizdir. Altındaki siparişlerde kargo ücreti 89 TL'dir.</span></li>
+        <li>Çalıştığımız kargo firması: <span class="fill" data-legal="kargoFirmasi">[Kargo firması]</span>. Takip numaran SMS veya WhatsApp ile iletilir.</li>
         <li>Ürünler sade ve üzerinde içerik bilgisi bulunmayan paketlerle gönderilir.</li>
       </ul>
     </section>
@@ -50,8 +50,8 @@
       <p>Teslimat tarihinden itibaren 14 gün içinde cayma hakkını kullanabilir, iade veya değişim talebi oluşturabilirsin.</p>
       <h3>Nasıl iade ederim?</h3>
       <ol>
-        <li>WhatsApp hattımızdan veya <span class="fill">[e-posta]</span> adresinden sipariş numaranla bize ulaş.</li>
-        <li>Sana ileteceğimiz iade kodu ile ürünü <span class="fill">[kargo firması]</span> şubesine teslim et.</li>
+        <li>WhatsApp hattımızdan veya <span class="fill" data-legal="eposta">[e-posta]</span> adresinden sipariş numaranla bize ulaş.</li>
+        <li>Sana ileteceğimiz iade kodu ile ürünü <span class="fill" data-legal="kargoFirmasi">[kargo firması]</span> şubesine teslim et.</li>
         <li>Ürün depomuza ulaşıp kontrol edildikten sonra ücret iadesi 14 gün içinde ödeme yaptığın yönteme yapılır.</li>
       </ol>
       <h3>Hijyen koşulu</h3>
@@ -72,17 +72,18 @@
       <span class="eyebrow">İletişim</span>
       <h2 style="margin-top:14px">Bize ulaş</h2>
       <p><b>WhatsApp:</b> <a class="link-line" style="letter-spacing:.04em" href="#" data-wa>Mesaj gönder</a><br>
-      <b>E-posta:</b> <span class="fill">[siparis@modepario.com]</span><br>
-      <b>Çalışma saatleri:</b> Hafta içi 09:00–18:00</p>
-      <p><b>Satıcı unvanı:</b> <span class="fill">[Şirket / şahıs unvanı]</span><br>
-      <b>Adres:</b> <span class="fill">[Açık adres]</span><br>
-      <b>Vergi dairesi / no:</b> <span class="fill">[Vergi dairesi – Vergi no]</span><br>
-      <b>MERSİS no:</b> <span class="fill">[varsa]</span></p>
+      <b>E-posta:</b> <span class="fill" data-legal="eposta">[e-posta]</span><br>
+      <b>Çalışma saatleri:</b> <span data-legal="calismaSaatleri">Hafta içi 09:00–18:00</span></p>
+      <p><b>Satıcı unvanı:</b> <span class="fill" data-legal="unvan">[Şirket / şahıs unvanı]</span><br>
+      <b>Adres:</b> <span class="fill" data-legal="adres">[Açık adres]</span><br>
+      <b>Telefon:</b> <span class="fill" data-legal="telefon">[Telefon]</span><br>
+      <b>Vergi dairesi / no:</b> <span class="fill" data-legal="vergi">[Vergi dairesi – Vergi no]</span><br>
+      <span data-legal-row="mersisNo"><b>MERSİS no:</b> <span class="fill" data-legal="mersisNo">[varsa]</span></span></p>
     </section>
     <section id="on-bilgilendirme">
       <span class="eyebrow">Yasal</span>
       <h2 style="margin-top:14px">Ön bilgilendirme formu</h2>
-      <p><b>Satıcı:</b> <span class="fill">[Unvan]</span>, <span class="fill">[Adres]</span>, <span class="fill">[Telefon]</span>, <span class="fill">[E-posta]</span>.</p>
+      <p><b>Satıcı:</b> <span class="fill" data-legal="unvan">[Unvan]</span>, <span class="fill" data-legal="adres">[Adres]</span>, <span class="fill" data-legal="telefon">[Telefon]</span>, <span class="fill" data-legal="eposta">[E-posta]</span>.</p>
       <p>Sözleşme konusu ürünlerin temel nitelikleri, vergiler dahil toplam satış fiyatı, ödeme şekli ve teslimat bilgileri sipariş özetinde ve ürün sayfalarında yer almaktadır. Ürünler, siparişin onaylanmasından itibaren en geç 30 gün içinde teslim edilir.</p>
       <p>Alıcı, teslimattan itibaren 14 gün içinde herhangi bir gerekçe göstermeksizin cayma hakkına sahiptir. Ancak Mesafeli Sözleşmeler Yönetmeliği'nin 15. maddesi uyarınca, teslimden sonra ambalajı açılmış olan ve sağlık/hijyen açısından iadesi uygun olmayan ürünlerde cayma hakkı kullanılamaz.</p>
       <p>Şikâyet ve itirazlar için, Ticaret Bakanlığı'nca belirlenen parasal sınırlar dahilinde Tüketici Hakem Heyetleri'ne veya Tüketici Mahkemeleri'ne başvurulabilir.</p>
@@ -91,7 +92,7 @@
       <span class="eyebrow">Yasal</span>
       <h2 style="margin-top:14px">Mesafeli satış sözleşmesi</h2>
       <h3>Madde 1 — Taraflar</h3>
-      <p><b>Satıcı:</b> <span class="fill">[Unvan, adres, telefon, e-posta, vergi no]</span><br><b>Alıcı:</b> Sipariş formunda bilgileri yer alan kişi.</p>
+      <p><b>Satıcı:</b> <span class="fill" data-legal="unvan">[Unvan]</span>, <span class="fill" data-legal="adres">[Adres]</span>, <span class="fill" data-legal="telefon">[Telefon]</span>, <span class="fill" data-legal="eposta">[E-posta]</span>, <span class="fill" data-legal="vergi">[Vergi dairesi – Vergi no]</span><br><b>Alıcı:</b> Sipariş formunda bilgileri yer alan kişi.</p>
       <h3>Madde 2 — Konu</h3>
       <p>İşbu sözleşmenin konusu, Alıcı'nın Satıcı'ya ait internet sitesi üzerinden elektronik ortamda siparişini verdiği ürünlerin satışı ve teslimi ile ilgili olarak 6502 sayılı Tüketicinin Korunması Hakkında Kanun ve Mesafeli Sözleşmeler Yönetmeliği hükümleri gereğince tarafların hak ve yükümlülüklerinin belirlenmesidir.</p>
       <h3>Madde 3 — Ürün, fiyat ve ödeme</h3>
@@ -106,8 +107,8 @@
     <section id="kvkk">
       <span class="eyebrow">Yasal</span>
       <h2 style="margin-top:14px">KVKK aydınlatma metni ve gizlilik</h2>
-      <p>6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında veri sorumlusu <span class="fill">[Unvan]</span>'dır. Sipariş sırasında paylaştığın ad soyad, telefon, e-posta ve adres bilgileri yalnızca siparişinin işlenmesi, teslimatı, faturalandırma ve müşteri desteği amaçlarıyla işlenir; bu amaçlar dışında üçüncü kişilerle paylaşılmaz. Teslimat için kargo firmasıyla gerekli bilgiler paylaşılır.</p>
-      <p>KVKK'nın 11. maddesi kapsamındaki haklarını kullanmak için <span class="fill">[e-posta]</span> adresine başvurabilirsin.</p>
+      <p>6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında veri sorumlusu: <span class="fill" data-legal="unvan">[Unvan]</span>. Sipariş sırasında paylaştığın ad soyad, telefon, e-posta ve adres bilgileri yalnızca siparişinin işlenmesi, teslimatı, faturalandırma ve müşteri desteği amaçlarıyla işlenir; bu amaçlar dışında üçüncü kişilerle paylaşılmaz. Teslimat için kargo firmasıyla gerekli bilgiler paylaşılır.</p>
+      <p>KVKK'nın 11. maddesi kapsamındaki haklarını kullanmak için <span class="fill" data-legal="eposta">[e-posta]</span> adresine başvurabilirsin.</p>
       <h3 id="cerezler" style="margin-top:28px">Çerezler</h3>
       <p>Sepet içeriğin, favorilerin, beden tercihin ve çerez seçimin yalnızca senin tarayıcında (localStorage) saklanır; bunlar sitenin çalışması için gereklidir.</p>
       <p>Reklamlarımızın etkisini ölçmek için Meta Platforms (Facebook / Instagram) pikseli kullanılabilir. Bu piksel yalnızca çerez bandında <b>"Kabul et"</b> dersen çalışır; ürün görüntüleme, sepete ekleme ve sipariş gibi site içi hareketler Meta'ya iletilir ve veriler yurt dışına aktarılabilir. "Sadece gerekli" seçeneğinde Meta'ya hiçbir veri gönderilmez. Tercihini istediğin zaman sayfanın altındaki <a href="#" data-cookie-settings>Çerez tercihleri</a> bağlantısından değiştirebilirsin.</p>
