@@ -1,0 +1,20 @@
+[
+  {
+    "qty": 1,
+    "label": "1 Adet",
+    "note": "Standart fiyat",
+    "discountPercent": 0
+  },
+  {
+    "qty": 2,
+    "label": "2 Adet",
+    "note": "En çok tercih edilen",
+    "discountPercent": 14
+  },
+  {
+    "qty": 3,
+    "label": "3 Adet",
+    "note": "En avantajlı paket",
+    "discountPercent": 24
+  }
+]

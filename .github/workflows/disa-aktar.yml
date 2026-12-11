@@ -1,0 +1,28 @@
+# Panelden ürün değişince Shopify ve Meta katalog CSV'lerini yeniden üretir.
+# Meta Commerce Manager'da "planlanmış veri akışı" olarak şu adres verilebilir:
+#   https://evrenguless.github.io/modepario/disa-aktarim/meta-katalog.csv
+name: Katalog dışa aktarımı
+on:
+  push:
+    branches: [main]
+    paths: ["content/**", "tools/disa_aktar.py"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  aktar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python3 tools/disa_aktar.py
+      - name: Değişiklik varsa kaydet
+        run: |
+          if [ -n "$(git status --porcelain disa-aktarim)" ]; then
+            git config user.name "modepario-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add disa-aktarim
+            git commit -m "Katalog CSV'leri güncellendi"
+            git push
+          fi

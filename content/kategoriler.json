@@ -1,0 +1,37 @@
+[
+  {
+    "slug": "bel-korsesi",
+    "name": "Bel Korseleri",
+    "short": "Korse",
+    "tone": "#8c6a52",
+    "text": "Bel ve karın için kum saati siluet."
+  },
+  {
+    "slug": "iyonizer",
+    "name": "İyonizer Seri",
+    "short": "İyonizer",
+    "tone": "#c9b29a",
+    "text": "Toparlayıcı iyonizer dokulu body ve külotlar."
+  },
+  {
+    "slug": "durus-destegi",
+    "name": "Duruş Destekleri",
+    "short": "Duruş",
+    "tone": "#3d4a3a",
+    "text": "Sırt ve omuz desteğiyle dik duruş."
+  },
+  {
+    "slug": "termal",
+    "name": "Termal & Kışlık",
+    "short": "Termal",
+    "tone": "#5a4334",
+    "text": "Soğuk günler için sıcak katmanlar."
+  },
+  {
+    "slug": "gunluk-konfor",
+    "name": "Günlük Konfor",
+    "short": "Konfor",
+    "tone": "#25302a",
+    "text": "Dikişsiz atletler, regl külodu ve uyku bandı."
+  }
+]

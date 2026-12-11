@@ -1,5 +1,5 @@
 /* MODEPARIO — mağaza uygulaması (bağımlılıksız, GitHub Pages uyumlu) */
-(() => {
+(window.MODEPARIO_READY || Promise.resolve(window.MODEPARIO)).then(() => {
   "use strict";
   const D = window.MODEPARIO;
   const C = D.config;
@@ -28,13 +28,69 @@
   const favs = {
     ids() { return store.get(FAV_KEY, []).filter((id) => D.products.some((p) => p.id === id)); },
     has(id) { return this.ids().includes(id); },
-    toggle(id) { const l = this.ids(); const on = !l.includes(id); store.set(FAV_KEY, on ? [id, ...l] : l.filter((x) => x !== id)); return on; },
+    toggle(id) {
+      const l = this.ids(); const on = !l.includes(id);
+      store.set(FAV_KEY, on ? [id, ...l] : l.filter((x) => x !== id));
+      const p = prodById(id);
+      if (on && p) pixel.track("AddToWishlist", { content_ids: [p.slug], content_name: p.name, content_type: "product", value: p.price });
+      return on;
+    },
   };
   const recent = {
     ids() { return store.get(RECENT_KEY, []).filter((id) => D.products.some((p) => p.id === id)); },
     push(id) { store.set(RECENT_KEY, [id, ...this.ids().filter((x) => x !== id)].slice(0, 12)); },
     clear() { store.set(RECENT_KEY, []); },
   };
+
+  /* ------------------------------------------------------------------ Meta Pixel + çerez izni */
+  // Pixel ID panelden (Ayarlar → Meta Pixel ID) girilir. ID boşsa hiçbir şey yüklenmez,
+  // çerez bandı da çıkmaz. ID varsa ziyaretçi "Kabul et" demeden Meta'ya veri gitmez (KVKK).
+  const CONSENT_KEY = "modepario-consent";
+  const PIXEL_ID = C.metaPixelId || "";
+  const pixel = {
+    queue: [],
+    loaded: false,
+    consent() { return store.get(CONSENT_KEY, null); },
+    allowed() { return !!PIXEL_ID && this.consent()?.ads === true; },
+    load() {
+      if (this.loaded || !this.allowed()) return;
+      this.loaded = true;
+      /* eslint-disable */
+      !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+      /* eslint-enable */
+      window.fbq("init", PIXEL_ID);
+      window.fbq("track", "PageView");
+      this.queue.splice(0).forEach((a) => window.fbq(...a));
+    },
+    // Olaylar izin verilene kadar bekletilir; izin gelince aynı sayfadaki olaylar da gönderilir.
+    track(event, data = {}, eventID) {
+      if (!PIXEL_ID) return;
+      const args = ["track", event, { currency: C.currency || "TRY", ...data }, ...(eventID ? [{ eventID }] : [])];
+      if (this.loaded) window.fbq(...args); else this.queue.push(args);
+    },
+    item: (p, qty = 1, size = "") => ({ id: p.slug, quantity: qty, item_price: p.price, ...(size ? { variant: size } : {}) }),
+  };
+  const consentBar = (force) => {
+    if (!PIXEL_ID || (!force && pixel.consent())) return;
+    $("#consent")?.remove();
+    document.body.insertAdjacentHTML("beforeend", `
+      <div class="cookiebar" id="consent" role="dialog" aria-live="polite" aria-label="Çerez tercihleri">
+        <p><b>Çerezler</b> Sitenin çalışması için gerekli çerezleri kullanıyoruz. İzin verirsen reklamlarımızı ölçmek için Meta (Facebook / Instagram) çerezleri de kullanılır. <a href="bilgi.html#kvkk">Ayrıntılar</a></p>
+        <div class="cookiebar-btns"><button class="btn btn-ghost" data-consent="0">Sadece gerekli</button><button class="btn" data-consent="1">Kabul et</button></div>
+      </div>`);
+    requestAnimationFrame(() => $("#consent")?.classList.add("show"));
+  };
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-consent]");
+    if (b) {
+      store.set(CONSENT_KEY, { ads: b.dataset.consent === "1", at: new Date().toISOString() });
+      $("#consent")?.remove();
+      if (pixel.allowed()) pixel.load();
+      else if (pixel.loaded) location.reload(); // izin geri alındı: yüklü pikseli bırak
+      return;
+    }
+    if (e.target.closest("[data-cookie-settings]")) { e.preventDefault(); consentBar(true); }
+  });
   const isLight = (hex) => {
     const h = (hex || "#888").replace("#", "");
     const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
@@ -87,6 +143,8 @@
       const ex = this.lines.find((l) => l.key === key);
       if (ex) ex.qty += qty; else this.lines.push({ key, id, color, size, qty });
       this.save();
+      const p = prodById(id);
+      if (p) pixel.track("AddToCart", { content_ids: [p.slug], content_name: p.name, content_type: "product", contents: [pixel.item(p, qty, size)], value: Math.round(p.price * qty * (1 - bundleRate(qty))) });
     },
     setQty(key, qty) {
       const l = this.lines.find((x) => x.key === key);
@@ -177,7 +235,7 @@
             <li><a href="bilgi.html#iletisim">İletişim</a></li>
             <li><a href="bilgi.html#mesafeli-satis">Mesafeli satış sözleşmesi</a></li>
             <li><a href="bilgi.html#on-bilgilendirme">Ön bilgilendirme formu</a></li>
-            <li><a href="bilgi.html#kvkk">KVKK ve gizlilik</a></li></ul></div>
+            <li><a href="bilgi.html#kvkk">KVKK ve gizlilik</a></li>${PIXEL_ID ? `<li><a href="#" data-cookie-settings>Çerez tercihleri</a></li>` : ""}</ul></div>
         </div>
         <div class="footer-bottom">
           <span>© ${year} ${esc(C.brand)}. Tüm hakları saklıdır.</span>
@@ -782,6 +840,7 @@
     const q = params.get("q");
     const cat = catBy(k);
     const title = cat ? cat.name : q ? `“${q}” için sonuçlar` : "Tüm ürünler";
+    if (q) pixel.track("Search", { search_string: q });
     document.title = `${cat ? cat.name : "Mağaza"} | ${C.brand}`;
     let sort = "featured";
     let cols = store.get("modepario-cols", 4);
@@ -817,8 +876,10 @@
 
   pages.product = () => {
     const p = prodBy(params.get("u")) || D.products[0];
+    if (!p) { $("#main").innerHTML = `<div class="done"><h1 class="h2">Ürün bulunamadı.</h1><a class="btn" href="${urlCat()}">Mağazaya dön</a></div>`; return; }
     const cat = catBy(p.category);
     document.title = `${p.name} | ${C.brand}`;
+    pixel.track("ViewContent", { content_ids: [p.slug], content_name: p.name, content_type: "product", content_category: cat ? cat.name : "", value: p.price });
     $('meta[name="description"]')?.setAttribute("content", p.desc);
     const rec = store.get("modepario-size", null);
     const recSize = matchSize(p.sizes, rec?.size);
@@ -1081,6 +1142,8 @@
   pages.checkout = () => {
     const CITIES = "Adana,Adıyaman,Afyonkarahisar,Ağrı,Aksaray,Amasya,Ankara,Antalya,Ardahan,Artvin,Aydın,Balıkesir,Bartın,Batman,Bayburt,Bilecik,Bingöl,Bitlis,Bolu,Burdur,Bursa,Çanakkale,Çankırı,Çorum,Denizli,Diyarbakır,Düzce,Edirne,Elazığ,Erzincan,Erzurum,Eskişehir,Gaziantep,Giresun,Gümüşhane,Hakkari,Hatay,Iğdır,Isparta,İstanbul,İzmir,Kahramanmaraş,Karabük,Karaman,Kars,Kastamonu,Kayseri,Kilis,Kırıkkale,Kırklareli,Kırşehir,Kocaeli,Konya,Kütahya,Malatya,Manisa,Mardin,Mersin,Muğla,Muş,Nevşehir,Niğde,Ordu,Osmaniye,Rize,Sakarya,Samsun,Şanlıurfa,Siirt,Sinop,Şırnak,Sivas,Tekirdağ,Tokat,Trabzon,Tunceli,Uşak,Van,Yalova,Yozgat,Zonguldak".split(",");
     const t = totals();
+    const pxContents = t.rows.map((r) => pixel.item(r.p, r.qty, r.size));
+    if (t.rows.length) pixel.track("InitiateCheckout", { content_ids: t.rows.map((r) => r.p.slug), contents: pxContents, content_type: "product", num_items: cart.count(), value: t.total });
     if (!t.rows.length) {
       $("#main").innerHTML = `<div class="done"><span class="eyebrow">Ödeme</span><h1 class="h2">Sepetin boş.</h1><p class="lead" style="margin:0 auto 28px">Siparişi tamamlamak için önce sepetine ürün eklemelisin.</p><a class="btn" href="${urlCat()}">Mağazaya dön</a></div>`;
       return;
@@ -1178,6 +1241,8 @@
       const orders = store.get("modepario-orders", []);
       orders.push({ no, date: new Date().toISOString(), total, lines: cart.lines, customer: d });
       store.set("modepario-orders", orders);
+      // Sipariş WhatsApp'a aktarıldığı an "Purchase" sayılır (eventID = sipariş no; ileride CAPI ile tekilleştirme için)
+      pixel.track("Purchase", { content_ids: t.rows.map((r) => r.p.slug), contents: pxContents, content_type: "product", num_items: cart.count(), value: total }, no);
       cart.clear();
       const waUrl = wa(msg);
       window.open(waUrl, "_blank", "noopener");
@@ -1201,8 +1266,14 @@
 
   /* ------------------------------------------------------------------ boot */
   shell();
+  if (pixel.allowed()) pixel.load(); else consentBar();
   (pages[PAGE] || (() => {}))();
   bindRecent();
   // ürün sayfası ziyareti "son baktıkların"a yazılır (sayfa çizildikten sonra)
-  if (PAGE === "product") { const vp = prodBy(params.get("u")) || D.products[0]; recent.push(vp.id); }
-})();
+  if (PAGE === "product") { const vp = prodBy(params.get("u")) || D.products[0]; if (vp) recent.push(vp.id); }
+}, (err) => {
+  // Veri dosyaları okunamadı (ör. sayfa dosyadan açıldı ya da JSON bozuk)
+  console.error("[MODEPARIO] veri yüklenemedi:", err);
+  const m = document.getElementById("main") || document.body;
+  m.insertAdjacentHTML("afterbegin", '<div style="max-width:560px;margin:120px auto;padding:24px;text-align:center;font:15px/1.6 Inter,system-ui,sans-serif;color:#2b241e"><b>Mağaza şu an yüklenemedi.</b><br>Lütfen sayfayı yenileyin. Sorun sürerse bize WhatsApp\'tan yazın.</div>');
+});

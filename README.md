@@ -11,18 +11,51 @@ GitHub Pages'te doğrudan çalışan, kurulum ve derleme gerektirmeyen statik ma
 | `odeme.html` | Sipariş formu (kapıda ödeme / havale / online link) → WhatsApp siparişi |
 | `bilgi.html` | Hakkımızda, kargo, iade, SSS, iletişim, yasal metinler |
 
-## Düzenleme — her şey tek dosyada: `assets/js/data.js`
-- **Ürünler:** isim, fiyat, eski fiyat, renk, beden, açıklama, kumaş, bakım.
-- **Görseller:** `assets/images/urunler/` klasörüne yükle, ürünün `images` listesine yaz.
-  1. görsel = ürün çekimi, 2. görsel = model üzerinde (listede üzerine gelince görünür), 3+ = detay.
-  Önerilen oran 3:4 dikey (örn. 1500×2000 px), `.webp` veya `.jpg`.
-- **Ayarlar (`config`):** WhatsApp numarası, e-posta, Instagram, ücretsiz kargo sınırı, kargo ücreti, üst bant mesajları, ödeme linki.
-- **Paket indirimi (`bundles`):** 2 adet %14, 3 adet %24 (sepette aynı ürünün toplam adedine göre otomatik).
-- **Beden tablosu (`sizeGuide`)** ve **yorumlar (`reviews`)**: yalnızca gerçek yorumlar ekleyin.
+## Yönetim paneli (Pages CMS)
+Ürün, fiyat, indirim, görsel ve ayarlar kod bilmeden panelden yönetilir. Panel ücretsizdir ve her kaydı bu depoya commit olarak yazar; GitHub Pages siteyi 1–2 dakikada günceller (tarayıcı önbelleği yüzünden bazen 10 dakikaya kadar sürebilir).
+
+**İlk kurulum (bir kez):**
+1. https://app.pagescms.org adresine git → **Sign in with GitHub**.
+2. İstenince Pages CMS GitHub uygulamasını **yalnızca `modepario` deposu** için kur.
+3. Depoyu seç, dal olarak `main`'i aç. Soldaki menüde Ürünler, Çok al az öde, Yorumlar ve Ayarlar görünür.
+4. Başka birine panel erişimi vermek için: panelde **Settings → Collaborators** → e-posta ile davet (GitHub hesabı gerekmez).
+
+**Ne nerede?**
+| Panel menüsü | Dosya | Ne yapılır |
+|---|---|---|
+| Ürünler | `content/urunler.json` | Ürün ekle / sil / gizle, fiyat, eski fiyat (indirim), rozet, renk, beden, tükenen beden, görsel yükle-sil-sırala, açıklama |
+| Çok al az öde | `content/paketler.json` | 2 alana %…, 3 alana %… indirimleri |
+| Yorumlar | `content/yorumlar.json` | Gerçek müşteri yorumları ve fotoğrafları |
+| Ayarlar → Mağaza ayarları | `content/ayarlar.json` | WhatsApp no, kargo ücreti / ücretsiz kargo sınırı, kapıda ödeme, üst bant mesajları, ödeme linki, **Meta Pixel ID** |
+| Ayarlar → Kategoriler | `content/kategoriler.json` | Kategori adları ve açıklamaları |
+| Ayarlar → Beden tablosu | `content/beden-tablosu.json` | Beden asistanının ve rehberin kullandığı ölçüler |
+
+**Yeni ürün eklerken:** Ürün numarasına en büyük numara + 1 ver, bağlantı adını (slug) Türkçe karaktersiz küçük harf-tire yaz (ör. `yeni-korse-modeli`). İlk görsel ürün çekimi, ikincisi model üstünde olsun (3:4 dikey). Ham fotoğrafı zemine oturtmak için: `python tools/gorsel_hazirla.py foto.png --slug urun-adi`.
+
+Panel ayarları depodaki `.pages.yml` dosyasındadır. Yeni bir kategori eklenirse ürünlerde seçilebilmesi için bu dosyadaki kategori listesine de eklenmelidir.
+
+## Meta Pixel (Facebook / Instagram reklamları)
+1. Meta Olay Yöneticisi'nde (Events Manager) bir **veri kaynağı → Web → Pixel** oluştur ve Pixel ID'yi kopyala.
+2. Panelde **Ayarlar → Mağaza ayarları → Meta (Facebook) Pixel ID** alanına yapıştır, kaydet.
+3. Site ziyaretçiye KVKK uyumlu çerez bandı gösterir; piksel yalnızca **"Kabul et"** denirse yüklenir.
+
+Gönderilen olaylar: `PageView`, `ViewContent` (ürün sayfası), `AddToCart`, `AddToWishlist`, `Search`, `InitiateCheckout` (ödeme sayfası), `Purchase` (sipariş WhatsApp'a aktarıldığında; `eventID` = sipariş no). Ürün kimliği (`content_ids`) ürünün slug'ıdır. Doğrulamak için Chrome'a **Meta Pixel Helper** eklentisini kurup siteyi gez.
+
+## Shopify ve Meta katalog dışa aktarımı
+```
+python3 tools/disa_aktar.py
+```
+- `disa-aktarim/shopify-urunler.csv` → Shopify yönetici → Ürünler → **İçe aktar**. Renk × beden varyantları, eski fiyat, görseller dahil. İleride mağazayı Shopify'a taşımak için veriler hazır kalır.
+- `disa-aktarim/meta-katalog.csv` → Meta Commerce Manager → Katalog → Veri kaynakları → **Planlanmış akış** olarak şu adres verilebilir: `https://evrenguless.github.io/modepario/disa-aktarim/meta-katalog.csv` (dinamik / katalog reklamları için).
+
+`main` dalında `content/` değişince GitHub Actions (`.github/workflows/disa-aktar.yml`) bu iki dosyayı otomatik yeniler.
 
 ## Siparişler nasıl alınır?
-Müşteri ödeme sayfasını doldurunca sipariş özeti hazır bir mesajla WhatsApp'ta açılır ve `config.whatsapp` numarasına gönderilir. Online kart ödemesi için Shopier / iyzico / PayTR'den alınan ödeme linki `config.paymentLink` alanına yazılınca ödeme sayfasında "Online kredi kartı" seçeneği açılır.
+Müşteri ödeme sayfasını doldurunca sipariş özeti hazır bir mesajla WhatsApp'ta açılır ve ayarlardaki WhatsApp numarasına gönderilir. Online kart ödemesi için Shopier / iyzico / PayTR'den alınan ödeme linki ayarlardaki **Online ödeme linki** alanına yazılınca ödeme sayfasında "Kartla öde" seçeneği açılır.
+
+## Teknik not
+Sayfalar `assets/js/data.js` ile `content/*.json` dosyalarını okur ve `window.MODEPARIO` nesnesini kurar, ardından `assets/js/app.js` sayfayı çizer. Siteyi yerelde denemek için dosyayı çift tıklayarak değil, bir sunucuyla aç: `python3 -m http.server` → http://localhost:8000
 
 ## Yayına almadan önce
 - `bilgi.html` içindeki sarı işaretli alanları (unvan, adres, vergi no, kargo firması) doldurun; yasal metinleri bir hukukçuya kontrol ettirin.
-- `data.js` içindeki WhatsApp numarasını, kargo ve iade koşullarını gerçek bilgilerle güncelleyin.
+- Panelden WhatsApp numarasını, fiyatları, kargo ve iade koşullarını gerçek bilgilerle güncelleyin.

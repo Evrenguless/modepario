@@ -1,0 +1,19 @@
+{
+  "brand": "MODEPARIO",
+  "currency": "TRY",
+  "whatsapp": "905000000000",
+  "email": "siparis@modepario.com",
+  "instagram": "https://instagram.com/modepario",
+  "announcements": [
+    "Kapıda nakit veya kartla ödeme",
+    "1.500 TL ve üzeri siparişlerde ücretsiz kargo",
+    "14 gün içinde kolay iade ve değişim"
+  ],
+  "freeShippingThreshold": 1500,
+  "shippingFee": 89,
+  "cashOnDelivery": true,
+  "codFee": 0,
+  "dispatchText": "1–3 iş günü içinde kargoda.",
+  "paymentLink": "",
+  "metaPixelId": ""
+}

@@ -1,0 +1,757 @@
+[
+  {
+    "id": 1,
+    "active": true,
+    "slug": "latex-3-sira-agrafli-bel-korsesi",
+    "name": "Latex 3 Sıra Agraflı Bel Korsesi",
+    "subtitle": "Ek sargı bantlı, 3 kademe agraf",
+    "category": "bel-korsesi",
+    "price": 749,
+    "compareAt": 999,
+    "badge": "Çok satan",
+    "bestSeller": true,
+    "isNew": false,
+    "images": [
+      "assets/images/urunler/latex-3-sira-agrafli-bel-korsesi-1.webp"
+    ],
+    "colors": [
+      {
+        "name": "Siyah",
+        "hex": "#1e1b18",
+        "image": ""
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "soldOut": [],
+    "desc": "Latex iç yüzeyi ve ek sargı bandıyla belde ekstra kavrama sağlayan, 3 sıra agraflı bel korsesi. Kıyafet altında incelen bir bel hattı için.",
+    "features": [
+      "3 sıra agraf",
+      "Ek sargı bandı",
+      "Latex iç yüzey",
+      "Esnek balenler"
+    ],
+    "details": [
+      "Bel ve karın bölgesini sıkılaştırır",
+      "Agraf sırasıyla sıkılık ayarlanır",
+      "Balenler kıvrılmayı önler"
+    ],
+    "fabric": "Dış: Poliamid / Elastan. İç: Doğal latex.",
+    "care": "Elde, ılık suda yıkayın. Makinede yıkamayın, kurutucuya atmayın.",
+    "pairs": [
+      "kadin-dikissiz-korse-atlet",
+      "sizdirmaz-regl-kulodu"
+    ]
+  },
+  {
+    "id": 2,
+    "active": true,
+    "slug": "lohusa-bel-korsesi",
+    "name": "Lohusa Bel Korsesi",
+    "subtitle": "Doğum sonrası destek, nefes alan doku",
+    "category": "bel-korsesi",
+    "price": 649,
+    "compareAt": 849,
+    "badge": "",
+    "bestSeller": false,
+    "isNew": true,
+    "images": [
+      "assets/images/urunler/lohusa-bel-korsesi-1.webp"
+    ],
+    "colors": [
+      {
+        "name": "Ten",
+        "hex": "#d9bfa6",
+        "image": ""
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "soldOut": [],
+    "desc": "Doğum sonrası dönemde karın ve bele nazik destek veren, delikli nefes alan dokulu lohusa korsesi.",
+    "features": [
+      "Delikli nefes alan doku",
+      "Ön agraf kapama",
+      "Yumuşak kenarlar"
+    ],
+    "details": [
+      "Karın bölgesini destekler",
+      "Gün içinde rahat kullanım",
+      "Kıyafet altında belli olmaz"
+    ],
+    "fabric": "Poliamid / Elastan / Pamuk karışımı.",
+    "care": "30°C hassas programda, file içinde yıkayın.",
+    "pairs": [
+      "sizdirmaz-regl-kulodu",
+      "kadin-dikissiz-korse-atlet"
+    ]
+  },
+  {
+    "id": 3,
+    "active": true,
+    "slug": "sarma-kum-saati-bel-korsesi",
+    "name": "Sarma Kum Saati Bel Korsesi",
+    "subtitle": "Cırtlı sarma, ayarlanabilir sıkılık",
+    "category": "bel-korsesi",
+    "price": 599,
+    "compareAt": 799,
+    "badge": "",
+    "bestSeller": false,
+    "isNew": false,
+    "images": [
+      "assets/images/urunler/sarma-kum-saati-bel-korsesi-1.webp"
+    ],
+    "colors": [
+      {
+        "name": "Siyah",
+        "hex": "#1e1b18",
+        "image": ""
+      }
+    ],
+    "sizes": [
+      "Standart",
+      "XL"
+    ],
+    "soldOut": [],
+    "desc": "Bele sarılarak istediğin sıkılıkta cırtla sabitlenen kum saati bel korsesi. Spor ve günlük kullanım için.",
+    "features": [
+      "Cırtlı sarma",
+      "Tek ölçü ayarlı",
+      "Terletme etkisi"
+    ],
+    "details": [
+      "Sıkılığı her kullanımda ayarlanır",
+      "Spor sırasında kullanılabilir"
+    ],
+    "fabric": "Neopren / Poliamid.",
+    "care": "Elde, ılık suda yıkayın.",
+    "pairs": [
+      "kadin-dikissiz-korse-atlet",
+      "iyonizer-korse-kulot"
+    ]
+  },
+  {
+    "id": 4,
+    "active": true,
+    "slug": "iyonizer-body-korse",
+    "name": "İyonizer Body Korse",
+    "subtitle": "Ön agraflı, askılı tam vücut",
+    "category": "iyonizer",
+    "price": 999,
+    "compareAt": 1299,
+    "badge": "Çok satan",
+    "bestSeller": true,
+    "isNew": false,
+    "images": [
+      "assets/images/urunler/iyonizer-body-korse-1.webp"
+    ],
+    "colors": [
+      {
+        "name": "Ten",
+        "hex": "#d9bfa6",
+        "image": ""
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "soldOut": [],
+    "desc": "Göğüs altından dize kadar uzanan, ön agraflı iyonizer dokulu body korse. Bel, karın, basen ve bacağı tek parçada toparlar.",
+    "features": [
+      "İyonizer doku",
+      "Ön agraf",
+      "Ayarlı askı",
+      "Dikişsiz örgü"
+    ],
+    "details": [
+      "Tüm vücut hattını toparlar",
+      "Askılar omuza göre ayarlanır",
+      "Elbise altında iz bırakmaz"
+    ],
+    "fabric": "Poliamid / Elastan, iyonizer iplik.",
+    "care": "30°C hassas programda, file içinde yıkayın.",
+    "pairs": [
+      "kadin-dikissiz-korse-atlet",
+      "sizdirmaz-regl-kulodu"
+    ]
+  },
+  {
+    "id": 5,
+    "active": true,
+    "slug": "iyonizer-korse-kulot",
+    "name": "İyonizer Korse Külot",
+    "subtitle": "Yüksek bel, dikişsiz",
+    "category": "iyonizer",
+    "price": 799,
+    "compareAt": 999,
+    "badge": "",
+    "bestSeller": true,
+    "isNew": false,
+    "images": [
+      "assets/images/urunler/iyonizer-korse-kulot-1.webp"
+    ],
+    "colors": [
+      {
+        "name": "Ten",
+        "hex": "#d9bfa6",
+        "image": ""
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "soldOut": [],
+    "desc": "Göbek üstüne uzanan yüksek bel formuyla karın ve basen bölgesini toparlayan iyonizer dokulu korse külot.",
+    "features": [
+      "Yüksek bel",
+      "İyonizer doku",
+      "Dikişsiz örgü"
+    ],
+    "details": [
+      "Karın ve basen bölgesini toparlar",
+      "Kıvrılmayan bel bandı"
+    ],
+    "fabric": "Poliamid / Elastan, iyonizer iplik.",
+    "care": "30°C hassas programda yıkayın.",
+    "pairs": [
+      "kadin-dikissiz-korse-atlet",
+      "dik-durus-sutyeni"
+    ]
+  },
+  {
+    "id": 6,
+    "active": true,
+    "slug": "iyonizer-sort-korse",
+    "name": "İyonizer Şort Korse",
+    "subtitle": "Yüksek bel, diz üstü paça",
+    "category": "iyonizer",
+    "price": 849,
+    "compareAt": 1099,
+    "badge": "",
+    "bestSeller": false,
+    "isNew": true,
+    "images": [
+      "assets/images/urunler/iyonizer-sort-korse-1.webp"
+    ],
+    "colors": [
+      {
+        "name": "Ten",
+        "hex": "#d9bfa6",
+        "image": ""
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "soldOut": [],
+    "desc": "Belden diz üstüne kadar toparlayan, iyonizer dokulu yüksek bel şort korse. Elbise ve etek altında sürtünmeyi de önler.",
+    "features": [
+      "Yüksek bel",
+      "Diz üstü paça",
+      "İyonizer doku"
+    ],
+    "details": [
+      "Bel, basen ve bacağı toparlar",
+      "Bacak arası sürtünmeyi önler"
+    ],
+    "fabric": "Poliamid / Elastan, iyonizer iplik.",
+    "care": "30°C hassas programda yıkayın.",
+    "pairs": [
+      "kadin-dikissiz-korse-atlet",
+      "dik-durus-sutyeni"
+    ]
+  },
+  {
+    "id": 7,
+    "active": true,
+    "slug": "dik-durus-sutyeni",
+    "name": "Dik Duruş Sütyeni",
+    "subtitle": "Önden kopçalı, sırt destekli",
+    "category": "durus-destegi",
+    "price": 899,
+    "compareAt": 999,
+    "badge": "Yeni",
+    "bestSeller": true,
+    "isNew": true,
+    "images": [
+      "assets/images/urunler/dik-durus-sutyeni-1.webp"
+    ],
+    "colors": [
+      {
+        "name": "Leopar",
+        "hex": "#7a5c45",
+        "image": ""
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "soldOut": [],
+    "desc": "Önden kopçalı, sırt destekli ve telsiz tasarıma sahip toparlayıcı sütyen. Omuzları geriye alarak dik duruşa yardımcı olur.",
+    "features": [
+      "Önden kopça",
+      "Sırt desteği",
+      "Telsiz",
+      "Geniş askı"
+    ],
+    "details": [
+      "Omuzları geriye alır",
+      "Kolay takılıp çıkarılır",
+      "Gün boyu rahat"
+    ],
+    "fabric": "Poliamid / Elastan.",
+    "care": "30°C hassas programda, kopçaları kapatarak yıkayın.",
+    "pairs": [
+      "iyonizer-korse-kulot",
+      "kadin-dikissiz-korse-atlet"
+    ]
+  },
+  {
+    "id": 8,
+    "active": true,
+    "slug": "durus-duzeltici-basic",
+    "name": "Duruş Düzeltici Basic",
+    "subtitle": "Kıyafet altına, unisex",
+    "category": "durus-destegi",
+    "price": 449,
+    "compareAt": 599,
+    "badge": "",
+    "bestSeller": false,
+    "isNew": false,
+    "images": [
+      "assets/images/urunler/durus-duzeltici-basic-1.webp"
+    ],
+    "colors": [
+      {
+        "name": "Siyah",
+        "hex": "#1e1b18",
+        "image": ""
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "soldOut": [],
+    "desc": "Omuzları nazikçe geriye çeken, kıyafet altına takılabilen hafif duruş düzeltici. Masa başı çalışanlar için.",
+    "features": [
+      "Unisex",
+      "Ayarlanabilir kayışlar",
+      "Hafif yapı"
+    ],
+    "details": [
+      "Omuz ve üst sırtı destekler",
+      "Kıyafet altında belli olmaz"
+    ],
+    "fabric": "Neopren / Poliamid.",
+    "care": "Elde, ılık suda yıkayın.",
+    "pairs": [
+      "isik-gecirmez-uyku-bandi",
+      "erkek-kompresyon-korse-atlet"
+    ]
+  },
+  {
+    "id": 9,
+    "active": true,
+    "slug": "durus-duzeltici-cift-balenli",
+    "name": "Duruş Düzeltici Çift Balenli",
+    "subtitle": "Bel kemerli, güçlü sırt desteği",
+    "category": "durus-destegi",
+    "price": 649,
+    "compareAt": 849,
+    "badge": "",
+    "bestSeller": false,
+    "isNew": false,
+    "images": [
+      "assets/images/urunler/durus-duzeltici-cift-balenli-1.webp"
+    ],
+    "colors": [
+      {
+        "name": "Siyah",
+        "hex": "#1e1b18",
+        "image": ""
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "soldOut": [],
+    "desc": "Çift balen ve bel kemeriyle omuzdan bele kadar sırtı destekleyen güçlü duruş düzeltici.",
+    "features": [
+      "Çift balen",
+      "Bel kemeri",
+      "Unisex"
+    ],
+    "details": [
+      "Omuz ve bel desteği bir arada",
+      "Kayışlar kişiye göre ayarlanır"
+    ],
+    "fabric": "Neopren / Poliamid, metal balen.",
+    "care": "Elde, ılık suda yıkayın.",
+    "pairs": [
+      "isik-gecirmez-uyku-bandi",
+      "erkek-kompresyon-korse-atlet"
+    ]
+  },
+  {
+    "id": 10,
+    "active": true,
+    "slug": "kislik-pelus-diz-ustu-corap",
+    "name": "Kışlık Peluş Diz Üstü Çorap",
+    "subtitle": "Yumuşak peluş, ev ve uyku",
+    "category": "termal",
+    "price": 299,
+    "compareAt": 399,
+    "badge": "",
+    "bestSeller": false,
+    "isNew": true,
+    "images": [
+      "assets/images/urunler/kislik-pelus-diz-ustu-corap-1.webp"
+    ],
+    "colors": [
+      {
+        "name": "Kahve",
+        "hex": "#6b4a36",
+        "image": ""
+      }
+    ],
+    "sizes": [
+      "Standart"
+    ],
+    "soldOut": [],
+    "desc": "Diz üstüne kadar uzanan, yumuşacık peluş dokulu kışlık çorap. Evde ve uykuda sıcak tutar.",
+    "features": [
+      "Peluş doku",
+      "Diz üstü boy",
+      "Tek ölçü"
+    ],
+    "details": [
+      "Ayak ve bacağı sıcak tutar",
+      "Kaymayan bant"
+    ],
+    "fabric": "Polyester peluş.",
+    "care": "30°C'de, ters çevirerek yıkayın.",
+    "pairs": [
+      "pelus-termal-kulotlu-corap",
+      "isik-gecirmez-uyku-bandi"
+    ]
+  },
+  {
+    "id": 11,
+    "active": true,
+    "slug": "pelus-termal-kulotlu-corap",
+    "name": "Peluş Termal Külotlu Çorap",
+    "subtitle": "İçi peluş, dışı ince görünüm",
+    "category": "termal",
+    "price": 349,
+    "compareAt": 449,
+    "badge": "",
+    "bestSeller": true,
+    "isNew": false,
+    "images": [
+      "assets/images/urunler/pelus-termal-kulotlu-corap-1.webp"
+    ],
+    "colors": [
+      {
+        "name": "Siyah",
+        "hex": "#1e1b18",
+        "image": ""
+      }
+    ],
+    "sizes": [
+      "Standart",
+      "XL"
+    ],
+    "soldOut": [],
+    "desc": "Dışarıdan ince çorap görünümünde, içi peluş astarlı termal külotlu çorap. Etek ve elbiseyle kışın rahat.",
+    "features": [
+      "İçi peluş",
+      "Yüksek bel",
+      "İnce görünüm"
+    ],
+    "details": [
+      "Soğukta sıcak tutar",
+      "Kaçmaya dayanıklı"
+    ],
+    "fabric": "Poliamid / Elastan, polyester peluş astar.",
+    "care": "30°C hassas programda yıkayın.",
+    "pairs": [
+      "kislik-pelus-diz-ustu-corap",
+      "kadin-dikissiz-korse-atlet"
+    ]
+  },
+  {
+    "id": 12,
+    "active": true,
+    "slug": "sardonlu-termal-iclik-takimi",
+    "name": "Şardonlu Termal İçlik Takımı",
+    "subtitle": "Üst + alt, erkek",
+    "category": "termal",
+    "price": 749,
+    "compareAt": 949,
+    "badge": "",
+    "bestSeller": false,
+    "isNew": false,
+    "images": [
+      "assets/images/urunler/sardonlu-termal-iclik-takimi-1.webp"
+    ],
+    "colors": [
+      {
+        "name": "Siyah",
+        "hex": "#1e1b18",
+        "image": ""
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "soldOut": [],
+    "desc": "İçi şardonlu, vücuda oturan termal içlik takımı. Kıyafet altında ince kalır, sıcaklığı tutar.",
+    "features": [
+      "Şardonlu iç yüzey",
+      "Üst ve alt takım",
+      "İnce kesim"
+    ],
+    "details": [
+      "Isıyı korur",
+      "Hareketi kısıtlamaz"
+    ],
+    "fabric": "Polyester / Elastan, şardonlu.",
+    "care": "30°C'de yıkayın, ütülemeyin.",
+    "pairs": [
+      "erkek-kompresyon-korse-atlet",
+      "durus-duzeltici-basic"
+    ]
+  },
+  {
+    "id": 13,
+    "active": true,
+    "slug": "kadin-dikissiz-korse-atlet",
+    "name": "Kadın Dikişsiz Korse Atlet",
+    "subtitle": "Karın toparlayıcı, kalın askı",
+    "category": "gunluk-konfor",
+    "price": 549,
+    "compareAt": 699,
+    "badge": "",
+    "bestSeller": true,
+    "isNew": false,
+    "images": [
+      "assets/images/urunler/kadin-dikissiz-korse-atlet-1.webp"
+    ],
+    "colors": [
+      {
+        "name": "Beyaz",
+        "hex": "#f2efe9",
+        "image": ""
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "soldOut": [],
+    "desc": "Karın ve bel bölgesini toparlayan, dikişsiz örgü korse atlet. Tişört ve gömlek altında pürüzsüz görünüm.",
+    "features": [
+      "Dikişsiz örgü",
+      "Kalın askı",
+      "Uzun boy"
+    ],
+    "details": [
+      "Karın bölgesini düzleştirir",
+      "Kıyafet altında iz yapmaz"
+    ],
+    "fabric": "Poliamid / Elastan.",
+    "care": "30°C hassas programda yıkayın.",
+    "pairs": [
+      "iyonizer-korse-kulot",
+      "dik-durus-sutyeni"
+    ]
+  },
+  {
+    "id": 14,
+    "active": true,
+    "slug": "erkek-kompresyon-korse-atlet",
+    "name": "Erkek Kompresyon Korse Atlet",
+    "subtitle": "Göğüs ve karın toparlayıcı",
+    "category": "gunluk-konfor",
+    "price": 599,
+    "compareAt": 799,
+    "badge": "",
+    "bestSeller": false,
+    "isNew": false,
+    "images": [
+      "assets/images/urunler/erkek-kompresyon-korse-atlet-1.webp"
+    ],
+    "colors": [
+      {
+        "name": "Beyaz",
+        "hex": "#f2efe9",
+        "image": ""
+      }
+    ],
+    "sizes": [
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL"
+    ],
+    "soldOut": [],
+    "desc": "Göğüs ve karın bölgesini toparlayan, gömlek altına uygun erkek kompresyon atleti.",
+    "features": [
+      "Kompresyon örgü",
+      "Gömlek altına uygun"
+    ],
+    "details": [
+      "Göğüs ve karın bölgesini düzleştirir",
+      "Dik duruşu destekler"
+    ],
+    "fabric": "Poliamid / Elastan.",
+    "care": "30°C yıkama.",
+    "pairs": [
+      "durus-duzeltici-basic",
+      "sardonlu-termal-iclik-takimi"
+    ]
+  },
+  {
+    "id": 15,
+    "active": true,
+    "slug": "sizdirmaz-regl-kulodu",
+    "name": "Sızdırmaz Regl Külodu",
+    "subtitle": "Yüksek bel, emici katmanlı",
+    "category": "gunluk-konfor",
+    "price": 299,
+    "compareAt": 399,
+    "badge": "Yeni",
+    "bestSeller": false,
+    "isNew": true,
+    "images": [
+      "assets/images/urunler/sizdirmaz-regl-kulodu-1.webp",
+      "assets/images/urunler/sizdirmaz-regl-kulodu-2.webp"
+    ],
+    "colors": [
+      {
+        "name": "Ten",
+        "hex": "#d9bfa6",
+        "image": "assets/images/urunler/sizdirmaz-regl-kulodu-1.webp"
+      },
+      {
+        "name": "Siyah",
+        "hex": "#1e1b18",
+        "image": "assets/images/urunler/sizdirmaz-regl-kulodu-2.webp"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "soldOut": [],
+    "desc": "Emici ve sızdırmaz katmanlı, yüksek bel regl külodu. Regl dönemi ve gece kullanımı için güvenli his.",
+    "features": [
+      "Emici katman",
+      "Sızdırmaz bariyer",
+      "Yüksek bel"
+    ],
+    "details": [
+      "Gece kullanımına uygun",
+      "Yıkanabilir, tekrar kullanılabilir"
+    ],
+    "fabric": "Pamuk / Elastan, emici iç katman.",
+    "care": "Kullanımdan sonra soğuk suda çalkalayıp 30°C'de yıkayın. Yumuşatıcı kullanmayın.",
+    "pairs": [
+      "isik-gecirmez-uyku-bandi",
+      "kislik-pelus-diz-ustu-corap"
+    ]
+  },
+  {
+    "id": 16,
+    "active": true,
+    "slug": "isik-gecirmez-uyku-bandi",
+    "name": "Işık Geçirmez Uyku Bandı",
+    "subtitle": "3D göz boşluklu, yumuşak",
+    "category": "gunluk-konfor",
+    "price": 249,
+    "compareAt": 349,
+    "badge": "",
+    "bestSeller": false,
+    "isNew": false,
+    "images": [
+      "assets/images/urunler/isik-gecirmez-uyku-bandi-1.webp"
+    ],
+    "colors": [
+      {
+        "name": "Siyah",
+        "hex": "#1e1b18",
+        "image": ""
+      }
+    ],
+    "sizes": [
+      "Standart"
+    ],
+    "soldOut": [],
+    "desc": "Gözlere baskı yapmayan 3D boşluklu, ışığı tamamen kesen yumuşak uyku bandı.",
+    "features": [
+      "3D göz boşluğu",
+      "Işık geçirmez",
+      "Ayarlı bant"
+    ],
+    "details": [
+      "Göz kapağına temas etmez",
+      "Seyahatte kolay taşınır"
+    ],
+    "fabric": "Memory foam / Polyester.",
+    "care": "Elde, ılık suda yıkayın.",
+    "pairs": [
+      "kislik-pelus-diz-ustu-corap",
+      "sizdirmaz-regl-kulodu"
+    ]
+  }
+]

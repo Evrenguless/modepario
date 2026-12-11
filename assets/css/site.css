@@ -927,3 +927,20 @@ body.lock .hangtag { opacity: 0; pointer-events: none; }
   /* etiket beden butonlarının üstüne binmesin */
   body.has-hangtag .sizes { padding-right: 58px; }
 }
+
+/* ------------------------------------------------------------------ çerez izni (yalnızca Pixel ID girilince görünür) */
+.cookiebar {
+  position: fixed; z-index: 92; left: 20px; bottom: 20px; max-width: 420px;
+  background: var(--cream); color: var(--ink); padding: 20px 22px;
+  border: 1px solid var(--line); box-shadow: 0 18px 50px rgba(31,43,36,.18);
+  opacity: 0; transform: translateY(16px); transition: .35s var(--ease);
+}
+.cookiebar.show { opacity: 1; transform: none; }
+.cookiebar p { margin: 0 0 14px; font-size: 13.5px; line-height: 1.55; color: var(--muted); }
+.cookiebar p b { display: block; margin-bottom: 4px; color: var(--forest); font-size: 14px; letter-spacing: .02em; }
+.cookiebar a { color: var(--cognac-deep); text-decoration: underline; text-underline-offset: 2px; }
+.cookiebar-btns { display: flex; gap: 10px; }
+.cookiebar-btns .btn { flex: 1; padding: 12px 14px; font-size: 13px; }
+@media (max-width: 900px) {
+  .cookiebar { left: 10px; right: 10px; max-width: none; bottom: calc(env(safe-area-inset-bottom) + 84px); padding: 16px; }
+}
