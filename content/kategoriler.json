@@ -7,13 +7,6 @@
     "tone": "#3d4a3a"
   },
   {
-    "name": "Termal & Kışlık",
-    "slug": "termal",
-    "short": "Termal",
-    "text": "Soğuk günler için sıcak katmanlar.",
-    "tone": "#5a4334"
-  },
-  {
     "name": "Günlük Konfor",
     "slug": "gunluk-konfor",
     "short": "Konfor",
