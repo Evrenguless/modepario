@@ -741,6 +741,7 @@
     ],
     "desc": "Omuzları nazikçe geride tutmaya yardımcı olan ayarlanabilir bir duruş destek bandıdır. Hafif ve nefes alabilen yapısı gün içinde rahat kullanım sunar; ince tasarımı sayesinde kıyafetlerin altında da kullanılabilir. Ayarlanabilir askıları farklı bedenlere uyum sağlar.",
     "fabric": "Ürün, esnek ve nefes alabilen kumaş ile ayarlanabilir destek bantlarından oluşur. Kesin lif oranı ürün etiketinde belirtilmelidir.",
-    "care": "Elde, ılık suda ve nazik deterjanla yıkayın.\nÇamaşır suyu kullanmayın; ürünü ovalamayın veya sıkmayın.\nDüz bir zeminde, gölgede kurutun.\nKurutma makinesinde kurutmayın ve ütülemeyin.\nCırt cırtlı bölümleri yıkamadan önce kapatın."
+    "care": "Elde, ılık suda ve nazik deterjanla yıkayın.\nÇamaşır suyu kullanmayın; ürünü ovalamayın veya sıkmayın.\nDüz bir zeminde, gölgede kurutun.\nKurutma makinesinde kurutmayın ve ütülemeyin.\nCırt cırtlı bölümleri yıkamadan önce kapatın.",
+    "bundleMode": "yok"
   }
 ]

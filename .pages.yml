@@ -83,6 +83,38 @@ content:
         description: İndirim göstermek için satış fiyatından yüksek bir tutar yaz. İndirim yüzdesi otomatik hesaplanır. Boş bırakırsan indirim görünmez.
         options:
           min: 0
+      - name: bundleMode
+        label: Çok al az öde
+        type: select
+        default: genel
+        description: '"Genel" = Çok al az öde sayfasındaki indirimler. "Kampanya yok" = bu ürün sadece tekli fiyatla satılır. "Bu ürüne özel" = aşağıdaki özel indirimler geçerli olur.'
+        options:
+          values:
+            - value: genel
+              label: Genel kampanya
+            - value: yok
+              label: Kampanya yok
+            - value: ozel
+              label: Bu ürüne özel indirim
+      - name: bundleCustom
+        label: Bu ürüne özel indirimler
+        type: object
+        list: true
+        description: 'Sadece "Bu ürüne özel indirim" seçiliyse kullanılır. Ör. Adet 2 → %5, Adet 3 → %10.'
+        fields:
+          - name: qty
+            label: Adet
+            type: number
+            required: true
+            options:
+              min: 2
+          - name: discountPercent
+            label: İndirim (%)
+            type: number
+            required: true
+            options:
+              min: 0
+              max: 90
       - name: badge
         label: Rozet
         type: string

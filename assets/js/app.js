@@ -196,7 +196,7 @@
       if (ex) ex.qty += qty; else this.lines.push({ key, id, color, size, qty });
       this.save();
       const p = prodById(id);
-      if (p) pixel.track("AddToCart", { content_ids: [p.slug], content_name: p.name, content_type: "product", contents: [pixel.item(p, qty, size)], value: Math.round(p.price * qty * (1 - bundleRate(qty))) });
+      if (p) pixel.track("AddToCart", { content_ids: [p.slug], content_name: p.name, content_type: "product", contents: [pixel.item(p, qty, size)], value: Math.round(p.price * qty * (1 - bundleRate(qty, p))) });
     },
     setQty(key, qty) {
       const l = this.lines.find((x) => x.key === key);
@@ -210,9 +210,9 @@
   };
 
   // "Çok al az öde": aynı üründen toplam adet arttıkça indirim oranı yükselir (farklı renk/beden birlikte sayılır).
-  function bundleRate(qty) {
+  function bundleRate(qty, p) {
     let r = 0;
-    for (const b of D.bundles || []) if (qty >= b.qty) r = b.discount;
+    for (const b of (p ? p.bundles : D.bundles) || []) if (qty >= b.qty) r = b.discount;
     return r;
   }
   function totals(lines = cart.lines) {
@@ -222,7 +222,7 @@
     const rows = lines.map((l) => {
       const p = prodById(l.id);
       const gross = p.price * l.qty;
-      const rate = bundleRate(perProduct[l.id]);
+      const rate = bundleRate(perProduct[l.id], p);
       const off = Math.round(gross * rate);
       subtotal += gross; discount += off;
       return { ...l, p, gross, rate, net: gross - off };
@@ -577,7 +577,7 @@
   /* ------------------------------------------------------------------ price tag */
   // Fiyat kutusu + 2'li paket şeridi ("2 alana %14 indirim · 644 TL")
   const dealOf = (p) => {
-    const b = (D.bundles || []).filter((x) => x.discount > 0).sort((a, b) => a.qty - b.qty)[0];
+    const b = (p.bundles || []).filter((x) => x.discount > 0).sort((a, b) => a.qty - b.qty)[0];
     return b ? { qty: b.qty, pct: Math.round(b.discount * 100), unit: p.price * (1 - b.discount) } : null;
   };
   const priceTag = (p, big) => {
@@ -1007,8 +1007,8 @@
           <p class="opt-error" id="sizeErr" role="alert"></p>
           ${!recSize && (p.sizes || []).length > 1 ? `<p style="font-size:13px;color:var(--muted);margin:6px 0 0">Bedeninden emin değil misin? <a class="link-line" style="letter-spacing:.06em" href="#" data-open="sizefinder">Bedenini bul</a></p>` : ""}` : ""}
 
-          ${(D.bundles || []).length > 1 ? `<div class="opt-head" style="margin-top:30px">Çok al az öde</div>
-          <div class="bundles">${D.bundles.map((b) => {
+          ${(p.bundles || []).filter((b) => b.discount > 0).length ? `<div class="opt-head" style="margin-top:30px">Çok al az öde</div>
+          <div class="bundles">${p.bundles.map((b) => {
             const gross = p.price * b.qty, net = Math.round(gross * (1 - b.discount));
             return `<button class="bundle ${b.qty === 1 ? "on" : ""}" data-bundle="${b.qty}">${b.qty === 2 ? `<span class="bundle-flag">Çok tercih edilen</span>` : b.qty === 3 ? `<span class="bundle-flag" style="background:var(--forest)">En avantajlı</span>` : ""}<span class="radio"></span><span><b>${esc(b.label)}</b>${b.discount ? `<span class="tag">%${Math.round(b.discount * 100)} İNDİRİM</span>` : ""}<small>${b.discount ? `Adet başı ${money(net / b.qty)} · ${money(gross - net)} kazanç` : esc(b.note)}</small></span><span class="bundle-price">${b.discount ? `<s>${money(gross)}</s>` : ""}${money(net)}</span></button>`;
           }).join("")}</div>
@@ -1162,7 +1162,7 @@
 
     // options
     const refresh = () => {
-      const b = (D.bundles || []).find((x) => x.qty === state.bundle) || { qty: 1, discount: 0 };
+      const b = (p.bundles || []).find((x) => x.qty === state.bundle) || { qty: 1, discount: 0 };
       const total = Math.round(p.price * b.qty * (1 - b.discount));
       $("#addPrice").textContent = money(total);
       $("#stickyMeta").textContent = `${state.size ? `${state.size} · ` : ""}${money(total)}`;

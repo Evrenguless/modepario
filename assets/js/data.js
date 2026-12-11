@@ -48,6 +48,27 @@
     .replace(/ı/g, "i").replace(/ğ/g, "g").replace(/ü/g, "u").replace(/ş/g, "s").replace(/ö/g, "o").replace(/ç/g, "c")
     .normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 
+  // "Çok al az öde" kademeleri: { qty, discount (0–0.9), label, note }
+  function normBundles(arr) {
+    const out = list(arr).filter(Boolean)
+      .map((b) => ({ ...b, qty: Math.max(1, Math.round(num(b.qty, 1))), discount: Math.min(90, Math.max(0, num(b.discountPercent, 0))) / 100 }))
+      .sort((a, b) => a.qty - b.qty);
+    return out.filter((b, i) => i === 0 || b.qty !== out[i - 1].qty);
+  }
+  // Ürüne göre kampanya: genel (varsayılan) · yok · ozel
+  function bundlesFor(p, global) {
+    const mode = String(p.bundleMode || "genel").toLowerCase();
+    if (mode === "yok") return [];
+    if (mode !== "ozel") return global;
+    const custom = normBundles(p.bundleCustom).filter((b) => b.qty > 1);
+    if (!custom.length) return [];
+    const base = global.find((g) => g.qty === 1) || { qty: 1, label: "1 Adet", note: "Standart fiyat" };
+    return [{ ...base, qty: 1, discount: 0 }, ...custom.map((b) => {
+      const g = global.find((x) => x.qty === b.qty) || {};
+      return { label: g.label || `${b.qty} Adet`, note: g.note || "", ...b };
+    })];
+  }
+
   function product(p, used, fixed) {
     const images = list(p.images).map(asset);
     const colors = list(p.colors).filter((c) => c && c.name).map((c) => {
@@ -121,15 +142,14 @@
     const prods = raw.map((p) => product(p, used, fixed));
     const catSlugs = new Set(list(categories).map((c) => c && c.slug));
     prods.forEach((p) => { if (!catSlugs.has(p.category)) console.warn(`[MODEPARIO] "${p.name}" ürününün kategorisi bulunamadı: "${p.category}"`); });
+    const globalBundles = normBundles(bundles);
     const L = Object.fromEntries(Object.entries(legal || {}).map(([k, v]) => [k, String(v ?? "").trim()]));
     window.MODEPARIO = {
       config,
       legal: { ...L, eposta: L.eposta || String(s.email || "").trim() },
       categories: list(categories).filter((c) => c && c.slug && c.active !== false),
-      bundles: list(bundles)
-        .map((b) => ({ ...b, qty: Math.max(1, Math.round(num(b.qty, 1))), discount: Math.min(90, Math.max(0, num(b.discountPercent, 0))) / 100 }))
-        .sort((a, b) => a.qty - b.qty),
-      products: prods,
+      bundles: globalBundles,
+      products: prods.map((p) => ({ ...p, bundles: bundlesFor(p, globalBundles) })),
       reviews: list(reviews).filter((r) => r && r.product && r.text && r.published !== false)
         .map((r) => ({ ...r, product: slugify(r.product), rating: Math.min(5, Math.max(1, Math.round(num(r.rating, 5)))), photos: list(r.photos).map(asset) })),
       sizeGuide: {
