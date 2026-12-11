@@ -285,7 +285,10 @@
     "bestSeller": true,
     "isNew": true,
     "images": [
-      "assets/images/urunler/dik-durus-sutyeni-1.webp"
+      "assets/images/urunler/dik-durus-sutyeni-1.webp",
+      "assets/images/urunler/leosirt.png",
+      "assets/images/urunler/s-cak-is-kl-siyah-shapewear-portresi-1.png",
+      "assets/images/urunler/siyahsirt-1.png"
     ],
     "colors": [
       {
