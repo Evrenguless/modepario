@@ -982,3 +982,13 @@ body.lock .hangtag { opacity: 0; pointer-events: none; }
 /* masaüstü: askılı etiket içeriğin üstüne binmesin */
 @media (min-width: 901px) { body.has-hangtag .buy { padding-right: 64px; } }
 body[data-page="product"] .wa-float { display: none; }
+
+/* tahmini teslim (ürün sayfası) */
+.eta { display: flex; align-items: center; gap: 14px; margin: 18px 0 22px; padding: 14px 16px; background: var(--paper); border-left: 3px solid var(--ok); }
+.eta-ic { width: 38px; height: 38px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--cream); color: var(--ok); }
+.eta-ic .icon { width: 20px; height: 20px; }
+.eta p { margin: 0; }
+.eta-main { font-size: 14.5px; color: var(--ink); }
+.eta-main b { font-weight: 600; }
+.eta-sub { font-size: 12.5px; color: var(--muted); margin-top: 3px !important; }
+.eta-sub b { color: var(--ink); font-weight: 600; }

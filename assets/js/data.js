@@ -106,6 +106,12 @@
       codFee: num(s.codFee, 0),
       cashOnDelivery: s.cashOnDelivery !== false,
       metaPixelId: String(s.metaPixelId || "").replace(/\D/g, ""),
+      deliveryEstimate: s.deliveryEstimate !== false,
+      cutoffHour: s.cutoffHour === "" || s.cutoffHour == null ? null : Math.min(23, Math.max(0, num(s.cutoffHour, 14))),
+      dispatchDays: Math.max(0, Math.round(num(s.dispatchDays, 1))),
+      deliveryMin: Math.max(0, Math.round(num(s.deliveryMin, 1))),
+      deliveryMax: Math.max(0, Math.round(num(s.deliveryMax, 3))),
+      holidays: list(s.holidays).map((d) => String(d).slice(0, 10)),
       editorialImage: asset(s.editorialImage) || undefined,
     };
     const raw = list(products).filter((p) => p && p.active !== false && p.name);

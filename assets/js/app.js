@@ -133,6 +133,56 @@
   }
   const imageCount = (p) => (p.images || []).length || 3;
 
+
+  /* ------------------------------------------------------------------ tahmini teslim */
+  // Türkiye saatine göre: hafta sonu + sabit resmi tatiller + paneldeki bayram günleri iş günü sayılmaz.
+  const TR_MONTHS = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+  const TR_DAYS = ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"];
+  const trNow = () => {
+    const parts = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Istanbul", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false })
+      .formatToParts(new Date()).map((x) => [x.type, x.value]));
+    return { date: new Date(Date.UTC(+parts.year, +parts.month - 1, +parts.day)), h: +parts.hour % 24, m: +parts.minute };
+  };
+  const iso = (d) => d.toISOString().slice(0, 10);
+  const addDays = (d, n) => new Date(d.getTime() + n * 864e5);
+  const isWorkday = (d) => {
+    const wd = d.getUTCDay();
+    if (wd === 0 || wd === 6) return false;
+    const md = iso(d).slice(5);
+    if (["01-01", "04-23", "05-01", "05-19", "07-15", "08-30", "10-29"].includes(md)) return false;
+    return !(C.holidays || []).includes(iso(d));
+  };
+  const nextWorkday = (d, n) => { let x = d; while (n > 0) { x = addDays(x, 1); if (isWorkday(x)) n--; } return x; };
+  function deliveryEstimate() {
+    const now = trNow();
+    const sameDay = C.cutoffHour != null && isWorkday(now.date) && now.h < C.cutoffHour;
+    const ship = sameDay ? now.date : nextWorkday(now.date, Math.max(1, C.dispatchDays || 1));
+    const from = nextWorkday(ship, C.deliveryMin), to = nextWorkday(ship, Math.max(C.deliveryMin, C.deliveryMax));
+    const left = sameDay ? (C.cutoffHour * 60) - (now.h * 60 + now.m) : 0;
+    return { sameDay, ship, from, to, left, today: now.date };
+  }
+  const dayName = (d, today) => { const diff = Math.round((d - today) / 864e5); return diff === 0 ? "bugün" : diff === 1 ? "yarın" : TR_DAYS[d.getUTCDay()]; };
+  const rangeText = (a, b) => {
+    if (iso(a) === iso(b)) return `${a.getUTCDate()} ${TR_MONTHS[a.getUTCMonth()]} ${TR_DAYS[a.getUTCDay()]}`;
+    return a.getUTCMonth() === b.getUTCMonth()
+      ? `${a.getUTCDate()} – ${b.getUTCDate()} ${TR_MONTHS[a.getUTCMonth()]}`
+      : `${a.getUTCDate()} ${TR_MONTHS[a.getUTCMonth()]} – ${b.getUTCDate()} ${TR_MONTHS[b.getUTCMonth()]}`;
+  };
+  function etaHTML() {
+    if (!C.deliveryEstimate) return `<div class="ship-note">${I.truck}<span><b>${esc(C.dispatchText || "1–3 iş günü içinde kargoda.")}</b> ${C.cashOnDelivery ? "Kapıda ödeme seçeneğiyle." : ""}</span></div>`;
+    const e = deliveryEstimate();
+    const hh = Math.floor(e.left / 60), mm = e.left % 60;
+    const hm = hh ? `${hh} saat${mm ? ` ${mm} dk` : ""}` : `${mm} dk`;
+    const shipLine = e.sameDay
+      ? `<b>${hm}</b> içinde sipariş verirsen <b>bugün kargoda</b>`
+      : `Siparişin <b>${dayName(e.ship, e.today)}</b> kargoya verilir`;
+    return `<div class="eta" id="eta">
+        <span class="eta-ic">${I.truck}</span>
+        <div><p class="eta-main">Tahmini teslim: <b>${rangeText(e.from, e.to)}</b></p>
+        <p class="eta-sub">${shipLine}${C.cashOnDelivery ? " · Kapıda ödeme" : ""}</p></div>
+      </div>`;
+  }
+
   /* ------------------------------------------------------------------ cart */
   const CART_KEY = "modepario-cart-v3";
   const cart = {
@@ -886,6 +936,7 @@
     if (!p) { pages.notfound(true); return; }
     const cat = catBy(p.category);
     document.title = `${p.name} | ${C.brand}`;
+    setInterval(() => { const el = $("#eta"); if (el) el.outerHTML = etaHTML(); }, 60000);
     pixel.track("ViewContent", { content_ids: [p.slug], content_name: p.name, content_type: "product", content_category: cat ? cat.name : "", value: p.price });
     $('meta[name="description"]')?.setAttribute("content", p.desc);
     const rec = store.get("modepario-size", null);
@@ -936,7 +987,7 @@
           ${p.subtitle ? `<p class="buy-sub">${esc(p.subtitle)}</p>` : ""}
           ${rt ? `<a class="buy-rate" href="#yorumlar">${starsHTML(rt.avg)}<b>${rt.avg.toFixed(1)}</b><span>${rt.n} yorum</span></a>` : ""}
           ${priceTag(p, true)}
-          <div class="ship-note">${I.truck}<span><b>${esc(C.dispatchText || "1–3 iş günü içinde kargoda.")}</b> ${C.cashOnDelivery ? "Kapıda ödeme seçeneğiyle." : ""}</span></div>
+          ${etaHTML()}
           <div class="perks">${perks.map(([ic, a, b]) => `<div>${I[ic] || ""}<span><b>${esc(a)}</b>${esc(b)}</span></div>`).join("")}</div>
 
           ${(p.colors || []).length ? `<div class="opt-head">Renk <span id="colorName">${esc(p.colors[0].name)}</span></div>
