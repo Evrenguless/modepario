@@ -26,6 +26,19 @@ Mevcut Shopify mağazası yalnızca arka ofis olarak kullanılacak (aynı şirke
 **Bağımsız sitede reklam önerisi (bağlantı kurulana kadar):** "Purchase" yerine InitiateCheckout hedefi
 veya WhatsApp mesaj kampanyası (sitedeki Purchase, müşteri WhatsApp'ı açınca sayılır; gerçek satış değildir).
 
+## Tasarım — yapılacaklar (sırada)
+- **Tahmini teslim tarihi** (ürün sayfası): "Bugün sipariş verirsen 15–17 Aralık arası kapında";
+  hafta sonu/resmi tatil hesaplı, kargoya veriliş ve teslim süreleri panelden.
+- **Ürüne göre beden sistemi** (BEKLEMEDE — gerçek beden tabloları gelince):
+  - Müşteri bedenini değil **ölçülerini** bir kez kaydeder (boy, kilo; isteğe bağlı göğüs/bel/basen).
+  - Her ürüne panelden **beden grubu** seçilir; her grubun kendi beden tablosu olur:
+    Üst (sütyen, atlet, duruş düzeltici) · Alt/korse (bel korsesi, korse külot, şort korse, regl külodu) ·
+    Tam vücut (body korse) · Tek beden (çorap, uyku bandı) · ileride Dış giyim (mont, pantolon).
+  - Askılı "Bedenini bul" etiketi ve öneri her ürün için kendi grubundan hesaplanır;
+    müşterinin bir üründe seçtiği beden o grup için hatırlanır.
+  - **"Bedenime uygun olanlar" filtresi** bu sisteme bağlı (her ürün kendi grubuna göre; tükenen bedenler ayıklanır).
+  - Gerekenler: tedarikçinin ürün tipi bazında gerçek beden tabloları (şu an genel, tahmini tablo var).
+
 ## Açık işler
 - Gerçek WhatsApp numarası, `bilgi.html` şirket/yasal bilgileri, ürün fiyatlarının onayı
 - Meta Pixel ID, alan adı (domain), ek ürün görselleri
