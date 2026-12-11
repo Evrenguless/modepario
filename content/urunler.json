@@ -719,5 +719,28 @@
       "kislik-pelus-diz-ustu-corap",
       "sizdirmaz-regl-kulodu"
     ]
+  },
+  {
+    "active": true,
+    "name": "Duruş Düzeltici Omuz Dikleştirici Bant",
+    "slug": "durus-duzlestirici-omuz-diklestirici-bant",
+    "id": 17,
+    "subtitle": "çift omuzlu askılı hafif bant omuzları nazikçe geriye çeker gün içinde daha dik durmayı sağlar",
+    "category": "durus-destegi",
+    "price": 700,
+    "compareAt": 1000,
+    "badge": "Fırsat",
+    "bestSeller": true,
+    "isNew": true,
+    "images": [
+      "assets/images/urunler/dikdur1.png",
+      "assets/images/urunler/dikdur2.png"
+    ],
+    "sizes": [
+      "Standart"
+    ],
+    "desc": "Omuzları nazikçe geride tutmaya yardımcı olan ayarlanabilir bir duruş destek bandıdır. Hafif ve nefes alabilen yapısı gün içinde rahat kullanım sunar; ince tasarımı sayesinde kıyafetlerin altında da kullanılabilir. Ayarlanabilir askıları farklı bedenlere uyum sağlar.",
+    "fabric": "Ürün, esnek ve nefes alabilen kumaş ile ayarlanabilir destek bantlarından oluşur. Kesin lif oranı ürün etiketinde belirtilmelidir.",
+    "care": "Elde, ılık suda ve nazik deterjanla yıkayın.\nÇamaşır suyu kullanmayın; ürünü ovalamayın veya sıkmayın.\nDüz bir zeminde, gölgede kurutun.\nKurutma makinesinde kurutmayın ve ütülemeyin.\nCırt cırtlı bölümleri yıkamadan önce kapatın."
   }
 ]
