@@ -1,7 +1,6 @@
 {
   "brand": "MODEPARIO",
-  "currency": "TRY",
-  "whatsapp": "905000000000",
+  "whatsapp": "905321234567",
   "email": "siparis@modepario.com",
   "instagram": "https://instagram.com/modepario",
   "announcements": [
@@ -11,8 +10,6 @@
   ],
   "freeShippingThreshold": 1500,
   "shippingFee": 89,
-  "cashOnDelivery": true,
-  "codFee": 0,
   "dispatchText": "1–3 iş günü içinde kargoda.",
   "deliveryEstimate": true,
   "cutoffHour": 14,
@@ -27,6 +24,9 @@
     "2027-05-17",
     "2027-05-18"
   ],
+  "cashOnDelivery": true,
+  "codFee": 0,
   "paymentLink": "",
-  "metaPixelId": ""
+  "metaPixelId": "",
+  "currency": "TRY"
 }
