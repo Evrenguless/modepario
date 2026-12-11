@@ -1,9 +1,9 @@
 [
   {
-    "id": 1,
     "active": true,
-    "slug": "latex-3-sira-agrafli-bel-korsesi",
     "name": "Latex 3 Sıra Agraflı Bel Korsesi",
+    "slug": "latex-3-sira-agrafli-bel-korsesi",
+    "id": 1,
     "subtitle": "Ek sargı bantlı, 3 kademe agraf",
     "category": "bel-korsesi",
     "price": 749,
@@ -17,8 +17,7 @@
     "colors": [
       {
         "name": "Siyah",
-        "hex": "#1e1b18",
-        "image": ""
+        "hex": "#1e1b18"
       }
     ],
     "sizes": [
@@ -29,7 +28,6 @@
       "2XL",
       "3XL"
     ],
-    "soldOut": [],
     "desc": "Latex iç yüzeyi ve ek sargı bandıyla belde ekstra kavrama sağlayan, 3 sıra agraflı bel korsesi. Kıyafet altında incelen bir bel hattı için.",
     "features": [
       "3 sıra agraf",
@@ -50,15 +48,14 @@
     ]
   },
   {
-    "id": 2,
     "active": true,
-    "slug": "lohusa-bel-korsesi",
     "name": "Lohusa Bel Korsesi",
+    "slug": "lohusa-bel-korsesi",
+    "id": 2,
     "subtitle": "Doğum sonrası destek, nefes alan doku",
     "category": "bel-korsesi",
     "price": 649,
     "compareAt": 849,
-    "badge": "",
     "bestSeller": false,
     "isNew": true,
     "images": [
@@ -67,8 +64,7 @@
     "colors": [
       {
         "name": "Ten",
-        "hex": "#d9bfa6",
-        "image": ""
+        "hex": "#d9bfa6"
       }
     ],
     "sizes": [
@@ -79,7 +75,6 @@
       "2XL",
       "3XL"
     ],
-    "soldOut": [],
     "desc": "Doğum sonrası dönemde karın ve bele nazik destek veren, delikli nefes alan dokulu lohusa korsesi.",
     "features": [
       "Delikli nefes alan doku",
@@ -99,15 +94,14 @@
     ]
   },
   {
-    "id": 3,
     "active": true,
-    "slug": "sarma-kum-saati-bel-korsesi",
     "name": "Sarma Kum Saati Bel Korsesi",
+    "slug": "sarma-kum-saati-bel-korsesi",
+    "id": 3,
     "subtitle": "Cırtlı sarma, ayarlanabilir sıkılık",
     "category": "bel-korsesi",
     "price": 599,
     "compareAt": 799,
-    "badge": "",
     "bestSeller": false,
     "isNew": false,
     "images": [
@@ -116,15 +110,13 @@
     "colors": [
       {
         "name": "Siyah",
-        "hex": "#1e1b18",
-        "image": ""
+        "hex": "#1e1b18"
       }
     ],
     "sizes": [
       "Standart",
       "XL"
     ],
-    "soldOut": [],
     "desc": "Bele sarılarak istediğin sıkılıkta cırtla sabitlenen kum saati bel korsesi. Spor ve günlük kullanım için.",
     "features": [
       "Cırtlı sarma",
@@ -143,10 +135,10 @@
     ]
   },
   {
-    "id": 4,
     "active": true,
-    "slug": "iyonizer-body-korse",
     "name": "İyonizer Body Korse",
+    "slug": "iyonizer-body-korse",
+    "id": 4,
     "subtitle": "Ön agraflı, askılı tam vücut",
     "category": "iyonizer",
     "price": 999,
@@ -160,8 +152,7 @@
     "colors": [
       {
         "name": "Ten",
-        "hex": "#d9bfa6",
-        "image": ""
+        "hex": "#d9bfa6"
       }
     ],
     "sizes": [
@@ -172,7 +163,6 @@
       "2XL",
       "3XL"
     ],
-    "soldOut": [],
     "desc": "Göğüs altından dize kadar uzanan, ön agraflı iyonizer dokulu body korse. Bel, karın, basen ve bacağı tek parçada toparlar.",
     "features": [
       "İyonizer doku",
@@ -193,15 +183,14 @@
     ]
   },
   {
-    "id": 5,
     "active": true,
-    "slug": "iyonizer-korse-kulot",
     "name": "İyonizer Korse Külot",
+    "slug": "iyonizer-korse-kulot",
+    "id": 5,
     "subtitle": "Yüksek bel, dikişsiz",
     "category": "iyonizer",
     "price": 799,
     "compareAt": 999,
-    "badge": "",
     "bestSeller": true,
     "isNew": false,
     "images": [
@@ -210,8 +199,7 @@
     "colors": [
       {
         "name": "Ten",
-        "hex": "#d9bfa6",
-        "image": ""
+        "hex": "#d9bfa6"
       }
     ],
     "sizes": [
@@ -222,7 +210,6 @@
       "2XL",
       "3XL"
     ],
-    "soldOut": [],
     "desc": "Göbek üstüne uzanan yüksek bel formuyla karın ve basen bölgesini toparlayan iyonizer dokulu korse külot.",
     "features": [
       "Yüksek bel",
@@ -241,15 +228,14 @@
     ]
   },
   {
-    "id": 6,
     "active": true,
-    "slug": "iyonizer-sort-korse",
     "name": "İyonizer Şort Korse",
+    "slug": "iyonizer-sort-korse",
+    "id": 6,
     "subtitle": "Yüksek bel, diz üstü paça",
     "category": "iyonizer",
     "price": 849,
     "compareAt": 1099,
-    "badge": "",
     "bestSeller": false,
     "isNew": true,
     "images": [
@@ -258,8 +244,7 @@
     "colors": [
       {
         "name": "Ten",
-        "hex": "#d9bfa6",
-        "image": ""
+        "hex": "#d9bfa6"
       }
     ],
     "sizes": [
@@ -270,7 +255,6 @@
       "2XL",
       "3XL"
     ],
-    "soldOut": [],
     "desc": "Belden diz üstüne kadar toparlayan, iyonizer dokulu yüksek bel şort korse. Elbise ve etek altında sürtünmeyi de önler.",
     "features": [
       "Yüksek bel",
@@ -289,14 +273,14 @@
     ]
   },
   {
-    "id": 7,
     "active": true,
-    "slug": "dik-durus-sutyeni",
     "name": "Dik Duruş Sütyeni",
+    "slug": "dik-durus-sutyeni",
+    "id": 7,
     "subtitle": "Önden kopçalı, sırt destekli",
     "category": "durus-destegi",
     "price": 899,
-    "compareAt": 999,
+    "compareAt": 1999,
     "badge": "Yeni",
     "bestSeller": true,
     "isNew": true,
@@ -306,8 +290,7 @@
     "colors": [
       {
         "name": "Leopar",
-        "hex": "#7a5c45",
-        "image": ""
+        "hex": "#7a5c45"
       }
     ],
     "sizes": [
@@ -318,7 +301,6 @@
       "2XL",
       "3XL"
     ],
-    "soldOut": [],
     "desc": "Önden kopçalı, sırt destekli ve telsiz tasarıma sahip toparlayıcı sütyen. Omuzları geriye alarak dik duruşa yardımcı olur.",
     "features": [
       "Önden kopça",
@@ -339,15 +321,14 @@
     ]
   },
   {
-    "id": 8,
     "active": true,
-    "slug": "durus-duzeltici-basic",
     "name": "Duruş Düzeltici Basic",
+    "slug": "durus-duzeltici-basic",
+    "id": 8,
     "subtitle": "Kıyafet altına, unisex",
     "category": "durus-destegi",
     "price": 449,
     "compareAt": 599,
-    "badge": "",
     "bestSeller": false,
     "isNew": false,
     "images": [
@@ -356,8 +337,7 @@
     "colors": [
       {
         "name": "Siyah",
-        "hex": "#1e1b18",
-        "image": ""
+        "hex": "#1e1b18"
       }
     ],
     "sizes": [
@@ -366,7 +346,6 @@
       "L",
       "XL"
     ],
-    "soldOut": [],
     "desc": "Omuzları nazikçe geriye çeken, kıyafet altına takılabilen hafif duruş düzeltici. Masa başı çalışanlar için.",
     "features": [
       "Unisex",
@@ -385,15 +364,14 @@
     ]
   },
   {
-    "id": 9,
     "active": true,
-    "slug": "durus-duzeltici-cift-balenli",
     "name": "Duruş Düzeltici Çift Balenli",
+    "slug": "durus-duzeltici-cift-balenli",
+    "id": 9,
     "subtitle": "Bel kemerli, güçlü sırt desteği",
     "category": "durus-destegi",
     "price": 649,
     "compareAt": 849,
-    "badge": "",
     "bestSeller": false,
     "isNew": false,
     "images": [
@@ -402,8 +380,7 @@
     "colors": [
       {
         "name": "Siyah",
-        "hex": "#1e1b18",
-        "image": ""
+        "hex": "#1e1b18"
       }
     ],
     "sizes": [
@@ -412,7 +389,6 @@
       "L",
       "XL"
     ],
-    "soldOut": [],
     "desc": "Çift balen ve bel kemeriyle omuzdan bele kadar sırtı destekleyen güçlü duruş düzeltici.",
     "features": [
       "Çift balen",
@@ -431,15 +407,14 @@
     ]
   },
   {
-    "id": 10,
     "active": true,
-    "slug": "kislik-pelus-diz-ustu-corap",
     "name": "Kışlık Peluş Diz Üstü Çorap",
+    "slug": "kislik-pelus-diz-ustu-corap",
+    "id": 10,
     "subtitle": "Yumuşak peluş, ev ve uyku",
     "category": "termal",
     "price": 299,
     "compareAt": 399,
-    "badge": "",
     "bestSeller": false,
     "isNew": true,
     "images": [
@@ -448,14 +423,12 @@
     "colors": [
       {
         "name": "Kahve",
-        "hex": "#6b4a36",
-        "image": ""
+        "hex": "#6b4a36"
       }
     ],
     "sizes": [
       "Standart"
     ],
-    "soldOut": [],
     "desc": "Diz üstüne kadar uzanan, yumuşacık peluş dokulu kışlık çorap. Evde ve uykuda sıcak tutar.",
     "features": [
       "Peluş doku",
@@ -474,15 +447,14 @@
     ]
   },
   {
-    "id": 11,
     "active": true,
-    "slug": "pelus-termal-kulotlu-corap",
     "name": "Peluş Termal Külotlu Çorap",
+    "slug": "pelus-termal-kulotlu-corap",
+    "id": 11,
     "subtitle": "İçi peluş, dışı ince görünüm",
     "category": "termal",
     "price": 349,
     "compareAt": 449,
-    "badge": "",
     "bestSeller": true,
     "isNew": false,
     "images": [
@@ -491,15 +463,13 @@
     "colors": [
       {
         "name": "Siyah",
-        "hex": "#1e1b18",
-        "image": ""
+        "hex": "#1e1b18"
       }
     ],
     "sizes": [
       "Standart",
       "XL"
     ],
-    "soldOut": [],
     "desc": "Dışarıdan ince çorap görünümünde, içi peluş astarlı termal külotlu çorap. Etek ve elbiseyle kışın rahat.",
     "features": [
       "İçi peluş",
@@ -518,15 +488,14 @@
     ]
   },
   {
-    "id": 12,
     "active": true,
-    "slug": "sardonlu-termal-iclik-takimi",
     "name": "Şardonlu Termal İçlik Takımı",
+    "slug": "sardonlu-termal-iclik-takimi",
+    "id": 12,
     "subtitle": "Üst + alt, erkek",
     "category": "termal",
     "price": 749,
     "compareAt": 949,
-    "badge": "",
     "bestSeller": false,
     "isNew": false,
     "images": [
@@ -535,8 +504,7 @@
     "colors": [
       {
         "name": "Siyah",
-        "hex": "#1e1b18",
-        "image": ""
+        "hex": "#1e1b18"
       }
     ],
     "sizes": [
@@ -546,7 +514,6 @@
       "XL",
       "2XL"
     ],
-    "soldOut": [],
     "desc": "İçi şardonlu, vücuda oturan termal içlik takımı. Kıyafet altında ince kalır, sıcaklığı tutar.",
     "features": [
       "Şardonlu iç yüzey",
@@ -565,15 +532,14 @@
     ]
   },
   {
-    "id": 13,
     "active": true,
-    "slug": "kadin-dikissiz-korse-atlet",
     "name": "Kadın Dikişsiz Korse Atlet",
+    "slug": "kadin-dikissiz-korse-atlet",
+    "id": 13,
     "subtitle": "Karın toparlayıcı, kalın askı",
     "category": "gunluk-konfor",
     "price": 549,
     "compareAt": 699,
-    "badge": "",
     "bestSeller": true,
     "isNew": false,
     "images": [
@@ -582,8 +548,7 @@
     "colors": [
       {
         "name": "Beyaz",
-        "hex": "#f2efe9",
-        "image": ""
+        "hex": "#f2efe9"
       }
     ],
     "sizes": [
@@ -594,7 +559,6 @@
       "2XL",
       "3XL"
     ],
-    "soldOut": [],
     "desc": "Karın ve bel bölgesini toparlayan, dikişsiz örgü korse atlet. Tişört ve gömlek altında pürüzsüz görünüm.",
     "features": [
       "Dikişsiz örgü",
@@ -613,15 +577,14 @@
     ]
   },
   {
-    "id": 14,
     "active": true,
-    "slug": "erkek-kompresyon-korse-atlet",
     "name": "Erkek Kompresyon Korse Atlet",
+    "slug": "erkek-kompresyon-korse-atlet",
+    "id": 14,
     "subtitle": "Göğüs ve karın toparlayıcı",
     "category": "gunluk-konfor",
     "price": 599,
     "compareAt": 799,
-    "badge": "",
     "bestSeller": false,
     "isNew": false,
     "images": [
@@ -630,8 +593,7 @@
     "colors": [
       {
         "name": "Beyaz",
-        "hex": "#f2efe9",
-        "image": ""
+        "hex": "#f2efe9"
       }
     ],
     "sizes": [
@@ -641,7 +603,6 @@
       "2XL",
       "3XL"
     ],
-    "soldOut": [],
     "desc": "Göğüs ve karın bölgesini toparlayan, gömlek altına uygun erkek kompresyon atleti.",
     "features": [
       "Kompresyon örgü",
@@ -659,10 +620,10 @@
     ]
   },
   {
-    "id": 15,
     "active": true,
-    "slug": "sizdirmaz-regl-kulodu",
     "name": "Sızdırmaz Regl Külodu",
+    "slug": "sizdirmaz-regl-kulodu",
+    "id": 15,
     "subtitle": "Yüksek bel, emici katmanlı",
     "category": "gunluk-konfor",
     "price": 299,
@@ -693,7 +654,6 @@
       "XL",
       "2XL"
     ],
-    "soldOut": [],
     "desc": "Emici ve sızdırmaz katmanlı, yüksek bel regl külodu. Regl dönemi ve gece kullanımı için güvenli his.",
     "features": [
       "Emici katman",
@@ -712,15 +672,14 @@
     ]
   },
   {
-    "id": 16,
     "active": true,
-    "slug": "isik-gecirmez-uyku-bandi",
     "name": "Işık Geçirmez Uyku Bandı",
+    "slug": "isik-gecirmez-uyku-bandi",
+    "id": 16,
     "subtitle": "3D göz boşluklu, yumuşak",
     "category": "gunluk-konfor",
     "price": 249,
     "compareAt": 349,
-    "badge": "",
     "bestSeller": false,
     "isNew": false,
     "images": [
@@ -729,14 +688,12 @@
     "colors": [
       {
         "name": "Siyah",
-        "hex": "#1e1b18",
-        "image": ""
+        "hex": "#1e1b18"
       }
     ],
     "sizes": [
       "Standart"
     ],
-    "soldOut": [],
     "desc": "Gözlere baskı yapmayan 3D boşluklu, ışığı tamamen kesen yumuşak uyku bandı.",
     "features": [
       "3D göz boşluğu",
