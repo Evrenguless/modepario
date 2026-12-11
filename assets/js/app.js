@@ -239,7 +239,7 @@
         </div>
         <div class="footer-bottom">
           <span>© ${year} ${esc(C.brand)}. Tüm hakları saklıdır.</span>
-          <div class="pay-icons">${C.cashOnDelivery ? "<span>KAPIDA ÖDEME</span>" : ""}<span>HAVALE / EFT</span>${C.paymentLink ? "<span>KREDİ KARTI</span>" : ""}</div>
+          <div class="pay-icons">${C.cashOnDelivery ? "<span>KAPIDA NAKİT</span><span>KAPIDA KART</span>" : ""}<span>HAVALE / EFT</span>${C.paymentLink ? "<span>ONLINE KART</span>" : ""}</div>
         </div>
       </footer>
 
@@ -685,7 +685,7 @@
         <a class="card-name" href="${urlProduct(p)}">${esc(p.name)}</a>
         ${priceTag(p)}
         ${(() => { const rt = ratingOf(p); return rt ? `<div class="card-rate">${starsHTML(rt.avg)}<span>${rt.avg.toFixed(1)} (${rt.n})</span></div>` : ""; })()}
-        <div class="card-sub">${colors.length ? `<span class="dots">${colors.map((c) => `<i class="dot" style="--c:${esc(c.hex)}" title="${esc(c.name)}"></i>`).join("")}</span><span>${colors.length} renk</span>` : `<span>${esc(p.subtitle || "")}</span>`}</div>
+        <div class="card-sub">${colors.length > 1 ? `<span class="dots">${colors.map((c) => `<i class="dot" style="--c:${esc(c.hex)}" title="${esc(c.name)}"></i>`).join("")}</span><span>${colors.length} renk</span>` : `<span>${esc(p.subtitle || "")}</span>`}</div>
       </div>
     </article>`;
   }
@@ -863,7 +863,13 @@
       if (sort === "asc") list = [...list].sort((a, b) => a.price - b.price);
       if (sort === "desc") list = [...list].sort((a, b) => b.price - a.price);
       const g = $("#shopGrid");
-      g.innerHTML = list.length ? list.map((p) => card(p)).join("") : `<p style="grid-column:1/-1;color:var(--muted);padding:40px 0">Bu seçimde ürün bulunamadı. <a class="link-line" href="${urlCat()}">Tüm ürünler</a></p>`;
+      const picks = [...D.products].sort((a, b) => (b.bestSeller ? 1 : 0) - (a.bestSeller ? 1 : 0)).slice(0, 4);
+      g.innerHTML = list.length ? list.map((p) => card(p)).join("") : `<div class="no-results">
+          <h2 class="h3">${q ? `“${esc(q)}” için sonuç bulamadık.` : "Bu seçimde ürün bulunamadı."}</h2>
+          <p>${q ? "Farklı bir kelime dene (ör. korse, külot, termal) ya da en çok tercih edilenlere göz at." : "En çok tercih edilenlere göz atabilirsin."}</p>
+          <div class="no-results-links"><button class="btn" data-open="search">Yeniden ara</button><a class="btn btn-ghost" href="${urlCat()}">Tüm ürünler</a></div>
+          <span class="eyebrow">En çok tercih edilenler</span>
+        </div>${picks.map((p) => card(p)).join("")}`;
       if (window.innerWidth > 1100) g.style.setProperty("--cols", cols); else g.style.removeProperty("--cols");
       $("#count").textContent = `${list.length} ürün`;
       $$("[data-cols]").forEach((b) => b.classList.toggle("on", +b.dataset.cols === cols));
@@ -900,12 +906,10 @@
     const dist = [5, 4, 3, 2, 1].map((k) => [k, revs.filter((r) => Math.round(Number(r.rating) || 5) === k).length]);
     const related = D.products.filter((x) => x.category === p.category && x.id !== p.id).concat(D.products.filter((x) => x.category !== p.category && x.bestSeller)).filter((x) => x.id !== p.id).slice(0, 4);
     const perks = C.perks || [
-      ["truck", "Ücretsiz kargo", `${money(C.freeShippingThreshold)} ve üzeri`],
-      ["bolt", "Hızlı gönderim", "1–3 iş günü"],
-      ["cash", "Kapıda ödeme", "Nakit veya kart"],
-      ["box", "Gizli paket", "Sade, isimsiz kutu"],
-      ["ret", "14 gün iade", "Kolay değişim"],
-      ["shield", "Güvenli alışveriş", "Bilgilerin korunur"],
+      ...(C.cashOnDelivery ? [["cash", "Kapıda ödeme"]] : []),
+      ...(C.freeShippingThreshold ? [["truck", `${money(C.freeShippingThreshold)}+ ücretsiz kargo`]] : []),
+      ["ret", "14 gün iade"],
+      ["box", "Gizli paket"],
     ];
 
     $("#main").innerHTML = `
@@ -930,7 +934,6 @@
           ${rt ? `<a class="buy-rate" href="#yorumlar">${starsHTML(rt.avg)}<b>${rt.avg.toFixed(1)}</b><span>${rt.n} yorum</span></a>` : ""}
           ${priceTag(p, true)}
           <div class="ship-note">${I.truck}<span><b>${esc(C.dispatchText || "1–3 iş günü içinde kargoda.")}</b> ${C.cashOnDelivery ? "Kapıda ödeme seçeneğiyle." : ""}</span></div>
-          <div class="perks">${perks.map(([ic, a, b]) => `<div>${I[ic] || ""}<span><b>${esc(a)}</b>${esc(b)}</span></div>`).join("")}</div>
 
           ${(p.colors || []).length ? `<div class="opt-head">Renk <span id="colorName">${esc(p.colors[0].name)}</span></div>
           <div class="swatches">${p.colors.map((c, i) => `<button class="swatch ${i ? "" : "on"}" data-color="${i}" aria-label="${esc(c.name)}" title="${esc(c.name)}"><i style="--c:${esc(c.hex)}"></i></button>`).join("")}</div>` : ""}
@@ -952,6 +955,7 @@
             ${C.cashOnDelivery ? `<button class="btn btn-cognac" id="buyNow">${I.cash} Kapıda ödemeyle hemen al</button>` : ""}
             <a class="btn btn-wa" id="askWa" target="_blank" rel="noopener" href="#">WhatsApp'tan soru sor</a>
           </div>
+          <ul class="trust-row">${perks.map(([ic, a]) => `<li>${I[ic] || ""}<span>${esc(a)}</span></li>`).join("")}</ul>
 
           ${(p.features || []).length ? `<div class="features">${p.features.map((f) => `<span>${esc(f)}</span>`).join("")}</div>` : ""}
 
@@ -962,17 +966,20 @@
         </div>
       </section>
 
-      <section class="section revs" id="yorumlar">
-        <div class="section-head"><div><span class="eyebrow">Müşteri yorumları</span><h2 class="h2">${rt ? "Kullananlar ne diyor?" : "Henüz yorum yok."}</h2></div><button class="btn btn-ghost" data-open="reviewForm">Yorum yaz</button></div>
-        ${rt ? `<div class="revs-wrap">
+      ${rt ? `<section class="section revs" id="yorumlar">
+        <div class="section-head"><div><span class="eyebrow">Müşteri yorumları</span><h2 class="h2">Kullananlar ne diyor?</h2></div><button class="btn btn-ghost" data-open="reviewForm">Yorum yaz</button></div>
+        <div class="revs-wrap">
           <aside class="revs-sum">
             <div class="revs-avg"><b>${rt.avg.toFixed(1)}</b><div>${starsHTML(rt.avg)}<span>${rt.n} değerlendirme</span></div></div>
             <div class="revs-bars">${dist.map(([k, c]) => `<div><span>${k} ★</span><i><em style="width:${rt.n ? (c / rt.n) * 100 : 0}%"></em></i><span>${c}</span></div>`).join("")}</div>
             ${revPhotos.length ? `<div class="revs-gal"><small>Müşteri fotoğrafları</small><div>${revPhotos.slice(0, 8).map((ph) => `<button data-revphoto="${esc(ph)}" aria-label="Müşteri fotoğrafını büyüt"><img src="${esc(ph)}" alt="" loading="lazy"></button>`).join("")}</div></div>` : ""}
           </aside>
           <div class="revs-list">${revs.map(reviewHTML).join("")}${revs.length > 5 ? `<button class="btn btn-ghost" id="moreRevs">Tüm yorumları göster (${revs.length})</button>` : ""}</div>
-        </div>` : `<p class="revs-empty">Bu ürünü kullandıysan deneyimini paylaş; yorumun incelendikten sonra burada yayınlanır.</p>`}
-      </section>
+        </div>
+      </section>` : `<section class="revs-none" id="yorumlar">
+        <div><span class="stars" aria-hidden="true">${"<i>★</i>".repeat(5)}</span><p><b>Bu ürünü kullandın mı?</b> İlk yorumu sen yaz, deneyimin diğer kadınlara yol göstersin.</p></div>
+        <button class="btn btn-ghost" data-open="reviewForm">Yorum yaz</button>
+      </section>`}
 
       <div class="modal" id="reviewForm" aria-hidden="true">
         <div class="scrim" data-close></div>
@@ -1258,6 +1265,20 @@
           <a class="btn btn-ghost" href="index.html">Ana sayfaya dön</a>
         </div></div>`;
     });
+  };
+
+  pages.notfound = () => {
+    document.title = `Sayfa bulunamadı | ${C.brand}`;
+    const picks = [...D.products].sort((a, b) => (b.bestSeller ? 1 : 0) - (a.bestSeller ? 1 : 0)).slice(0, 4);
+    $("#main").innerHTML = `
+      <section class="nf">
+        <span class="eyebrow">404</span>
+        <h1 class="display">Aradığın sayfa<br>burada değil.</h1>
+        <p class="lead">Bağlantı değişmiş ya da ürün kaldırılmış olabilir. Aradığını bulmana yardım edelim.</p>
+        <div class="nf-ctas"><a class="btn" href="${urlCat()}">Mağazaya git</a><button class="btn btn-ghost" data-open="search">Ürün ara</button></div>
+      </section>
+      <section class="section"><div class="section-head"><div><span class="eyebrow">Belki bunlar</span><h2 class="h2">En çok tercih edilenler.</h2></div></div>
+        <div class="grid">${picks.map((p) => card(p)).join("")}</div></section>`;
   };
 
   pages.info = () => {
