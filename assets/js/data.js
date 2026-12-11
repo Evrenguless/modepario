@@ -70,6 +70,7 @@
       id,
       slug: slugify(p.slug || p.name) || "urun-" + id,
       name: String(p.name || "Ürün").trim(),
+      category: slugify(p.category),
       price,
       compareAt: compareAt > price ? compareAt : 0,
       badge: String(p.badge || "").trim() || undefined,
@@ -110,6 +111,8 @@
     const raw = list(products).filter((p) => p && p.active !== false && p.name);
     const fixed = new Set(raw.map((p) => Math.round(num(p.id, 0))).filter((n) => n > 0));
     const prods = raw.map((p) => product(p, used, fixed));
+    const catSlugs = new Set(list(categories).map((c) => c && c.slug));
+    prods.forEach((p) => { if (!catSlugs.has(p.category)) console.warn(`[MODEPARIO] "${p.name}" ürününün kategorisi bulunamadı: "${p.category}"`); });
     window.MODEPARIO = {
       config,
       categories: list(categories).filter((c) => c && c.slug && c.active !== false),

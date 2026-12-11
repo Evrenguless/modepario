@@ -32,7 +32,7 @@ GitHub Pages'te doğrudan çalışan, kurulum ve derleme gerektirmeyen statik ma
 
 **Yeni ürün eklerken:** Ürün numarasına en büyük numara + 1 ver, bağlantı adını (slug) Türkçe karaktersiz küçük harf-tire yaz (ör. `yeni-korse-modeli`). İlk görsel ürün çekimi, ikincisi model üstünde olsun (3:4 dikey). Ham fotoğrafı zemine oturtmak için: `python tools/gorsel_hazirla.py foto.png --slug urun-adi`.
 
-Panel ayarları depodaki `.pages.yml` dosyasındadır. Yeni bir kategori eklenirse ürünlerde seçilebilmesi için bu dosyadaki kategori listesine de eklenmelidir.
+Panel ayarları depodaki `.pages.yml` dosyasındadır. Yeni kategori: önce **Ayarlar → Kategoriler**'e ekle, sonra ürünün **Kategori** alanına aynı bağlantı adını (slug) yaz.
 
 ## Meta Pixel (Facebook / Instagram reklamları)
 1. Meta Olay Yöneticisi'nde (Events Manager) bir **veri kaynağı → Web → Pixel** oluştur ve Pixel ID'yi kopyala.

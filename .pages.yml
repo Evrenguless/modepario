@@ -64,16 +64,13 @@ content:
         label: Kısa alt başlık
         type: string
       - name: category
-        label: Kategori
-        type: select
+        label: Kategori (bağlantı adı)
+        type: string
         required: true
-        options:
-          values:
-            - { value: bel-korsesi, label: Bel Korseleri }
-            - { value: iyonizer, label: İyonizer Seri }
-            - { value: durus-destegi, label: Duruş Desteği }
-            - { value: termal, label: Termal & Kışlık }
-            - { value: gunluk-konfor, label: Günlük Konfor }
+        description: 'Kategorinin bağlantı adını yaz (Ayarlar → Kategoriler''deki slug). Mevcut olanlar: `bel-korsesi`, `iyonizer`, `durus-destegi`, `termal`, `gunluk-konfor`. Yanlış yazılırsa ürün hiçbir kategoride görünmez.'
+        pattern:
+          regex: '^[a-z0-9]+(-[a-z0-9]+)*$'
+          message: Küçük harf (Türkçe karakter olmadan), rakam ve tire. Ör. bel-korsesi
       - name: price
         label: Satış fiyatı (TL)
         type: number
@@ -341,7 +338,7 @@ content:
             label: Bağlantı adı (slug)
             type: string
             required: true
-            description: Yeni kategori eklersen ürünlerde seçilebilmesi için .pages.yml içindeki kategori listesine de eklenmeli.
+            description: Ürünlerin Kategori alanına bu bağlantı adı yazılır. Kategori yayındayken değiştirme.
             pattern:
               regex: '^[a-z0-9]+(-[a-z0-9]+)*$'
               message: Küçük harf, rakam ve tire.
