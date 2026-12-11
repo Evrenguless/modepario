@@ -245,10 +245,10 @@
 
       <nav class="tabbar" id="tabbar" aria-label="Hızlı menü">
         <a href="index.html" class="${PAGE === "home" ? "on" : ""}" aria-label="Ana sayfa"><svg class="tab-home" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 3.5 10.3V20.5h6v-5.8h5v5.8h6V10.3Z"/></svg></a>
-        <button data-open="search" data-tab="search" aria-label="Ara">${I.search}</button>
-        <button data-open="mnav" data-tab="mnav" class="tab-text">Menü</button>
         <button data-open="favs" data-tab="favs" aria-label="Favorilerim">${I.heart}<span class="cart-count fav-count" data-n="0">0</span></button>
+        <button data-open="mnav" data-tab="mnav" class="tab-text">Menü</button>
         <button data-open="cart" data-tab="cart" aria-label="Sepet">${I.bag}<span class="cart-count" data-n="0">0</span></button>
+        <a href="${wa("Merhaba, bir ürün hakkında bilgi almak istiyorum.")}" target="_blank" rel="noopener" aria-label="WhatsApp ile yaz">${I.waFill}</a>
       </nav>
       <a class="wa-float" href="${wa("Merhaba, bir ürün hakkında bilgi almak istiyorum.")}" target="_blank" rel="noopener" aria-label="WhatsApp ile soru sor"><span>Soru sor</span><i>${I.waFill}</i></a>
 
@@ -256,16 +256,17 @@
         <div class="scrim" data-close></div>
         <div class="mnav-panel" role="dialog" aria-label="Menü">
           <div style="display:flex;justify-content:space-between;align-items:center"><span class="logo" style="font-size:20px">${esc(C.brand)}</span><button class="icon-btn" data-close aria-label="Kapat">${I.close}</button></div>
+          <button class="mnav-search" data-open="search">${I.search}<span>Ürün ara</span></button>
           <nav class="mnav-links">
             <a href="${urlCat()}">Tüm ürünler <span>${D.products.length}</span></a>
             ${D.categories.map((c) => `<a href="${urlCat(c.slug)}">${esc(c.name)} <span>${D.products.filter((p) => p.category === c.slug).length}</span></a>`).join("")}
           </nav>
-          <a class="mnav-wa" href="${wa("Merhaba, bir ürün hakkında bilgi almak istiyorum.")}" target="_blank" rel="noopener"><i>${I.waFill}</i><span><b>WhatsApp'tan yaz</b><small>Beden, ürün ve sipariş soruların için</small></span></a>
           <div class="mnav-foot">
             <a href="#" data-open="favs">Favorilerim</a>
             <a href="#" data-open="sizefinder">Bedenini bul</a>
             <a href="bilgi.html#kargo">Kargo ve iade</a>
             <a href="bilgi.html#iletisim">İletişim</a>
+            <a href="${wa("Merhaba!")}" target="_blank" rel="noopener">WhatsApp destek</a>
           </div>
         </div>
       </div>
