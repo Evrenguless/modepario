@@ -94,7 +94,7 @@
     ]
   },
   {
-    "active": true,
+    "active": false,
     "name": "Sarma Kum Saati Bel Korsesi",
     "slug": "sarma-kum-saati-bel-korsesi",
     "id": 3,
@@ -135,7 +135,7 @@
     ]
   },
   {
-    "active": true,
+    "active": false,
     "name": "İyonizer Body Korse",
     "slug": "iyonizer-body-korse",
     "id": 4,
@@ -183,7 +183,7 @@
     ]
   },
   {
-    "active": true,
+    "active": false,
     "name": "İyonizer Korse Külot",
     "slug": "iyonizer-korse-kulot",
     "id": 5,
@@ -228,7 +228,7 @@
     ]
   },
   {
-    "active": true,
+    "active": false,
     "name": "İyonizer Şort Korse",
     "slug": "iyonizer-sort-korse",
     "id": 6,
@@ -321,7 +321,7 @@
     ]
   },
   {
-    "active": true,
+    "active": false,
     "name": "Duruş Düzeltici Basic",
     "slug": "durus-duzeltici-basic",
     "id": 8,
@@ -364,7 +364,7 @@
     ]
   },
   {
-    "active": true,
+    "active": false,
     "name": "Duruş Düzeltici Çift Balenli",
     "slug": "durus-duzeltici-cift-balenli",
     "id": 9,
@@ -407,7 +407,7 @@
     ]
   },
   {
-    "active": true,
+    "active": false,
     "name": "Kışlık Peluş Diz Üstü Çorap",
     "slug": "kislik-pelus-diz-ustu-corap",
     "id": 10,
@@ -488,7 +488,7 @@
     ]
   },
   {
-    "active": true,
+    "active": false,
     "name": "Şardonlu Termal İçlik Takımı",
     "slug": "sardonlu-termal-iclik-takimi",
     "id": 12,
@@ -532,7 +532,7 @@
     ]
   },
   {
-    "active": true,
+    "active": false,
     "name": "Kadın Dikişsiz Korse Atlet",
     "slug": "kadin-dikissiz-korse-atlet",
     "id": 13,
@@ -577,7 +577,7 @@
     ]
   },
   {
-    "active": true,
+    "active": false,
     "name": "Erkek Kompresyon Korse Atlet",
     "slug": "erkek-kompresyon-korse-atlet",
     "id": 14,
@@ -672,7 +672,7 @@
     ]
   },
   {
-    "active": true,
+    "active": false,
     "name": "Işık Geçirmez Uyku Bandı",
     "slug": "isik-gecirmez-uyku-bandi",
     "id": 16,
