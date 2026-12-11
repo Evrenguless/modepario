@@ -249,7 +249,6 @@
         <button data-open="mnav" data-tab="mnav" class="tab-text">Menü</button>
         <button data-open="favs" data-tab="favs" aria-label="Favorilerim">${I.heart}<span class="cart-count fav-count" data-n="0">0</span></button>
         <button data-open="cart" data-tab="cart" aria-label="Sepet">${I.bag}<span class="cart-count" data-n="0">0</span></button>
-        <a href="${wa("Merhaba, bir ürün hakkında bilgi almak istiyorum.")}" target="_blank" rel="noopener" aria-label="WhatsApp ile yaz">${I.waFill}</a>
       </nav>
       <a class="wa-float" href="${wa("Merhaba, bir ürün hakkında bilgi almak istiyorum.")}" target="_blank" rel="noopener" aria-label="WhatsApp ile soru sor"><span>Soru sor</span><i>${I.waFill}</i></a>
 
@@ -261,12 +260,12 @@
             <a href="${urlCat()}">Tüm ürünler <span>${D.products.length}</span></a>
             ${D.categories.map((c) => `<a href="${urlCat(c.slug)}">${esc(c.name)} <span>${D.products.filter((p) => p.category === c.slug).length}</span></a>`).join("")}
           </nav>
+          <a class="mnav-wa" href="${wa("Merhaba, bir ürün hakkında bilgi almak istiyorum.")}" target="_blank" rel="noopener"><i>${I.waFill}</i><span><b>WhatsApp'tan yaz</b><small>Beden, ürün ve sipariş soruların için</small></span></a>
           <div class="mnav-foot">
             <a href="#" data-open="favs">Favorilerim</a>
             <a href="#" data-open="sizefinder">Bedenini bul</a>
             <a href="bilgi.html#kargo">Kargo ve iade</a>
             <a href="bilgi.html#iletisim">İletişim</a>
-            <a href="${wa("Merhaba!")}" target="_blank" rel="noopener">WhatsApp destek</a>
           </div>
         </div>
       </div>
@@ -460,7 +459,7 @@
   }
   function updateCount() {
     const n = cart.count();
-    $$(".cart-count").forEach((el) => { el.textContent = n; el.dataset.n = n; });
+    $$(".cart-count:not(.fav-count)").forEach((el) => { el.textContent = n; el.dataset.n = n; });
   }
 
   function lineHTML(r, editable = true) {

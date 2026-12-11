@@ -944,3 +944,10 @@ body.lock .hangtag { opacity: 0; pointer-events: none; }
 @media (max-width: 900px) {
   .cookiebar { left: 10px; right: 10px; max-width: none; bottom: calc(env(safe-area-inset-bottom) + 84px); padding: 16px; }
 }
+
+/* menüde WhatsApp kartı (alt bardan taşındı) */
+.mnav-wa { display: flex; align-items: center; gap: 14px; margin: 0 0 22px; padding: 14px 16px; background: var(--forest); color: var(--cream); border-radius: 14px; }
+.mnav-wa i { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 50%; background: rgba(246,241,233,.14); }
+.mnav-wa svg { width: 22px; height: 22px; fill: currentColor; }
+.mnav-wa b { display: block; font-size: 15px; font-weight: 600; }
+.mnav-wa small { display: block; font-size: 12.5px; opacity: .75; margin-top: 2px; }
