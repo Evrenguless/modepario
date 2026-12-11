@@ -952,12 +952,6 @@ body.lock .hangtag { opacity: 0; pointer-events: none; }
 
 
 /* ------------------------------------------------------------------ tasarım düzeltmeleri (1. grup) */
-/* ürün sayfası: butonların altında tek sıra güven satırı */
-.trust-row { list-style: none; margin: 0 0 26px; padding: 14px 0 0; display: flex; flex-wrap: wrap; gap: 10px 22px; border-top: 1px solid var(--line); }
-.trust-row li { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
-.trust-row .icon { width: 18px; height: 18px; color: var(--cognac); flex: none; }
-@media (max-width: 600px) { .trust-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; } .trust-row li { font-size: 12.5px; } }
-
 /* yorum yokken kompakt şerit */
 .revs-none { margin: clamp(24px, 4vw, 48px) var(--pad) 0; padding: 22px 24px; background: var(--paper); display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
 .revs-none > div { display: flex; align-items: center; gap: 16px; flex: 1 1 320px; }
@@ -981,8 +975,6 @@ body.lock .hangtag { opacity: 0; pointer-events: none; }
 .nf-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
 
 @media (max-width: 900px) {
-  /* hero içeriği alt barın üstünde kalsın */
-  .hero-inner { bottom: calc(env(safe-area-inset-bottom) + 104px); }
   /* sayfa sonundaki krem şerit: boşluk footer'ın içinde, footer renginde */
   body { padding-bottom: 0; }
   .footer { padding-bottom: calc(env(safe-area-inset-bottom) + 112px); }

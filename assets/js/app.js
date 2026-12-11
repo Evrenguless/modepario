@@ -685,7 +685,7 @@
         <a class="card-name" href="${urlProduct(p)}">${esc(p.name)}</a>
         ${priceTag(p)}
         ${(() => { const rt = ratingOf(p); return rt ? `<div class="card-rate">${starsHTML(rt.avg)}<span>${rt.avg.toFixed(1)} (${rt.n})</span></div>` : ""; })()}
-        <div class="card-sub">${colors.length > 1 ? `<span class="dots">${colors.map((c) => `<i class="dot" style="--c:${esc(c.hex)}" title="${esc(c.name)}"></i>`).join("")}</span><span>${colors.length} renk</span>` : `<span>${esc(p.subtitle || "")}</span>`}</div>
+        <div class="card-sub">${colors.length ? `<span class="dots">${colors.map((c) => `<i class="dot" style="--c:${esc(c.hex)}" title="${esc(c.name)}"></i>`).join("")}</span><span>${colors.length} renk</span>` : `<span>${esc(p.subtitle || "")}</span>`}</div>
       </div>
     </article>`;
   }
@@ -906,10 +906,12 @@
     const dist = [5, 4, 3, 2, 1].map((k) => [k, revs.filter((r) => Math.round(Number(r.rating) || 5) === k).length]);
     const related = D.products.filter((x) => x.category === p.category && x.id !== p.id).concat(D.products.filter((x) => x.category !== p.category && x.bestSeller)).filter((x) => x.id !== p.id).slice(0, 4);
     const perks = C.perks || [
-      ...(C.cashOnDelivery ? [["cash", "Kapıda ödeme"]] : []),
-      ...(C.freeShippingThreshold ? [["truck", `${money(C.freeShippingThreshold)}+ ücretsiz kargo`]] : []),
-      ["ret", "14 gün iade"],
-      ["box", "Gizli paket"],
+      ["truck", "Ücretsiz kargo", `${money(C.freeShippingThreshold)} ve üzeri`],
+      ["bolt", "Hızlı gönderim", "1–3 iş günü"],
+      ["cash", "Kapıda ödeme", "Nakit veya kart"],
+      ["box", "Gizli paket", "Sade, isimsiz kutu"],
+      ["ret", "14 gün iade", "Kolay değişim"],
+      ["shield", "Güvenli alışveriş", "Bilgilerin korunur"],
     ];
 
     $("#main").innerHTML = `
@@ -934,6 +936,7 @@
           ${rt ? `<a class="buy-rate" href="#yorumlar">${starsHTML(rt.avg)}<b>${rt.avg.toFixed(1)}</b><span>${rt.n} yorum</span></a>` : ""}
           ${priceTag(p, true)}
           <div class="ship-note">${I.truck}<span><b>${esc(C.dispatchText || "1–3 iş günü içinde kargoda.")}</b> ${C.cashOnDelivery ? "Kapıda ödeme seçeneğiyle." : ""}</span></div>
+          <div class="perks">${perks.map(([ic, a, b]) => `<div>${I[ic] || ""}<span><b>${esc(a)}</b>${esc(b)}</span></div>`).join("")}</div>
 
           ${(p.colors || []).length ? `<div class="opt-head">Renk <span id="colorName">${esc(p.colors[0].name)}</span></div>
           <div class="swatches">${p.colors.map((c, i) => `<button class="swatch ${i ? "" : "on"}" data-color="${i}" aria-label="${esc(c.name)}" title="${esc(c.name)}"><i style="--c:${esc(c.hex)}"></i></button>`).join("")}</div>` : ""}
@@ -955,7 +958,7 @@
             ${C.cashOnDelivery ? `<button class="btn btn-cognac" id="buyNow">${I.cash} Kapıda ödemeyle hemen al</button>` : ""}
             <a class="btn btn-wa" id="askWa" target="_blank" rel="noopener" href="#">WhatsApp'tan soru sor</a>
           </div>
-          <ul class="trust-row">${perks.map(([ic, a]) => `<li>${I[ic] || ""}<span>${esc(a)}</span></li>`).join("")}</ul>
+
 
           ${(p.features || []).length ? `<div class="features">${p.features.map((f) => `<span>${esc(f)}</span>`).join("")}</div>` : ""}
 
