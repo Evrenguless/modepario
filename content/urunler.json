@@ -8,6 +8,7 @@
     "category": "bel-korsesi",
     "price": 749,
     "compareAt": 999,
+    "bundleMode": "genel",
     "badge": "Çok satan",
     "bestSeller": true,
     "isNew": false,
@@ -56,6 +57,7 @@
     "category": "bel-korsesi",
     "price": 649,
     "compareAt": 849,
+    "bundleMode": "genel",
     "bestSeller": false,
     "isNew": true,
     "images": [
@@ -102,6 +104,7 @@
     "category": "bel-korsesi",
     "price": 599,
     "compareAt": 799,
+    "bundleMode": "genel",
     "bestSeller": false,
     "isNew": false,
     "images": [
@@ -143,6 +146,7 @@
     "category": "iyonizer",
     "price": 999,
     "compareAt": 1299,
+    "bundleMode": "genel",
     "badge": "Çok satan",
     "bestSeller": true,
     "isNew": false,
@@ -191,6 +195,7 @@
     "category": "iyonizer",
     "price": 799,
     "compareAt": 999,
+    "bundleMode": "genel",
     "bestSeller": true,
     "isNew": false,
     "images": [
@@ -236,6 +241,7 @@
     "category": "iyonizer",
     "price": 849,
     "compareAt": 1099,
+    "bundleMode": "genel",
     "bestSeller": false,
     "isNew": true,
     "images": [
@@ -281,6 +287,7 @@
     "category": "durus-destegi",
     "price": 899,
     "compareAt": 1999,
+    "bundleMode": "genel",
     "badge": "Yeni",
     "bestSeller": true,
     "isNew": true,
@@ -338,6 +345,7 @@
     "category": "durus-destegi",
     "price": 449,
     "compareAt": 599,
+    "bundleMode": "genel",
     "bestSeller": false,
     "isNew": false,
     "images": [
@@ -381,6 +389,7 @@
     "category": "durus-destegi",
     "price": 649,
     "compareAt": 849,
+    "bundleMode": "genel",
     "bestSeller": false,
     "isNew": false,
     "images": [
@@ -424,6 +433,7 @@
     "category": "termal",
     "price": 299,
     "compareAt": 399,
+    "bundleMode": "genel",
     "bestSeller": false,
     "isNew": true,
     "images": [
@@ -456,7 +466,7 @@
     ]
   },
   {
-    "active": true,
+    "active": false,
     "name": "Peluş Termal Külotlu Çorap",
     "slug": "pelus-termal-kulotlu-corap",
     "id": 11,
@@ -464,6 +474,7 @@
     "category": "termal",
     "price": 349,
     "compareAt": 449,
+    "bundleMode": "genel",
     "bestSeller": true,
     "isNew": false,
     "images": [
@@ -505,6 +516,7 @@
     "category": "termal",
     "price": 749,
     "compareAt": 949,
+    "bundleMode": "genel",
     "bestSeller": false,
     "isNew": false,
     "images": [
@@ -549,6 +561,7 @@
     "category": "gunluk-konfor",
     "price": 549,
     "compareAt": 699,
+    "bundleMode": "genel",
     "bestSeller": true,
     "isNew": false,
     "images": [
@@ -594,6 +607,7 @@
     "category": "gunluk-konfor",
     "price": 599,
     "compareAt": 799,
+    "bundleMode": "genel",
     "bestSeller": false,
     "isNew": false,
     "images": [
@@ -637,6 +651,7 @@
     "category": "gunluk-konfor",
     "price": 299,
     "compareAt": 399,
+    "bundleMode": "genel",
     "badge": "Yeni",
     "bestSeller": false,
     "isNew": true,
@@ -689,6 +704,7 @@
     "category": "gunluk-konfor",
     "price": 249,
     "compareAt": 349,
+    "bundleMode": "genel",
     "bestSeller": false,
     "isNew": false,
     "images": [
@@ -729,6 +745,7 @@
     "category": "durus-destegi",
     "price": 700,
     "compareAt": 1000,
+    "bundleMode": "yok",
     "badge": "Fırsat",
     "bestSeller": true,
     "isNew": true,
@@ -741,7 +758,6 @@
     ],
     "desc": "Omuzları nazikçe geride tutmaya yardımcı olan ayarlanabilir bir duruş destek bandıdır. Hafif ve nefes alabilen yapısı gün içinde rahat kullanım sunar; ince tasarımı sayesinde kıyafetlerin altında da kullanılabilir. Ayarlanabilir askıları farklı bedenlere uyum sağlar.",
     "fabric": "Ürün, esnek ve nefes alabilen kumaş ile ayarlanabilir destek bantlarından oluşur. Kesin lif oranı ürün etiketinde belirtilmelidir.",
-    "care": "Elde, ılık suda ve nazik deterjanla yıkayın.\nÇamaşır suyu kullanmayın; ürünü ovalamayın veya sıkmayın.\nDüz bir zeminde, gölgede kurutun.\nKurutma makinesinde kurutmayın ve ütülemeyin.\nCırt cırtlı bölümleri yıkamadan önce kapatın.",
-    "bundleMode": "yok"
+    "care": "Elde, ılık suda ve nazik deterjanla yıkayın.\nÇamaşır suyu kullanmayın; ürünü ovalamayın veya sıkmayın.\nDüz bir zeminde, gölgede kurutun.\nKurutma makinesinde kurutmayın ve ütülemeyin.\nCırt cırtlı bölümleri yıkamadan önce kapatın."
   }
 ]
