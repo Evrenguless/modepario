@@ -1023,3 +1023,17 @@ body[data-page="product"] .wa-float { display: none; }
   .pvid-copy { max-width: 440px; margin: 0 auto; width: 100%; }
   .pvid-copy .btn { width: 100%; }
 }
+
+/* ---------- logo (görsel) */
+.logo.logo-img { display: block; padding: 0; line-height: 0; }
+.logo-img img { display: block; height: 46px; width: auto; }
+.logo-img .logo-l { display: none; }
+.site-top.over:not(.scrolled) .logo-img .logo-d { display: none; }
+.site-top.over:not(.scrolled) .logo-img .logo-l { display: block; }
+.footer .logo-img img { display: block; height: 52px; }
+.logo-img.logo-sm img { height: 32px; }
+@media (max-width: 900px) {
+  .logo-img img { height: 36px; }
+  .footer .logo-img img { height: 44px; }
+}
+@media (max-width: 380px) { .logo-img img { height: 31px; } }

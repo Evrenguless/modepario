@@ -235,6 +235,11 @@
     return { rows, subtotal, discount, shipping, total: afterDiscount + shipping, afterDiscount };
   }
 
+  /* ------------------------------------------------------------------ logo */
+  // Koyu (krem zemin) ve açık (fotoğraf / koyu yeşil zemin) sürüm. Header ana sayfada fotoğrafın üstündeyken açık sürüm görünür.
+  const LOGO = `<img class="logo-d" src="assets/images/logo/modepario-logo.webp" alt="${esc(C.brand)}" width="708" height="180">`;
+  const LOGO_L = `<img class="logo-l" src="assets/images/logo/modepario-logo-acik.webp" alt="" aria-hidden="true" width="708" height="180">`;
+
   /* ------------------------------------------------------------------ shell */
   function shell() {
     const over = PAGE === "home";
@@ -255,7 +260,7 @@
             <button class="icon-btn menu-btn" data-open="mnav" aria-label="Menüyü aç">${I.menu}</button>
             <nav class="nav" aria-label="Ana menü">${nav.map(([t, h, a]) => `<a href="${h}" class="${a ? "active" : ""}">${esc(t)}</a>`).join("")}</nav>
           </div>
-          <a class="logo" href="index.html" aria-label="${esc(C.brand)} ana sayfa">${esc(C.brand)}</a>
+          <a class="logo logo-img" href="index.html" aria-label="${esc(C.brand)} ana sayfa">${LOGO}${LOGO_L}</a>
           <div class="header-actions">
             <button class="icon-btn" data-open="search" aria-label="Ara">${I.search}</button>
             <a class="icon-btn hide-m" href="#" data-open="sizefinder" aria-label="Bedenini bul">${I.user}</a>
@@ -270,7 +275,7 @@
       <footer class="footer">
         <div class="footer-top">
           <div class="footer-about">
-            <a class="logo" href="index.html">${esc(C.brand)}</a>
+            <a class="logo logo-img" href="index.html" aria-label="${esc(C.brand)} ana sayfa">${LOGO_L.replace(' aria-hidden="true"', "").replace('alt=""', `alt="${esc(C.brand)}"`)}</a>
             <p>Kıyafetin altında görünmeyen, gün boyu hissettiren destek. Özenle seçilmiş kumaşlar, sade ve zamansız formlar.</p>
             <div class="socials">
               <a href="${esc(C.instagram)}" target="_blank" rel="noopener" aria-label="Instagram">${I.ig}</a>
@@ -310,7 +315,7 @@
       <div class="mnav" id="mnav" aria-hidden="true">
         <div class="scrim" data-close></div>
         <div class="mnav-panel" role="dialog" aria-label="Menü">
-          <div style="display:flex;justify-content:space-between;align-items:center"><span class="logo" style="font-size:20px">${esc(C.brand)}</span><button class="icon-btn" data-close aria-label="Kapat">${I.close}</button></div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="logo logo-img logo-sm">${LOGO}</span><button class="icon-btn" data-close aria-label="Kapat">${I.close}</button></div>
           <button class="mnav-search" data-open="search">${I.search}<span>Ürün ara</span></button>
           <nav class="mnav-links">
             <a href="${urlCat()}">Tüm ürünler <span>${D.products.length}</span></a>
