@@ -333,6 +333,13 @@ content:
           - name: instagram
             label: Instagram adresi
             type: string
+          - name: heroMobileX
+            label: Ana görsel — mobilde odak noktası (%)
+            type: number
+            description: 'Ana sayfa görseli mobilde dikey kırpılır. Görselin hangi kısmı görünsün? 0 = en sol, 50 = orta, 100 = en sağ. Boş bırakılırsa 50.'
+            options:
+              min: 0
+              max: 100
           - name: announcements
             label: Üst bant mesajları
             type: string

@@ -1037,3 +1037,6 @@ body[data-page="product"] .wa-float { display: none; }
   .footer .logo-img img { height: 44px; }
 }
 @media (max-width: 380px) { .logo-img img { height: 31px; } }
+
+/* ---------- ana görsel: dikey ekranlarda odak noktası panelden (Ayarlar → mobilde odak noktası) */
+@media (max-aspect-ratio: 1/1) { .hero-media img { object-position: var(--hero-x, 50%) 30%; } }

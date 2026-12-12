@@ -28,5 +28,6 @@
   "codFee": 0,
   "paymentLink": "",
   "metaPixelId": "",
-  "currency": "TRY"
+  "currency": "TRY",
+  "heroMobileX": 80
 }

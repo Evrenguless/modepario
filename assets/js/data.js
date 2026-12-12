@@ -139,6 +139,7 @@
       deliveryMax: Math.max(0, Math.round(num(s.deliveryMax, 3))),
       holidays: list(s.holidays).map((d) => String(d).slice(0, 10)),
       editorialImage: asset(s.editorialImage) || undefined,
+      heroMobileX: s.heroMobileX === "" || s.heroMobileX == null ? 50 : Math.min(100, Math.max(0, num(s.heroMobileX, 50))),
     };
     const raw = list(products).filter((p) => p && p.active !== false && p.name);
     const fixed = new Set(raw.map((p) => Math.round(num(p.id, 0))).filter((n) => n > 0));

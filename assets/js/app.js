@@ -837,7 +837,7 @@
     ];
     $("#main").innerHTML = `
       <section class="hero">
-        <div class="hero-media"><img src="assets/images/modepario-hero.webp" alt="MODEPARIO kampanya görseli" fetchpriority="high"></div>
+        <div class="hero-media"><img src="assets/images/modepario-hero.webp" alt="MODEPARIO kampanya görseli" fetchpriority="high" style="--hero-x:${C.heroMobileX}%"></div>
         <div class="hero-inner">
           <div class="hero-copy">
             <span class="eyebrow">Yeni sezon · Konfor koleksiyonu</span>
