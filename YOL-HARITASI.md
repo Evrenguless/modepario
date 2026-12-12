@@ -39,6 +39,12 @@ veya WhatsApp mesaj kampanyası (sitedeki Purchase, müşteri WhatsApp'ı açın
   - **"Bedenime uygun olanlar" filtresi** bu sisteme bağlı (her ürün kendi grubuna göre; tükenen bedenler ayıklanır).
   - Gerekenler: tedarikçinin ürün tipi bazında gerçek beden tabloları (şu an genel, tahmini tablo var).
 
+## Yapılanlar (son)
+- Ürün tanıtım videosu: panelde ürün → "Tanıtım videosu" (dikey 9:16 MP4). Ürün sayfasında açıklamanın altında,
+  galeride "Videoyu izle" butonu. Yüklenen video GitHub Actions ile otomatik 720×1280'e küçültülür
+  (`tools/video_sikistir.sh`, `.github/workflows/video-sikistir.yml`).
+- Ürün bazında "Çok al az öde" (genel / kampanya yok / ürüne özel), paylaş satırı, panelden yasal bilgiler.
+
 ## Açık işler
 - Gerçek WhatsApp numarası, `bilgi.html` şirket/yasal bilgileri, ürün fiyatlarının onayı
 - Meta Pixel ID, alan adı (domain), ek ürün görselleri

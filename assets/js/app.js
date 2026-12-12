@@ -116,6 +116,9 @@
     ruler: '<svg class="icon" viewBox="0 0 24 24"><path d="m3 17 14-14 4 4L7 21l-4-4Z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/></svg>',
     share: '<svg class="icon" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg>',
     link: '<svg class="icon" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
+    play: '<svg class="icon" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/></svg>',
+    muted: '<svg class="icon" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></svg>',
+    sound: '<svg class="icon" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9a4.5 4.5 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>',
     heart: '<svg class="icon" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>',
     user: '<svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
     check: '<svg class="icon" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>',
@@ -654,6 +657,46 @@
     });
   }
 
+  /* ------------------------------------------------------------------ ürün tanıtım videosu */
+  // Sessiz başlar; ekranda görününce oynar, çıkınca durur. Veri tasarrufu / azaltılmış hareket açıksa
+  // kendiliğinden oynamaz, müşteri oynat tuşuna basar.
+  function bindVideo() {
+    const v = $("#pvid");
+    if (!v) return;
+    const box = v.closest(".pvid-frame"), playBtn = $("#pvidPlay"), soundBtn = $("#pvidSound");
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData;
+    let userPaused = false;
+    const sync = () => box.classList.toggle("playing", !v.paused);
+    v.addEventListener("play", sync); v.addEventListener("pause", sync);
+    v.addEventListener("error", () => box.closest(".pvid")?.remove(), true);
+    const play = () => { v.preload = "auto"; const r = v.play(); if (r && r.catch) r.catch(() => sync()); };
+    playBtn.addEventListener("click", () => { userPaused = false; play(); });
+    v.addEventListener("click", () => { if (v.paused) { userPaused = false; play(); } else { userPaused = true; v.pause(); } });
+    soundBtn.addEventListener("click", () => {
+      v.muted = !v.muted;
+      soundBtn.innerHTML = v.muted ? I.muted : I.sound;
+      soundBtn.setAttribute("aria-label", v.muted ? "Sesi aç" : "Sesi kapat");
+      if (!v.muted && v.paused) { userPaused = false; play(); }
+    });
+    $(".stage-video")?.addEventListener("click", (e) => {
+      e.preventDefault();
+      box.scrollIntoView({ behavior: "smooth", block: "center" });
+      userPaused = false; play();
+    });
+    $("#pvidBuy")?.addEventListener("click", (e) => {
+      e.preventDefault();
+      $(".buy-actions")?.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((es) => es.forEach((en) => {
+        if (en.isIntersecting && en.intersectionRatio >= 0.5) { if (!calm && !userPaused) play(); }
+        else if (!v.paused) v.pause();
+      }), { threshold: [0, 0.5] }).observe(v);
+      // Ekrana yaklaşınca yüklemeye başla
+      new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { v.preload = "metadata"; o.disconnect(); } }, { rootMargin: "600px" }).observe(v);
+    }
+  }
+
   /* ------------------------------------------------------------------ cart upsell ("Bununla iyi gider") */
   function suggestions(rows, max = 2) {
     const inCart = new Set(rows.map((r) => r.p.id));
@@ -981,6 +1024,7 @@
         <div class="gallery${n === 1 ? " single" : ""}">
           <div class="thumbs">${Array.from({ length: n }, (_, i) => `<button class="thumb ${i ? "" : "on"}" data-go="${i}" aria-label="Görsel ${i + 1}">${media(p, i)}</button>`).join("")}</div>
           <div class="stage">
+            ${p.video ? `<a class="stage-video" href="#video">${I.play}Videoyu izle</a>` : ""}
             ${(p.images || []).length ? `<button class="stage-zoom" id="stageZoom" aria-label="Görseli tam ekran aç">${I.expand}</button>` : ""}
             ${n > 1 ? `<div class="stage-dots" id="stageDots">${Array.from({ length: n }, (_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>` : ""}
             <a class="back-btn" id="backBtn" href="${urlCat(p.category)}" aria-label="Geri dön"><svg class="icon" viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></a>
@@ -1034,6 +1078,23 @@
           <details class="acc"><summary>Kargo, iade ve değişim</summary><div class="acc-body">${money(C.freeShippingThreshold)} ve üzeri siparişlerde kargo ücretsizdir, altındaki siparişlerde kargo ücreti ${money(C.shippingFee)}'dir. Teslimattan itibaren 14 gün içinde iade ve değişim talebi oluşturabilirsin. Hijyen gereği iç giyim ürünlerinde ambalajı açılmamış ve denenmemiş ürünler iade alınır. <a href="bilgi.html#iade" style="text-decoration:underline">Tüm koşullar</a></div></details>
         </div>
       </section>
+
+      ${p.video ? `<section class="pvid" id="video">
+        <div class="pvid-frame">
+          <video id="pvid" muted loop playsinline preload="none" poster="${esc(p.videoPoster || (p.images || [])[0] || "")}" aria-label="${esc(p.name)} tanıtım videosu">
+            <source src="${esc(p.video)}" type="${/\.webm$/i.test(p.video) ? "video/webm" : "video/mp4"}">
+          </video>
+          <button class="pvid-play" id="pvidPlay" aria-label="Videoyu oynat">${I.play}</button>
+          <button class="pvid-sound" id="pvidSound" aria-label="Sesi aç">${I.muted}</button>
+        </div>
+        <div class="pvid-copy">
+          <span class="eyebrow">Tanıtım videosu</span>
+          <h2 class="h2">Yakından gör</h2>
+          ${p.videoText || p.subtitle ? `<p>${esc(p.videoText || p.subtitle)}</p>` : ""}
+          ${(p.features || []).length ? `<ul>${p.features.slice(0, 4).map((f) => `<li>${I.check}${esc(f)}</li>`).join("")}</ul>` : ""}
+          <a class="btn" href="#" id="pvidBuy">${I.bag} Hemen al · ${money(p.price)}</a>
+        </div>
+      </section>` : ""}
 
       ${rt ? `<section class="section revs" id="yorumlar">
         <div class="section-head"><div><span class="eyebrow">Müşteri yorumları</span><h2 class="h2">Kullananlar ne diyor?</h2></div><button class="btn btn-ghost" data-open="reviewForm">Yorum yaz</button></div>
@@ -1097,6 +1158,7 @@
       slides.addEventListener("click", () => openLB(p.images, state.slide, p.name));
       $("#stageZoom").addEventListener("click", () => openLB(p.images, state.slide, p.name));
     }
+    bindVideo();
     // yorumlar
     $$("[data-revphoto]").forEach((b) => b.addEventListener("click", () => openLB(revPhotos, Math.max(0, revPhotos.indexOf(b.dataset.revphoto)), "Müşteri fotoğrafı")));
     $("#moreRevs")?.addEventListener("click", (e) => { $$(".rev.more").forEach((x) => x.classList.remove("more")); e.target.remove(); });

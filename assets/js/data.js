@@ -105,6 +105,9 @@
       features: list(p.features),
       details: list(p.details),
       pairs: list(p.pairs).map(slugify),
+      video: asset(p.video) || undefined,
+      videoPoster: asset(p.videoPoster) || undefined,
+      videoText: String(p.videoText || "").trim() || undefined,
     };
   }
 

@@ -999,3 +999,27 @@ body[data-page="product"] .wa-float { display: none; }
 .eta-main b { font-weight: 600; }
 .eta-sub { font-size: 12.5px; color: var(--muted); margin-top: 3px !important; }
 .eta-sub b { color: var(--ink); font-weight: 600; }
+
+/* ---------- ürün tanıtım videosu (dikey 9:16) */
+.stage-video { position: absolute; z-index: 4; left: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 7px; padding: 9px 14px 9px 11px; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: .02em; color: var(--forest); background: rgba(239,232,220,.8); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.55), 0 6px 18px rgba(31,43,36,.15); }
+.stage-video .icon { width: 14px; height: 14px; }
+.pvid { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 460px); justify-content: center; align-items: center; gap: clamp(32px, 6vw, 96px); padding: clamp(56px, 8vw, 110px) var(--pad) clamp(24px, 4vw, 48px); scroll-margin-top: 90px; }
+.pvid-frame { position: relative; aspect-ratio: 9 / 16; max-height: 82vh; width: 100%; margin: 0 auto; background: var(--forest); overflow: hidden; }
+.pvid-frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; cursor: pointer; }
+.pvid-play { position: absolute; inset: 0; margin: auto; width: 76px; height: 76px; border-radius: 50%; border: 0; display: grid; place-items: center; color: var(--forest); background: rgba(246,241,233,.88); box-shadow: 0 10px 30px rgba(0,0,0,.25); cursor: pointer; transition: opacity .25s var(--ease), transform .25s var(--ease); }
+.pvid-play .icon { width: 30px; height: 30px; margin-left: 4px; }
+.pvid-frame.playing .pvid-play { opacity: 0; transform: scale(.8); pointer-events: none; }
+.pvid-sound { position: absolute; right: 12px; bottom: 12px; width: 42px; height: 42px; border-radius: 50%; border: 0; display: grid; place-items: center; color: var(--cream); background: rgba(31,43,36,.55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); cursor: pointer; }
+.pvid-sound .icon { width: 20px; height: 20px; }
+.pvid-copy .h2 { margin: 14px 0 0; }
+.pvid-copy p { margin: 18px 0 0; color: var(--muted); font-size: 16px; line-height: 1.6; }
+.pvid-copy ul { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 10px; }
+.pvid-copy li { display: flex; align-items: center; gap: 10px; font-size: 15px; }
+.pvid-copy li .icon { width: 16px; height: 16px; color: var(--cognac); flex: none; }
+.pvid-copy .btn { margin-top: 28px; }
+@media (max-width: 860px) {
+  .pvid { grid-template-columns: minmax(0, 1fr); gap: 26px; padding-top: 48px; }
+  .pvid-frame { max-width: 440px; max-height: 78vh; }
+  .pvid-copy { max-width: 440px; margin: 0 auto; width: 100%; }
+  .pvid-copy .btn { width: 100%; }
+}

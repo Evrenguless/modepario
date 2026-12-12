@@ -1,0 +1,31 @@
+# Panelden ürün videosu yüklenince videoyu web için küçültür (en fazla 720×1280, H.264).
+# Dosya adı değişmez; ürün kaydında bir şey güncellemek gerekmez.
+name: Video küçültme
+on:
+  push:
+    branches: [main]
+    paths: ["assets/videos/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: video-sikistir
+  cancel-in-progress: false
+jobs:
+  kucult:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: ffmpeg kur
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: bash tools/video_sikistir.sh assets/videos/urunler
+      - name: Değişiklik varsa kaydet
+        run: |
+          if [ -n "$(git status --porcelain assets/videos)" ]; then
+            git config user.name "modepario-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add assets/videos
+            git commit -m "Ürün videoları web için küçültüldü"
+            git pull --rebase --autostash
+            git push
+          fi

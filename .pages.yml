@@ -9,6 +9,13 @@ media:
     extensions: [webp, jpg, jpeg, png, avif]
     rename: safe
     maxsize: 5MB
+  - name: videolar
+    label: Ürün videoları
+    input: assets/videos/urunler
+    output: assets/videos/urunler
+    extensions: [mp4, webm]
+    rename: safe
+    maxsize: 50MB
   - name: yorumlar
     label: Yorum fotoğrafları
     input: assets/images/yorumlar
@@ -185,6 +192,23 @@ content:
       - name: care
         label: Bakım talimatı
         type: text
+      - name: video
+        label: Tanıtım videosu
+        type: file
+        description: 'Dikey video (9:16, ör. 1080×1920), MP4. Ürün sayfasında açıklamanın altında gösterilir; sessiz başlar, müşteri sesi açabilir. Büyük videolar yüklendikten birkaç dakika sonra otomatik küçültülür.'
+        options:
+          media: videolar
+          extensions: [mp4, webm]
+      - name: videoPoster
+        label: Video kapak görseli (isteğe bağlı)
+        type: image
+        description: Video yüklenene kadar görünen görsel. Boş bırakılırsa ürünün ilk görseli kullanılır.
+        options:
+          media: urunler
+      - name: videoText
+        label: Video yanındaki kısa yazı (isteğe bağlı)
+        type: text
+        description: Boş bırakılırsa ürünün alt başlığı yazılır.
       - name: pairs
         label: Sepette önerilecek ürünler (slug)
         type: string
