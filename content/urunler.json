@@ -665,7 +665,7 @@
     "compareAt": 399,
     "bundleMode": "genel",
     "badge": "Yeni",
-    "bestSeller": false,
+    "bestSeller": true,
     "isNew": true,
     "images": [
       "assets/images/urunler/01-siyah-on-1.png",
@@ -707,6 +707,8 @@
     ],
     "fabric": "Pamuk / Elastan, emici iç katman.",
     "care": "Kullanımdan sonra soğuk suda çalkalayıp 30°C'de yıkayın. Yumuşatıcı kullanmayın.",
+    "video": "assets/videos/urunler/tanitim-videosu-final-1.mp4",
+    "videoText": "Çok katmanlı süper emici yapı ve pamuk oranı yüksek iç emici ped\nGeniş arka koruma alanı (regl dönemi ve hafif/orta günlük idrar sızıntıları için destekleyici koruma)\nİnce, nefes alan, kıyafet altında gizli kalan günlük iç çamaşırı formu\nYıkanabilir ve tekrar kullanılabilir yapı",
     "pairs": [
       "isik-gecirmez-uyku-bandi",
       "kislik-pelus-diz-ustu-corap"
