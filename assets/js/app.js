@@ -237,8 +237,8 @@
 
   /* ------------------------------------------------------------------ logo */
   // Koyu (krem zemin) ve açık (fotoğraf / koyu yeşil zemin) sürüm. Header ana sayfada fotoğrafın üstündeyken açık sürüm görünür.
-  const LOGO = `<img class="logo-d" src="assets/images/logo/modepario-logo.webp" alt="${esc(C.brand)}" width="708" height="180">`;
-  const LOGO_L = `<img class="logo-l" src="assets/images/logo/modepario-logo-acik.webp" alt="" aria-hidden="true" width="708" height="180">`;
+  const LOGO = `<img class="logo-d" src="assets/images/logo/modepario-logo.webp?v=2" alt="${esc(C.brand)}" width="700" height="180">`;
+  const LOGO_L = `<img class="logo-l" src="assets/images/logo/modepario-logo-acik.webp?v=2" alt="" aria-hidden="true" width="700" height="180">`;
 
   /* ------------------------------------------------------------------ shell */
   function shell() {
