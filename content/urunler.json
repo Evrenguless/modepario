@@ -668,19 +668,24 @@
     "bestSeller": false,
     "isNew": true,
     "images": [
-      "assets/images/urunler/sizdirmaz-regl-kulodu-1.webp",
-      "assets/images/urunler/sizdirmaz-regl-kulodu-2.webp"
+      "assets/images/urunler/01-siyah-on-1.png",
+      "assets/images/urunler/01-ten-on.png",
+      "assets/images/urunler/02-siyah-arka-1.png",
+      "assets/images/urunler/02-ten-arka.png",
+      "assets/images/urunler/04-siyah-poz-yan-arka.png",
+      "assets/images/urunler/04-ten-poz-yuruyus.png",
+      "assets/images/urunler/03-siyah-yakin-cekim-1.png"
     ],
     "colors": [
       {
         "name": "Ten",
         "hex": "#d9bfa6",
-        "image": "assets/images/urunler/sizdirmaz-regl-kulodu-1.webp"
+        "image": "assets/images/urunler/01-ten-on-1.png"
       },
       {
         "name": "Siyah",
         "hex": "#1e1b18",
-        "image": "assets/images/urunler/sizdirmaz-regl-kulodu-2.webp"
+        "image": "assets/images/urunler/01-siyah-on-2.png"
       }
     ],
     "sizes": [
