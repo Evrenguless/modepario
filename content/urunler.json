@@ -778,5 +778,39 @@
     "desc": "Omuzları nazikçe geride tutmaya yardımcı olan ayarlanabilir bir duruş destek bandıdır. Hafif ve nefes alabilen yapısı gün içinde rahat kullanım sunar; ince tasarımı sayesinde kıyafetlerin altında da kullanılabilir. Ayarlanabilir askıları farklı bedenlere uyum sağlar.",
     "fabric": "Ürün, esnek ve nefes alabilen kumaş ile ayarlanabilir destek bantlarından oluşur. Kesin lif oranı ürün etiketinde belirtilmelidir.",
     "care": "Elde, ılık suda ve nazik deterjanla yıkayın.\nÇamaşır suyu kullanmayın; ürünü ovalamayın veya sıkmayın.\nDüz bir zeminde, gölgede kurutun.\nKurutma makinesinde kurutmayın ve ütülemeyin.\nCırt cırtlı bölümleri yıkamadan önce kapatın."
+  },
+  {
+    "active": true,
+    "name": "MODEPARIO Gümüş Simli Dikey Dokulu Halter Yaka Sırt Dekolteli Mini Elbise",
+    "slug": "kadin-dikey-halter-yaka-gri",
+    "id": 18,
+    "subtitle": "Özel gecelerde zahmetsiz şıklık arayanlar için tasarlanan mini elbise",
+    "category": "sik-kiyafetler",
+    "price": 990,
+    "compareAt": 1400,
+    "bundleMode": "yok",
+    "bestSeller": true,
+    "isNew": true,
+    "images": [
+      "assets/images/urunler/grionden.jpeg",
+      "assets/images/urunler/griarkadan.jpeg",
+      "assets/images/urunler/griyakin.jpeg"
+    ],
+    "colors": [
+      {
+        "name": "Gri",
+        "hex": "#D8D8D8"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "desc": "Özel gecelerde zahmetsiz şıklık arayanlar için tasarlanan bu mini elbise, gümüş ve antrasit tonlarını çok boyutlu ışıltılarla birleştiren dikey fitilli dokusuyla dikkat çeker. Boyundan geçen yüksek halter yaka kesimi omuzları zarifçe ortaya çıkarırken, arka bölümdeki açık sırt detayı tasarıma modern ve çekici bir denge katar. Esnek ve toparlayıcı örme yapısı sayesinde vücuda tam oturur, hareket özgürlüğünü kısıtlamadan gece boyu konfor sunar. Topuklu sandaletler ve minimal aksesuarlarla kolayca tamamlanır.",
+    "fabric": "Öne Çıkan Özellikler\n• Kesim: Vücudu saran mini boy, kolsuz halter silüet\n• Yaka & Sırt: Yüksek halter yaka, arkada açık sırt dekoltesi\n• Kumaş & Doku: Esnek, dikey dokulu metalik simli örme kumaş\n• Renk: Gümüş / Antrasit Simli\n• Kullanım Alanı: Kokteyl, parti, yılbaşı, mezuniyet, doğum günü ve akşam davetleri",
+    "care": "Özel gecelerde zahmetsiz şıklık arayanlar için tasarlanan bu mini elbise, gümüş ve antrasit tonlarını çok boyutlu ışıltılarla birleştiren dikey fitilli dokusuyla dikkat çeker. Boyundan geçen yüksek halter yaka kesimi omuzları zarifçe ortaya çıkarırken, arka bölümdeki açık sırt detayı tasarıma modern ve çekici bir denge katar. Esnek ve toparlayıcı örme yapısı sayesinde vücuda tam oturur, hareket özgürlüğünü kısıtlamadan gece boyu konfor sunar. Topuklu sandaletler ve minimal aksesuarlarla kolayca tamamlanır.",
+    "video": "assets/videos/urunler/tanitim-videosu-lux-elbise.mp4",
+    "videoText": "Işığı her adımda yakalayan dikey simli dokusu, boyundan bağlamalı yüksek halter yakası ve zarif sırt dekoltesiyle gece davetlerinin ve özel kutlamaların en iddialı parçası. Vücudu saran mini formuyla silüeti kusursuz şekilde öne çıkarır."
   }
 ]
