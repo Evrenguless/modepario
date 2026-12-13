@@ -12,5 +12,11 @@
     "short": "Konfor",
     "text": "Dikişsiz atletler, regl külodu ve uyku bandı.",
     "tone": "#25302a"
+  },
+  {
+    "name": "Şık Kıyafetler",
+    "slug": "sik-kiyafetler",
+    "short": "Tarz",
+    "text": "Tarzınızı yansıtan yeni trend ürünler"
   }
 ]
