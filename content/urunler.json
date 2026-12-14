@@ -1005,5 +1005,37 @@
     "desc": "Göğüs kısmındaki ince işçilikli siyah çiçek dantel dokusunu leopar desenli akıcı tül etekle buluşturan bu gecelik, V yaka formu ve ince askılarıyla omuz ve dekolte hattını zarifçe vurgular. Ön ortada yer alan siyah saten kurdele detayı tasarıma romantik bir dokunuş katarken, önü mini arkası uzun asimetrik kesim eteği her harekette akıcı bir döküm oluşturur. Hafif ve nefes alan yarı transparan kumaşı ciltte yumuşak bir his bırakır; uyumlu siyah alt parçasıyla iki parçalı takım olarak kullanıma hazırdır.",
     "fabric": "Renk / Desen: Leopar & Siyah\nModel: Asimetrik kesim (önü kısa, arkası uzun) babydoll gecelik\nÜst Detay: Çiçek işlemeli siyah dantel göğüs kupu, ince askı, önü saten kurdele bağlamalı\nEtek Yapısı: Hafif, akıcı ve yarı transparan leopar desenli tül/şifon\nParça Bilgisi: Gecelik ve uyumlu siyah alt parça (2 parça takım)",
     "care": "Yıkama: Dantel ve ince tül dokusunun zarar görmemesi için maksimum 30°C'de elde yıkayın; makinede yıkayacaksanız mutlaka yıkama filesi içinde hassas program seçin.\nDeterjan ve Ağartıcı: Ağartıcı, klorlu temizleyici veya sert yumuşatıcı kullanmayın; hassas iç giyim deterjanı tercih edin.\nSıkma ve Kurutma: Ürünü bükerek sıkmayın; suyunu nazikçe süzdürdükten sonra sererek veya ince mandalsız askıda gölgede kurutun, kurutma makinesi kullanmayın.\nÜtüleme: Dantel ve sentetik tül üzerine doğrudan sıcak ütü değdirmeyin; gerekirse sadece etek kısmına düşük ısıda uzaktan buhar uygulayın.\nSaklama: Dantelin takılmasını önlemek için fermuarlı veya kopçalı ürünlerden ayrı, tercihen bez kese veya çekmece düzenleyici içinde saklayın."
+  },
+  {
+    "active": true,
+    "name": "MODEPARIO Haki Yeşil Gold Düğmeli Ceket ve Çima Dikişli Pantolon İkili Takım",
+    "slug": "haki-ceket-takim",
+    "id": 26,
+    "subtitle": "Akıcı dokusu ve ön hattındaki üçlü dokulu gold düğme detayıyla zahmetsiz bir şıklık sunan haki yeşil ikili takım",
+    "category": "sik-takimlar",
+    "price": 1800,
+    "compareAt": 2400,
+    "bundleMode": "yok",
+    "bestSeller": true,
+    "isNew": true,
+    "images": [
+      "assets/images/urunler/takim1.jpeg",
+      "assets/images/urunler/takim3.jpeg",
+      "assets/images/urunler/takimyakin.jpeg"
+    ],
+    "colors": [
+      {
+        "name": "Haki",
+        "hex": "#5B573A"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "desc": "Zeytin/haki yeşili tonundaki dökümlü kumaşıyla öne çıkan bu ikili takım, devrik ceket yakası ve geniş manşetli kol bitişiyle modern bir terzilik sunar. Ceketin ön kısmında yer alan üç adet dokulu gold düğme tasarıma mücevher etkisi katarken, yüksek belli ve dikey çima dikişli bol paça pantolon bacak boyunu daha uzun ve ince gösterir. Yan cepleriyle gün boyu konfor sağlayan takımı krem topuklu sandalet ve mini çanta ile davet stiline, loafer veya düz terliklerle günlük şehir kombinlerine uyarlayabilirsin.",
+    "fabric": "Renk: Haki Yeşil\nTakım İçeriği: Ceket üst ve bol paça pantolon (2 parça)\nÜst Detay: Devrik ceket yaka, bel hizası rahat kesim, geniş manşetli uzun kol, 3 adet dokulu gold düğme\nAlt Detay: Yüksek bel, dikey çima dikişli geniş paça, yan cepler\nDoku: Hafif, akıcı ve nefes alan dokuma kumaş",
+    "care": "• Yıkama: Gold düğmelerin ve kumaş dökümünün korunması için 30°C'de hassas programda ters çevirerek veya yıkama filesi içinde yıkayın; ağartıcı kullanmayın.\n• Sıkma ve Kurutma: Düşük devirde sıkın; kurutma makinesine atmadan askıda gölgede kurutun.\n• Ütüleme: Pantolonun çima dikişlerini koruyarak tersten düşük ısıda buharlı ütü yapın; gold düğmelere doğrudan ütü temas ettirmeyin.\n• Saklama: Ceket ve pantolonu kırışmaması için takım askısında dik olarak muhafaza edin."
   }
 ]
