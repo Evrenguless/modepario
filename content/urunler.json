@@ -892,11 +892,50 @@
         "hex": "#471B25"
       }
     ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
     "desc": "Derin bordo tonunu zenginleştiren dolgun örgü dokusuyla öne çıkan bu uzun triko hırka, katlamalı şal yakası ve önü açık dökümlü formuyla silueti zarifçe uzatır. Düşük omuz kesimi, ribana örgü kol manşetleri ve etek ucu bitişi ürüne tok ve kaliteli bir duruş kazandırır. Yan cepleri günlük kullanımda konfor sunarken, kalın ve nefes alan triko yapısı sonbahar-kış aylarında ideal ısı dengesi sağlar. Ekru triko bluz ve jean pantolonlarla gündüz şıklığı yakalayabilir, topuklu bot ve deri çantayla akşam kombinlerine taşıyabilirsin.",
     "features": [
       "• Renk: Bordo • Kalıp: Oversize / Rahat kesim, düşük omuz • Yaka Tipi: Katlamalı şal yaka • Boy: Uzun (maksi boy) • Detay: Önü açık tasarım, yan cepler, ribana manşet ve etek ucu • Doku: Yumuşak, dolgun ve sıcak tutan yün dokulu triko"
     ],
     "fabric": "Yumuşak, dolgun ve sıcak tutan yün dokulu triko",
     "care": "Yıkama: Maksimum 30°C'de hassas/yün programında, tercihen tersten ve yıkama filesi içinde yıkayın; ağartıcı veya sert leke çıkarıcı kullanmayın.\nSıkma ve Kurutma: Formunun bozulmaması için sıkmadan hafifçe suyunu alın; asarak değil, temiz bir havlu üzerine sererek gölgede kurutun.\nÜtüleme: Doğrudan sıcak ütü temasından kaçının; gerekirse düşük ısıda ve buharla veya üzerine nemli ince bir bez koyarak ütüleyin.\nSaklama: Uzun triko dokusunun omuzlardan sarkmaması için askıda bırakmak yerine katlayarak dolapta muhafaza edin.\nTüylenme Bakımı: Yün dokulu trikolarda sürtünmeye bağlı hafif yüzey tüylenmesi doğaldır; gerektiğinde triko tarağı veya tüy toplama cihazı ile nazikçe temizleyebilirsiniz."
+  },
+  {
+    "active": true,
+    "name": "MODEPARIO Siyah Flok Baskılı Yüksek Bel Astarlı Tül Etek",
+    "slug": "siyah-flok-baskili-tul-etek",
+    "id": 22,
+    "subtitle": "Zarif çiçek motifli flok baskılı tül dokusu ve hareketli dökümüyle her adımda feminen bir siluet sunan yüksek bel tül etek.",
+    "category": "sik-kiyafetler",
+    "price": 900,
+    "compareAt": 1200,
+    "bundleMode": "yok",
+    "bestSeller": true,
+    "isNew": true,
+    "images": [
+      "assets/images/urunler/tuletekpoz.jpeg",
+      "assets/images/urunler/tuletekon.jpeg",
+      "assets/images/urunler/tuletekoturak.jpeg"
+    ],
+    "colors": [
+      {
+        "name": "Siyah",
+        "hex": "#1e1b18"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "desc": "Siyah transparan tül üzerine işlenen kadifemsi flok çiçek desenleriyle öne çıkan bu etek, yüksek ve büzgülü lastikli bel yapısı sayesinde beli sıkmadan zarifçe sarar. Diz altı hizasında sonlanan opak siyah iç astarı gün boyu rahat ve güvenli bir kullanım sunarken, bilek hizasına doğru uzanan transparan tül ucu tasarıma hafif ve akıcı bir derinlik kazandırır. Ekru kayık yaka triko bluz ve topuklu terliklerle akşam davetlerine, basic tişört ve sandaletlerle ise şık günlük kombinlere kolayca uyarlanabilir.",
+    "fabric": "Renk: Siyah\nKalıp: Yüksek bel, rahat ve dökümlü A-kesim\nBel Tipi: Esnek büzgülü lastikli bel\nBoy: Uzun / Bilek üstü maksi boy\nDetay: Kadife dokulu çiçek flok baskı, opak iç astar, etek ucunda transparan tül bitiş\nKumaş Yapısı: Hafif, nefes alan ve kırışmaya dayanıklı tül yüzey",
+    "care": "Yıkama: Flok baskı ve tül dokusunu korumak için 30°C'de soğuk veya ılık suda, tercihen elde ya da hassas programda ters çevirerek yıkama filesi içinde yıkayın.\nDeterjan ve Ağartıcı: Yumuşatıcı, ağartıcı veya sert leke çıkarıcı kullanmayın; hassas kumaşlar için sıvı deterjan tercih edin.\nSıkma ve Kurutma: Tülü bükerek sıkmayın; suyunu nazikçe süzdürdükten sonra etek askısına asarak gölgede kurutun.\nÜtüleme: Flok baskı ve ince tül yüzeye doğrudan ütü değdirmeyin; kırışıklık oluşursa düşük ısıda uzaktan buhar tutarak açın.\nSaklama: Takılma ve çekme olmaması için fermuarlı veya taşlı kıyafetlerden ayrı olarak askıda saklayın."
   }
 ]
