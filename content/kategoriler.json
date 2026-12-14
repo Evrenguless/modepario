@@ -1,22 +1,16 @@
 [
   {
-    "name": "Duruş Destekleri",
-    "slug": "durus-destegi",
-    "short": "Duruş",
-    "text": "Sırt ve omuz desteğiyle dik duruş.",
-    "tone": "#3d4a3a"
-  },
-  {
-    "name": "Günlük Konfor",
-    "slug": "gunluk-konfor",
-    "short": "Konfor",
-    "text": "Dikişsiz atletler, regl külodu ve uyku bandı.",
-    "tone": "#25302a"
-  },
-  {
     "name": "Şık Kıyafetler",
     "slug": "sik-kiyafetler",
     "short": "Tarz",
     "text": "Tarzınızı yansıtan yeni trend ürünler"
+  },
+  {
+    "name": "Şık Takımlar",
+    "slug": "sik-takim"
+  },
+  {
+    "name": "gecelik",
+    "slug": "gecelik"
   }
 ]
