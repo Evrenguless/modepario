@@ -937,5 +937,26 @@
     "desc": "Siyah transparan tül üzerine işlenen kadifemsi flok çiçek desenleriyle öne çıkan bu etek, yüksek ve büzgülü lastikli bel yapısı sayesinde beli sıkmadan zarifçe sarar. Diz altı hizasında sonlanan opak siyah iç astarı gün boyu rahat ve güvenli bir kullanım sunarken, bilek hizasına doğru uzanan transparan tül ucu tasarıma hafif ve akıcı bir derinlik kazandırır. Ekru kayık yaka triko bluz ve topuklu terliklerle akşam davetlerine, basic tişört ve sandaletlerle ise şık günlük kombinlere kolayca uyarlanabilir.",
     "fabric": "Renk: Siyah\nKalıp: Yüksek bel, rahat ve dökümlü A-kesim\nBel Tipi: Esnek büzgülü lastikli bel\nBoy: Uzun / Bilek üstü maksi boy\nDetay: Kadife dokulu çiçek flok baskı, opak iç astar, etek ucunda transparan tül bitiş\nKumaş Yapısı: Hafif, nefes alan ve kırışmaya dayanıklı tül yüzey",
     "care": "Yıkama: Flok baskı ve tül dokusunu korumak için 30°C'de soğuk veya ılık suda, tercihen elde ya da hassas programda ters çevirerek yıkama filesi içinde yıkayın.\nDeterjan ve Ağartıcı: Yumuşatıcı, ağartıcı veya sert leke çıkarıcı kullanmayın; hassas kumaşlar için sıvı deterjan tercih edin.\nSıkma ve Kurutma: Tülü bükerek sıkmayın; suyunu nazikçe süzdürdükten sonra etek askısına asarak gölgede kurutun.\nÜtüleme: Flok baskı ve ince tül yüzeye doğrudan ütü değdirmeyin; kırışıklık oluşursa düşük ısıda uzaktan buhar tutarak açın.\nSaklama: Takılma ve çekme olmaması için fermuarlı veya taşlı kıyafetlerden ayrı olarak askıda saklayın."
+  },
+  {
+    "active": true,
+    "name": "MODEPARIO Bej Deri Biyeli Geniş Yaka Pelüş Kürk Mont",
+    "slug": "bej-pelus-kurk-mont",
+    "id": 23,
+    "subtitle": "Yumuşacık yoğun pelüş dokusu ve ön hattındaki siyah deri fermuar detaylı",
+    "category": "sik-kiyafetler",
+    "price": 1800,
+    "compareAt": 2600,
+    "bundleMode": "yok",
+    "bestSeller": true,
+    "isNew": true,
+    "images": [
+      "assets/images/urunler/peluson.jpeg",
+      "assets/images/urunler/pelusarka.jpeg",
+      "assets/images/urunler/pelusyakin.jpeg"
+    ],
+    "desc": "Sıcak bej tonundaki dolgun ve ipeksi pelüş kürk yüzeyiyle öne çıkan bu mont, ön orta hattındaki siyah suni deri pat ve metal fermuar detayıyla klasik kürk formlarına güçlü bir kontrast kazandırır. Geniş ve yumuşak devrik yakası boyun bölgesini sıcak tutarken yüzü zarifçe çerçeveler. İçi astarlı yapısı rüzgara karşı konforlu bir koruma sağlar ve basen hizasında biten modern boyu sayesinde yüksek bel jeanlerden kumaş pantolonlara kadar pek çok parçayla kusursuz orantı yakalar.",
+    "fabric": "Renk: Bej (Siyah deri fermuar patı detaylı)\nKalıp: Rahat kesim, basen hizası kısa-orta boy\nYaka Tipi: Geniş devrik pelüş yaka\nKapama: Ön boydan metal fermuar\nDetay: Siyah suni deri ön şerit, tam astarlı iç yapı, uzun kol\nDoku: Yoğun, yumuşak ve sıcak tutan suni pelüş kürk",
+    "care": "Temizlik: Pelüş tüylerin formunu ve yumuşaklığını korumak için çamaşır makinesinde yıkamayın; yalnızca profesyonel kuru temizleme yaptırın.\nLeke Müdahalesi: Küçük yüzey lekelerini nemli, temiz ve yumuşak bir bezle bastırmadan silin; siyah deri biyeye sert kimyasal veya alkol temas ettirmeyin.\nKurutma: Yağmur veya kar sonrası ıslanırsa radyatör ve kurutma makinesinden uzak tutarak geniş omuzlu bir askıda oda sıcaklığında kendi halinde kurutun.\nÜtüleme ve Buhar: Ütü kesinlikle kullanmayın; tüylerin kabarması ve yatışan kısımların düzelmesi için kuruduktan sonra geniş dişli bir fırça ile nazikçe tarayın.\nSaklama: Ezilmemesi için dolapta sıkıştırmadan, geniş omuzlu askıda ve nefes alan bez kılıf içinde muhafaza edin."
   }
 ]
