@@ -868,5 +868,35 @@
       "L"
     ],
     "desc": "Gözalıcı kıyafetler"
+  },
+  {
+    "active": true,
+    "name": "MODEPARIO Bordo Yün Dokulu Katlama Yaka Oversize Uzun Triko Hırka",
+    "slug": "bordo-yunlu-triko",
+    "id": 21,
+    "subtitle": "Yumuşak yün dokusu ve akıcı maksi boyuyla soğuk günlere sıcak bir şıklık katan katlama yaka triko hırka.",
+    "category": "sik-kiyafetler",
+    "price": 1200,
+    "compareAt": 1600,
+    "bundleMode": "yok",
+    "bestSeller": true,
+    "isNew": true,
+    "images": [
+      "assets/images/urunler/bordotirko.jpeg",
+      "assets/images/urunler/trikoarka.jpeg",
+      "assets/images/urunler/trikoyakin.jpeg"
+    ],
+    "colors": [
+      {
+        "name": "Bordo",
+        "hex": "#471B25"
+      }
+    ],
+    "desc": "Derin bordo tonunu zenginleştiren dolgun örgü dokusuyla öne çıkan bu uzun triko hırka, katlamalı şal yakası ve önü açık dökümlü formuyla silueti zarifçe uzatır. Düşük omuz kesimi, ribana örgü kol manşetleri ve etek ucu bitişi ürüne tok ve kaliteli bir duruş kazandırır. Yan cepleri günlük kullanımda konfor sunarken, kalın ve nefes alan triko yapısı sonbahar-kış aylarında ideal ısı dengesi sağlar. Ekru triko bluz ve jean pantolonlarla gündüz şıklığı yakalayabilir, topuklu bot ve deri çantayla akşam kombinlerine taşıyabilirsin.",
+    "features": [
+      "• Renk: Bordo • Kalıp: Oversize / Rahat kesim, düşük omuz • Yaka Tipi: Katlamalı şal yaka • Boy: Uzun (maksi boy) • Detay: Önü açık tasarım, yan cepler, ribana manşet ve etek ucu • Doku: Yumuşak, dolgun ve sıcak tutan yün dokulu triko"
+    ],
+    "fabric": "Yumuşak, dolgun ve sıcak tutan yün dokulu triko",
+    "care": "Yıkama: Maksimum 30°C'de hassas/yün programında, tercihen tersten ve yıkama filesi içinde yıkayın; ağartıcı veya sert leke çıkarıcı kullanmayın.\nSıkma ve Kurutma: Formunun bozulmaması için sıkmadan hafifçe suyunu alın; asarak değil, temiz bir havlu üzerine sererek gölgede kurutun.\nÜtüleme: Doğrudan sıcak ütü temasından kaçının; gerekirse düşük ısıda ve buharla veya üzerine nemli ince bir bez koyarak ütüleyin.\nSaklama: Uzun triko dokusunun omuzlardan sarkmaması için askıda bırakmak yerine katlayarak dolapta muhafaza edin.\nTüylenme Bakımı: Yün dokulu trikolarda sürtünmeye bağlı hafif yüzey tüylenmesi doğaldır; gerektiğinde triko tarağı veya tüy toplama cihazı ile nazikçe temizleyebilirsiniz."
   }
 ]
