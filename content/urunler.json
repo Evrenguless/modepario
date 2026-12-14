@@ -1037,5 +1037,30 @@
     "desc": "Zeytin/haki yeşili tonundaki dökümlü kumaşıyla öne çıkan bu ikili takım, devrik ceket yakası ve geniş manşetli kol bitişiyle modern bir terzilik sunar. Ceketin ön kısmında yer alan üç adet dokulu gold düğme tasarıma mücevher etkisi katarken, yüksek belli ve dikey çima dikişli bol paça pantolon bacak boyunu daha uzun ve ince gösterir. Yan cepleriyle gün boyu konfor sağlayan takımı krem topuklu sandalet ve mini çanta ile davet stiline, loafer veya düz terliklerle günlük şehir kombinlerine uyarlayabilirsin.",
     "fabric": "Renk: Haki Yeşil\nTakım İçeriği: Ceket üst ve bol paça pantolon (2 parça)\nÜst Detay: Devrik ceket yaka, bel hizası rahat kesim, geniş manşetli uzun kol, 3 adet dokulu gold düğme\nAlt Detay: Yüksek bel, dikey çima dikişli geniş paça, yan cepler\nDoku: Hafif, akıcı ve nefes alan dokuma kumaş",
     "care": "• Yıkama: Gold düğmelerin ve kumaş dökümünün korunması için 30°C'de hassas programda ters çevirerek veya yıkama filesi içinde yıkayın; ağartıcı kullanmayın.\n• Sıkma ve Kurutma: Düşük devirde sıkın; kurutma makinesine atmadan askıda gölgede kurutun.\n• Ütüleme: Pantolonun çima dikişlerini koruyarak tersten düşük ısıda buharlı ütü yapın; gold düğmelere doğrudan ütü temas ettirmeyin.\n• Saklama: Ceket ve pantolonu kırışmaması için takım askısında dik olarak muhafaza edin."
+  },
+  {
+    "active": true,
+    "name": "MODEPARIO Gri Gold Düğmeli Ceket ve Çima Dikişli Pantolon İkili Takım",
+    "slug": "haki-ceket-takim",
+    "id": 27,
+    "subtitle": "Soğuk gri tonunu sıcak gold düğme detaylarıyla dengeleyen, akıcı dökümlü ceket ve pantolon ikili takım.",
+    "category": "sik-takimlar",
+    "price": 1800,
+    "compareAt": 2400,
+    "bundleMode": "yok",
+    "bestSeller": true,
+    "isNew": true,
+    "images": [
+      "assets/images/urunler/gri1.jpeg",
+      "assets/images/urunler/gricantada.jpeg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "desc": "Küllü gri tonundaki yumuşak ve akıcı kumaşıyla dikkat çeken bu takım, devrik ceket yakası ve V dekolte hattıyla zarif bir üst siluet oluşturur. Ön ortadaki üçlü kabartmalı gold düğme detayı gri tonuna sofistike bir parlaklık kazandırırken, yüksek bel ve önü dikey çima dikişli bol paça pantolon adımlarla birlikte akıcı bir hareket sunar. Yan cepleri pratik kullanım sağlarken, siyah topuklu terlik ve minimal gold takılarla kombinlendiğinde net ve şık bir görünüm elde edilir.",
+    "fabric": "Renk: Gri\n• Takım İçeriği: Ceket üst ve bol paça pantolon (2 parça)\n• Üst Detay: Devrik ceket yaka, bel hizası rahat kesim, geniş manşetli uzun kol, 3 adet dokulu gold düğme\n• Alt Detay: Yüksek bel, dikey çima dikişli geniş paça, yan cepler\n• Doku: Yumuşak, dökümlü ve kırışmaya dirençli dokuma kumaş",
+    "care": "Yıkama: 30°C'de hassas programda, düğmeleri ilikli ve ürün ters çevrilmiş şekilde yıkayın; ağartıcı veya sert leke çıkarıcı kullanmayın.\n• Sıkma ve Kurutma: Yüksek devirde sıkmayın; formunu koruması için asarak gölgede kurutun, kurutma makinesi kullanmayın.\n• Ütüleme: Tersten düşük-orta ısıda buharla ütüleyin; düğme bölgelerine ütü değdirmemeye özen gösterin.\n• Saklama: Çima dikişli paça formunun bozulmaması için pantolonu paça askısıyla, ceketi omuzlu askıda saklayın."
   }
 ]
